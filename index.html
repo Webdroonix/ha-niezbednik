@@ -575,12 +575,12 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pretty(n) { return n.replace(/^ha-/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, function (c) { return c.toUpperCase(); }); }
   function typeOf(topics, t) { if (t) return t; topics = topics || []; return topics.indexOf('hacs-plugin') >= 0 || topics.indexOf('lovelace-card') >= 0 ? 'plugin' : (topics.indexOf('hacs-integration') >= 0 ? 'integration' : 'other'); }
-  var LABEL = { plugin: 'karta', integration: 'integracja', other: 'projekt' };
+  var LABEL = { plugin: 'karta', integration: 'integracja', app: 'aplikacja', other: 'projekt' };
   function ago(iso) { var d = (Date.now() - Date.parse(iso)) / 86400000; return d < 1 ? 'dziś' : d < 2 ? 'wczoraj' : d < 31 ? Math.round(d) + ' dni temu' : new Date(iso).toLocaleDateString('pl-PL'); }
   function render(list) {
     if (!list.length) { grid.innerHTML = '<p class="proj-note">Brak projektów do pokazania.</p>'; return; }
     grid.innerHTML = list.map(function (p) {
-      var hacs = p.public && p.type !== 'other' ? '<a class="btn primary" target="_blank" rel="noopener" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=' + USER + '&repository=' + encodeURIComponent(p.repo) + '&category=' + (p.type === 'plugin' ? 'plugin' : 'integration') + '">+ Dodaj do HACS</a>' : '';
+      var hacs = p.public && p.type !== 'other' && p.type !== 'app' ? '<a class="btn primary" target="_blank" rel="noopener" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=' + USER + '&repository=' + encodeURIComponent(p.repo) + '&category=' + (p.type === 'plugin' ? 'plugin' : 'integration') + '">+ Dodaj do HACS</a>' : '';
       var gh = p.public ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">GitHub ↗</a>' : '';
       var icon = p.icon ? '<img src="' + esc(p.icon) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(p.title.charAt(0)) + '</span>\'">' : '<span class="ph">' + esc(p.title.charAt(0)) + '</span>';
       var stats = p.public ? '<span class="proj-stats">★ ' + (p.stars || 0) + ' · aktualizacja ' + ago(p.updated) + '</span>' : '';
@@ -599,7 +599,7 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
         public: true, url: r.html_url, stars: r.stargazers_count, updated: r.pushed_at || r.updated_at, icon: 'icons/' + r.name + '.png' });
     });
     Object.keys(byRepo).forEach(function (k) { var c = byRepo[k]; out.push({ repo: c.repo, title: c.title, desc: c.desc, type: c.type, beta: c.beta, public: false, icon: 'icons/' + c.repo + '.png' }); });
-    var rank = { plugin: 0, integration: 1, other: 2 };
+    var rank = { app: 0, plugin: 1, integration: 2, other: 3 };
     out.sort(function (a, b) { return (b.public - a.public) || (rank[a.type] - rank[b.type]) || a.title.localeCompare(b.title, 'pl'); });
     return out;
   }
