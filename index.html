@@ -670,9 +670,10 @@ html.x-lightsoff .x-switch i { background:var(--lamp); } html.x-lightsoff .x-swi
 .x-fall { position:fixed; top:-40px; z-index:9994; pointer-events:none; font-size:28px; animation:xFall linear forwards; }
 @keyframes xFall { to { transform:translateY(calc(100vh + 80px)) rotate(var(--r)); } }
 /* tryb imprezy */
-html.x-party body { animation:xHue 3s linear infinite; }
+/* filtr NIE na <body> – inaczej elementy position:fixed (kursor, toasty, dyskoteka) się rozjeżdżają */
+
 @keyframes xHue { to { filter:hue-rotate(360deg); } }
-html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
+html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; }
 @keyframes xBounce { to { transform:translateY(-8px) rotate(-1deg); } }
 /* sekrety */
 .x-secrets { position:fixed; right:16px; bottom:16px; z-index:9995; font:600 13px var(--body); padding:8px 12px; border-radius:999px;
@@ -681,7 +682,7 @@ html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
 .x-hint { position:fixed; right:16px; bottom:60px; z-index:9995; width:min(300px, calc(100vw - 32px)); padding:12px 14px; border-radius:16px; font:14px/1.5 var(--body);
   background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.2); display:none; }
 .x-hint.show { display:block; } .x-hint li.ok { color:var(--ok); text-decoration:line-through; } .x-hint ul { margin:6px 0 0; padding-left:18px; }
-@media (prefers-reduced-motion: reduce) { .x-fall, .x-spark { display:none; } html.x-party body { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .x-fall, .x-spark { display:none; } html.x-party :is(.hero, .overview, .projects, .tabs, main, footer) { animation:none; } }
 </style>
 <div class="x-progress" aria-hidden="true"></div>
 <div class="x-dark" aria-hidden="true"></div>
@@ -958,26 +959,30 @@ html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
 
 <!-- ===== EXTRAS 3: dyskoteka (kula, reflektory, własny bit z Web Audio) ===== -->
 <style id="x3-style">
-.x-disco { position:fixed; inset:0; z-index:9988; pointer-events:none; opacity:0; transition:opacity .6s; overflow:hidden; }
+.x-disco { position:fixed; inset:0; z-index:9988; pointer-events:none; opacity:0; transition:opacity .6s; overflow:hidden; contain:strict; }
 html.x-disco-on .x-disco { opacity:1; }
-.x-disco .ball { position:absolute; left:50%; top:-10px; width:90px; height:90px; margin-left:-45px; border-radius:50%;
+/* tylko transform i opacity – lekkie dla telefonu */
+.x-disco .wash { position:absolute; left:50%; top:50%; width:220vmax; height:220vmax; margin:-110vmax 0 0 -110vmax; opacity:.16; will-change:transform;
+  background:conic-gradient(#ff2fb4, #ffe14d, #30e3ff, #7cff4d, #a16bff, #ff2fb4); animation:xWash 6s linear infinite; }
+@keyframes xWash { to { transform:rotate(360deg); } }
+.x-disco .flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 0, rgba(255,255,255,.55), transparent 60%); opacity:0; transition:opacity .09s; }
+html.x-beat .x-disco .flash { opacity:1; }
+.x-disco .ball { position:absolute; left:50%; top:-10px; width:90px; height:90px; margin-left:-45px; border-radius:50%; will-change:transform;
   background: conic-gradient(from 0deg, #ddd, #888, #fff, #777, #eee, #999, #fff, #888, #ddd);
-  box-shadow: 0 0 40px rgba(255,255,255,.7), inset -10px -10px 25px rgba(0,0,0,.4); animation:xBall 3s linear infinite; }
-.x-disco .ball::before { content:""; position:absolute; left:50%; top:-40px; width:2px; height:40px; background:#aaa; }
+  box-shadow: 0 0 40px rgba(255,255,255,.7), inset -10px -10px 25px rgba(0,0,0,.4); animation:xBall 2.4s linear infinite; }
 .x-disco .ball::after { content:""; position:absolute; inset:0; border-radius:50%;
   background: repeating-linear-gradient(0deg, transparent 0 8px, rgba(0,0,0,.25) 8px 9px), repeating-linear-gradient(90deg, transparent 0 8px, rgba(0,0,0,.25) 8px 9px); }
-@keyframes xBall { to { filter:hue-rotate(360deg) brightness(1.2); } }
-.x-disco .beam { position:absolute; top:40px; left:50%; width:14vw; height:130vh; transform-origin:50% 0; mix-blend-mode:screen; opacity:.38;
+@keyframes xBall { to { transform:rotate(360deg); } }
+.x-disco .beam { position:absolute; top:40px; left:50%; width:14vw; height:130vh; margin-left:-7vw; transform-origin:50% 0; opacity:.3; will-change:transform;
   background:linear-gradient(to bottom, var(--bc), transparent 85%); clip-path:polygon(45% 0, 55% 0, 100% 100%, 0 100%); animation:xBeam var(--bd) ease-in-out infinite alternate; }
-@keyframes xBeam { from { transform:translateX(-50%) rotate(var(--a1)); } to { transform:translateX(-50%) rotate(var(--a2)); } }
-.x-disco .dots { position:absolute; inset:0; background-image: radial-gradient(circle, rgba(255,255,255,.9) 0 2px, transparent 3px); background-size:70px 70px; animation:xDots 6s linear infinite; opacity:.5; }
-@keyframes xDots { to { background-position:280px 140px; } }
-html.x-disco-on.x-beat body { transform:scale(1.006); } html.x-disco-on body { transition: transform .08s; }
+@keyframes xBeam { from { transform:rotate(var(--a1)); } to { transform:rotate(var(--a2)); } }
+.x-disco .dots { position:absolute; inset:-140px; will-change:transform; background-image: radial-gradient(circle, rgba(255,255,255,.9) 0 2px, transparent 3px); background-size:70px 70px; animation:xDots 5s linear infinite; opacity:.45; }
+@keyframes xDots { to { transform:translate(140px, 70px); } }
 .x-disco-ctl { position:fixed; right:16px; bottom:64px; z-index:9996; display:none; gap:6px; }
 html.x-disco-on .x-disco-ctl { display:flex; }
 .x-disco-ctl button { font:700 13px var(--body); padding:8px 12px; border-radius:999px; border:0; cursor:pointer; background:#111; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,.35); }
 </style>
-<div class="x-disco" aria-hidden="true"><div class="dots"></div><div class="ball"></div></div>
+<div class="x-disco" aria-hidden="true"><div class="wash"></div><div class="dots"></div><div class="flash"></div><div class="ball"></div></div>
 <div class="x-disco-ctl"><button type="button" class="x-mute">🔇 Cisza</button><button type="button" class="x-stop">⏹ Koniec imprezy</button></div>
 <script>
 (function () {
@@ -1010,8 +1015,8 @@ html.x-disco-on .x-disco-ctl { display:flex; }
   }
   function stopBeat() { clearInterval(timer); if (ac) ac.suspend(); }
   window.X_disco = function (on) { on = on === undefined ? !root.classList.contains('x-disco-on') : on;
-    root.classList.toggle('x-disco-on', on); root.classList.toggle('x-party', on);
-    if (on) { startBeat(); X.toast && X.toast('<b>scene.dyskoteka</b> → on 🪩', 'Bit 124 BPM · ' + (muted ? 'wyciszony' : 'głośno!')); X.rain && X.rain(['🪩', '🎶', '💃', '🕺', '✨'], 30); X.secret && X.secret('konami', 'Dyskoteka!'); }
+    root.classList.toggle('x-disco-on', on);
+    if (on) { startBeat(); X.toast && X.toast('<b>scene.dyskoteka</b> → on 🪩', 'Bit 124 BPM · ' + (muted ? 'wyciszony' : 'głośno!')); X.rain && X.rain(['🪩', '🎶', '💃', '🕺', '✨'], 18); X.secret && X.secret('konami', 'Dyskoteka!'); }
     else stopBeat(); };
   document.querySelector('.x-mute').addEventListener('click', function (e) { muted = !muted; if (master) master.gain.value = muted ? 0 : .5; e.target.textContent = muted ? '🔊 Muzyka' : '🔇 Cisza'; });
   document.querySelector('.x-stop').addEventListener('click', function () { window.X_disco(false); });
