@@ -1,0 +1,10 @@
+[
+  {"repo": "ha-animated-appliance-card", "title": "Animated Appliance Card", "desc": "Animowane AGD: pralka, suszarka, zmywarka, lodówka i piekarnik – widać, co dzieje się w środku. Style marek, typy od przodu i od góry.", "type": "plugin"},
+  {"repo": "ha-school-card", "title": "School Card", "desc": "Karta „Szkoła”: plan lekcji z dowolnego kalendarza, zastępstwa nałożone na lekcje, sprawdziany, szczęśliwy numerek, odliczanie do przerwy.", "type": "plugin"},
+  {"repo": "ha-edupage-zastepstwa", "title": "EduPage – zastępstwa", "desc": "Zastępstwa i odwołane lekcje dla Twojej klasy z EduPage, kalendarz do subskrypcji w telefonie i powiadomienia. Bez logowania.", "type": "integration"},
+  {"repo": "ha-swieta-pl", "title": "Polskie święta i dni wolne", "desc": "Offline: czy dziś/jutro wolne, święta ruchome od Wielkanocy, najbliższy długi weekend, kalendarz świąt.", "type": "integration"},
+  {"repo": "ha-proxmox-aktualizacje", "title": "Proxmox – aktualizacje", "desc": "Instalowanie aktualizacji Proxmox VE z Home Assistanta: lista pakietów, pasek postępu, informacja o potrzebnym restarcie.", "type": "integration"},
+  {"repo": "ha-bt-parowanie", "title": "Parowanie Bluetooth", "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.", "type": "integration", "beta": true},
+  {"repo": "Home-Assistant-poland-", "title": "Home Assistant po polsku", "type": "other"},
+  {"repo": "Material-Design-3-Dynamic-Tablet-Dashboard-How-to-install-form-poland-translate-", "title": "Material Design 3 – dashboard na tablet", "desc": "Polskie tłumaczenie i instrukcja instalacji dynamicznego dashboardu Material Design 3 na tablet.", "type": "other"}
+]

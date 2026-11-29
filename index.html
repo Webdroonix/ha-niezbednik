@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niezbędnik Home Assistanta</title>
+<meta name="description" content="Niezbędnik Home Assistanta po polsku: instalacja, dodatki, dashboard, polskie integracje, gotowe automatyzacje i projekty Webdroonix.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Układ: rozdziały jak pokoje w domu – każdy pas ma własny kolor (--c), duży numer i ikonę; sticky pasek rozdziałów u góry */
+:root {
+  --bg: #eef3f6;
+  --band: #f7fafc;
+  --surface: #ffffff;
+  --ink: #12202b;
+  --muted: #586977;
+  --line: #d5e0e7;
+  --brand: #0a84c6;
+  --lamp: #f2a91c;
+  --ok: #1f9d55;
+  --warn: #c2410c;
+  --code-bg: #0f1a24;
+  --code-ink: #d6e6f2;
+  --c1: #0a84c6; --c2: #1f9d55; --c3: #7c4dff; --c4: #e0631a; --c5: #d32f4f; --c6: #00897b; --c7: #c2410c; --c8: #5c6bc0; --c9: #6d7a86;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b131a; --band: #101b24; --surface: #16232e; --ink: #e6eef4; --muted: #95a8b7; --line: #243543;
+  --brand: #4fb8ef; --lamp: #ffc14d; --ok: #4ade80; --warn: #fb923c; --code-bg: #070f16; --code-ink: #d6e6f2;
+  --c1: #4fb8ef; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c; --c5: #fb7185; --c6: #2dd4bf; --c7: #fdba74; --c8: #93a4f5; --c9: #a3b1bd;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0b131a; --band: #101b24; --surface: #16232e; --ink: #e6eef4; --muted: #95a8b7; --line: #243543;
+  --brand: #4fb8ef; --lamp: #ffc14d; --ok: #4ade80; --warn: #fb923c; --code-bg: #070f16; --code-ink: #d6e6f2;
+  --c1: #4fb8ef; --c2: #4ade80; --c3: #a78bfa; --c4: #fb923c; --c5: #fb7185; --c6: #2dd4bf; --c7: #fdba74; --c8: #93a4f5; --c9: #a3b1bd;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--body); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--brand); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- hero ---------- */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 2.5rem;
+  background:
+    radial-gradient(900px 380px at 90% 0%, color-mix(in srgb, var(--lamp) 26%, transparent), transparent 65%),
+    radial-gradient(700px 360px at 0% 100%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%),
+    var(--band);
+  border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.eyebrow { font: 600 .78rem/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--brand); }
+h1 { font: 800 clamp(2.4rem, 6.2vw, 4.3rem)/1 var(--display); letter-spacing: -.025em; margin: .6rem 0 1rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--lamp); }
+.lead { font-size: 1.14rem; color: var(--muted); max-width: 56ch; margin: 0; }
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-top: 1.5rem; }
+.entity { display: inline-flex; gap: .45rem; align-items: center; font: 500 .86rem var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .85rem; }
+.entity b { color: var(--ok); }
+.author { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; font-size: .95rem; }
+.author strong { color: var(--brand); }
+.author:hover strong { text-decoration: underline; }
+.house { width: 100%; max-width: 420px; justify-self: center; height: auto; }
+
+/* ---------- mapa rozdziałów ---------- */
+.overview { padding-block: 2.2rem 1rem; }
+.overview h2 { font: 700 1.05rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+.chap { display: flex; gap: .75rem; align-items: center; padding: .85rem .95rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); transition: transform .15s ease, border-color .15s ease; min-width: 0; }
+.chap:hover { transform: translateY(-2px); border-color: var(--c); }
+.chap .ico { width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.chap .ico svg { width: 22px; height: 22px; }
+.chap b { display: block; font: 700 .98rem/1.2 var(--display); }
+.chap small { color: var(--muted); font-size: .8rem; }
+
+/* ---------- sticky pasek ---------- */
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: .4rem; overflow-x: auto; padding-block: .6rem; scrollbar-width: none; }
+.tabs .wrap::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; font: 600 .85rem var(--body); text-decoration: none; color: var(--muted); padding: .38rem .8rem; border-radius: 999px; border: 1px solid transparent; }
+.tabs a:hover { color: var(--ink); border-color: var(--line); }
+.tabs a.on { color: #fff; background: var(--c); }
+
+/* ---------- rozdziały ---------- */
+.chapter { padding-block: 3.2rem; scroll-margin-top: 3.4rem; border-bottom: 1px solid var(--line); }
+.chapter:nth-of-type(even) { background: var(--band); }
+.ch-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem 1.4rem; align-items: center; margin-bottom: 1.8rem; }
+.ch-badge { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; position: relative;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 92%, #fff 8%), color-mix(in srgb, var(--c) 70%, #000 30%)); color: #fff;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 30%, transparent); }
+.ch-badge svg { width: 36px; height: 36px; }
+.ch-badge span { position: absolute; right: -8px; bottom: -8px; font: 800 .82rem var(--mono); background: var(--surface); color: var(--c); border: 2px solid var(--c); border-radius: 999px; padding: .1rem .45rem; }
+.ch-kicker { font: 600 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+h2.ch-title { font: 800 clamp(1.7rem, 3.6vw, 2.5rem)/1.08 var(--display); margin: .15rem 0 .35rem; letter-spacing: -.015em; text-wrap: balance; }
+.ch-intro { margin: 0; color: var(--muted); max-width: 64ch; }
+h3 { font: 700 1.08rem/1.3 var(--display); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; max-width: 68ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.15rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.pill { align-self: flex-start; font: 600 .72rem var(--mono); letter-spacing: .03em; padding: .14rem .55rem; border-radius: 999px; margin-bottom: .45rem;
+  background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c); }
+.pill.lamp { background: color-mix(in srgb, var(--lamp) 22%, transparent); color: color-mix(in srgb, var(--lamp) 65%, var(--ink)); }
+.card .mini { display: flex; align-items: center; gap: .6rem; margin-bottom: .2rem; }
+.card .mini i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.card .mini i svg { width: 18px; height: 18px; }
+
+/* lista kontrolna */
+.progress { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.1rem; font: 600 .9rem var(--mono); color: var(--muted); }
+.bar { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; max-width: 340px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 5px; transition: width .3s ease; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .6rem; }
+.checklist label { display: flex; gap: .8rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem .95rem; cursor: pointer; height: 100%; }
+.checklist label:hover { border-color: var(--c); }
+.checklist input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--ok); flex: none; }
+.checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+/* tabele */
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .76rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--c) 6%, transparent); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; }
+.kind { font: 600 .72rem var(--mono); padding: .1rem .45rem; border-radius: 6px; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+code { font: .86em var(--mono); background: color-mix(in srgb, var(--c, var(--brand)) 12%, transparent); padding: .08rem .38rem; border-radius: 6px; }
+
+/* przepisy */
+.recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1rem; }
+@media (max-width: 520px) { .recipes { grid-template-columns: minmax(0, 1fr); } }
+.recipe { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.recipe header { padding: 1rem 1.15rem .75rem; }
+.recipe header p { margin: 0; font-size: .92rem; color: var(--muted); }
+.code { position: relative; background: var(--code-bg); flex: 1; }
+.code pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font: 400 .82rem/1.62 var(--mono); color: var(--code-ink); }
+.code .k { color: #7cc7f2; } .code .s { color: #f2c46d; } .code .c { color: #6f8798; }
+.copy { position: absolute; top: .6rem; right: .6rem; font: 600 .74rem var(--mono); padding: .32rem .65rem; border-radius: 8px; border: 1px solid #2c3e4d; background: #16232f; color: #cfe3f1; cursor: pointer; }
+.copy:hover { background: #20364a; }
+
+/* bezpieczeństwo */
+.alert { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.1rem 1.25rem; border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); margin-bottom: 1rem; }
+.alert i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.alert i svg { width: 24px; height: 24px; }
+.alert p { margin: 0; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .7rem; }
+.rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; display: flex; gap: .7rem; }
+.rules li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+
+/* słowniczek */
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem; margin: 0; }
+.glossary div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; }
+.glossary dt { font: 700 1rem var(--display); margin-bottom: .2rem; }
+.glossary dd { margin: 0; color: var(--muted); font-size: .94rem; }
+
+/* stopka */
+footer { padding-block: 2.4rem 3rem; background: var(--band); }
+.credits { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.2rem; align-items: center; }
+.logo { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(145deg, var(--brand), color-mix(in srgb, var(--brand) 60%, #000)); color: #fff; display: grid; place-items: center; font: 800 1.4rem var(--display); }
+.credits strong { font: 700 1.1rem var(--display); }
+.credits .url { font: .88rem var(--mono); }
+.credits p { margin: .1rem 0 0; color: var(--muted); font-size: .88rem; max-width: none; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .house { max-width: 300px; order: -1; }
+}
+@media (max-width: 520px) {
+  .ch-head { grid-template-columns: minmax(0, 1fr); }
+  .ch-badge { width: 60px; height: 60px; border-radius: 18px; }
+  .ch-badge svg { width: 28px; height: 28px; }
+  .checklist { grid-template-columns: minmax(0, 1fr); }
+  .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .chap { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .8rem; }
+  .chap .ico { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .house * { animation: none !important; } }
+@keyframes glow { 50% { opacity: .35; } }
+.house .g { animation: glow 3s ease-in-out infinite; }
+</style>
+<style>
+/* ---------- projekty ---------- */
+.projects { padding-block: 3rem; border-bottom: 1px solid var(--line); background:
+  radial-gradient(700px 300px at 100% 0%, color-mix(in srgb, var(--lamp) 14%, transparent), transparent 70%), var(--bg); scroll-margin-top: 3.4rem; }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; transition: transform .15s ease, border-color .15s ease; }
+.proj:hover { transform: translateY(-2px); border-color: var(--brand); }
+.proj-top { display: flex; gap: .85rem; align-items: center; min-width: 0; }
+.proj-top img, .proj-top .ph { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+.proj-top .ph { display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); font: 800 1.3rem var(--display); }
+.proj h3 { margin: 0; font-size: 1.12rem; overflow-wrap: anywhere; }
+.proj .meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.badge { font: 600 .7rem var(--mono); padding: .12rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--brand) 13%, transparent); color: var(--brand); white-space: nowrap; }
+.badge.soon { background: color-mix(in srgb, var(--lamp) 22%, transparent); color: color-mix(in srgb, var(--lamp) 60%, var(--ink)); }
+.badge.beta { background: color-mix(in srgb, var(--c5) 14%, transparent); color: var(--c5); }
+.badge.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.proj p { margin: 0; color: var(--muted); font-size: .94rem; flex: 1; }
+.proj .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; font: 600 .85rem var(--body); padding: .45rem .8rem; border-radius: 10px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--bg); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn:hover { filter: brightness(1.06); }
+.proj-note { margin-top: 1rem; color: var(--muted); font-size: .88rem; }
+.proj-stats { font: 500 .8rem var(--mono); color: var(--muted); }
+</style>
+
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7.5" r="1.2" fill="currentColor"/><circle cx="7" cy="16.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 3h3a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3h-1a2 2 0 1 0 0 4h1v3a2 2 0 0 1-2 2h-3v-1a2 2 0 1 0-4 0v1H7a2 2 0 0 1-2-2v-3h1a2 2 0 1 0 0-4H5V8a2 2 0 0 1 2-2h2V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="4" width="14" height="5" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="2"/><rect x="5" y="9" width="14" height="5" fill="currentColor" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 0 5.9 5.2L13 19a2.1 2.1 0 0 1-3-3l7.3-7.4a4.5 4.5 0 0 1-2.8-2.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4L4 9l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 19V5M8 7h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Poradnik po polsku · wydanie 2026</div>
+      <h1>Niezbędnik Home&nbsp;Assistanta<em>.</em></h1>
+      <p class="lead">Od pierwszej instalacji do domu, który sam gasi światło, pilnuje prania i przypomina o sprawdzianie. Dziewięć rozdziałów, gotowe automatyzacje do skopiowania i polskie integracje, których nie ma w zagranicznych poradnikach.</p>
+      <div class="byline">
+        <span class="entity">binary_sensor.dom_jest_madry <b>on</b></span>
+        <a class="author" href="https://webdroonix.netlify.app/" target="_blank" rel="noopener">przygotował <strong>Webdroonix</strong> ↗</a>
+      </div>
+    </div>
+    <svg class="house" viewBox="0 0 400 300" role="img" aria-label="Ilustracja inteligentnego domu">
+      <defs>
+        <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84c6"/><stop offset="1" stop-color="#076395"/></linearGradient>
+        <radialGradient id="light" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="282" rx="170" ry="12" fill="#0a84c6" opacity=".12"/>
+      <path d="M60 140 L200 40 L340 140 Z" fill="url(#roof)"/>
+      <rect x="80" y="135" width="240" height="145" rx="8" fill="#ffffff" stroke="#c7d6e0" stroke-width="2"/>
+      <circle class="g" cx="140" cy="185" r="46" fill="url(#light)"/>
+      <rect x="112" y="160" width="56" height="50" rx="6" fill="#ffe7a3" stroke="#e6b94a" stroke-width="2"/>
+      <path d="M140 160 v50 M112 185 h56" stroke="#e6b94a" stroke-width="2"/>
+      <rect x="232" y="160" width="56" height="50" rx="6" fill="#d8e9f3" stroke="#a9c4d5" stroke-width="2"/>
+      <path d="M260 160 v50 M232 185 h56" stroke="#a9c4d5" stroke-width="2"/>
+      <rect x="184" y="215" width="34" height="65" rx="5" fill="#5c6bc0"/>
+      <circle cx="210" cy="250" r="2.5" fill="#ffd36b"/>
+      <rect x="250" y="70" width="22" height="40" fill="#076395"/>
+      <g transform="translate(300 32)"><circle r="26" fill="#ffffff" stroke="#c7d6e0" stroke-width="2"/><path d="M-9 4 L-9 -2 L0 -10 L9 -2 L9 4 Z" fill="#0a84c6"/><circle r="3" cy="-1" fill="#fff"/><path d="M-3 4 v6 M3 4 v6 M-6 10 h12" stroke="#0a84c6" stroke-width="2"/></g>
+      <path d="M272 50 q12 -10 24 -4" fill="none" stroke="#0a84c6" stroke-width="2" stroke-dasharray="3 4"/>
+      <g transform="translate(60 210)"><rect width="38" height="70" rx="6" fill="#f4f7f9" stroke="#c7d6e0" stroke-width="2"/><circle cx="19" cy="40" r="12" fill="#2b3a45"/><path d="M10 44 q9 -6 18 0" fill="#4fc3f7"/></g>
+      <g transform="translate(330 248)"><circle r="16" fill="#2b3a45"/><circle r="5" fill="#4fc3f7"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="wrap overview" aria-labelledby="ov">
+  <h2 id="ov">Rozdziały</h2>
+  <div class="chapters">
+    <a class="chap" href="#projekty" style="--c:var(--lamp)"><span class="ico"><svg><use href="#i-puzzle"/></svg></span><span><b>Moje projekty</b><small>integracje i karty</small></span></a>
+    <a class="chap" href="#start" style="--c:var(--c1)"><span class="ico"><svg><use href="#i-server"/></svg></span><span><b>Na start</b><small>sprzęt i instalacja</small></span></a>
+    <a class="chap" href="#lista" style="--c:var(--c2)"><span class="ico"><svg><use href="#i-check"/></svg></span><span><b>Pierwszy dzień</b><small>lista 10 kroków</small></span></a>
+    <a class="chap" href="#dodatki" style="--c:var(--c3)"><span class="ico"><svg><use href="#i-puzzle"/></svg></span><span><b>Dodatki i HACS</b><small>co zainstalować</small></span></a>
+    <a class="chap" href="#wyglad" style="--c:var(--c4)"><span class="ico"><svg><use href="#i-palette"/></svg></span><span><b>Ładny dashboard</b><small>karty i motywy</small></span></a>
+    <a class="chap" href="#polskie" style="--c:var(--c5)"><span class="ico"><svg><use href="#i-flag"/></svg></span><span><b>Polskie integracje</b><small>prąd, gaz, szkoła</small></span></a>
+    <a class="chap" href="#przepisy" style="--c:var(--c6)"><span class="ico"><svg><use href="#i-bolt"/></svg></span><span><b>Automatyzacje</b><small>gotowe do skopiowania</small></span></a>
+    <a class="chap" href="#bezpieczenstwo" style="--c:var(--c7)"><span class="ico"><svg><use href="#i-shield"/></svg></span><span><b>Bezpieczeństwo</b><small>czego nie robić</small></span></a>
+    <a class="chap" href="#problemy" style="--c:var(--c8)"><span class="ico"><svg><use href="#i-wrench"/></svg></span><span><b>Gdy coś nie działa</b><small>szybka diagnoza</small></span></a>
+    <a class="chap" href="#slowniczek" style="--c:var(--c9)"><span class="ico"><svg><use href="#i-book"/></svg></span><span><b>Słowniczek</b><small>pojęcia w pigułce</small></span></a>
+  </div>
+</section>
+
+
+<section id="projekty" class="projects">
+  <div class="wrap">
+    <div class="ch-head" style="--c:var(--lamp)"><div class="ch-badge"><svg><use href="#i-puzzle"/></svg><span>★</span></div>
+      <div><div class="ch-kicker">github.com/Webdroonix · aktualizuje się samo</div><h2 class="ch-title">Moje projekty</h2>
+      <p class="ch-intro">Integracje i karty do Home Assistanta mojego autorstwa. Lista pobiera się na żywo z GitHuba – każdy nowy projekt pojawia się tu automatycznie.</p></div></div>
+    <div class="proj-grid" id="projGrid" aria-live="polite"><p class="proj-note">Wczytuję projekty z GitHuba…</p></div>
+    <p class="proj-note" id="projNote"></p>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Przejdź do rozdziału">
+  <div class="wrap">
+    <a href="#projekty" data-c="--lamp">★ Projekty</a><a href="#start" data-c="--c1">1 · Start</a><a href="#lista" data-c="--c2">2 · Pierwszy dzień</a><a href="#dodatki" data-c="--c3">3 · Dodatki</a>
+    <a href="#wyglad" data-c="--c4">4 · Dashboard</a><a href="#polskie" data-c="--c5">5 · Polskie</a><a href="#przepisy" data-c="--c6">6 · Automatyzacje</a>
+    <a href="#bezpieczenstwo" data-c="--c7">7 · Bezpieczeństwo</a><a href="#problemy" data-c="--c8">8 · Problemy</a><a href="#slowniczek" data-c="--c9">9 · Słowniczek</a>
+  </div>
+</nav>
+
+<main>
+  <section id="start" class="chapter" style="--c:var(--c1)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-server"/></svg><span>01</span></div>
+        <div><div class="ch-kicker">Rozdział 1 · homeassistant.install</div><h2 class="ch-title">Na czym postawić Home Assistanta</h2>
+        <p class="ch-intro">Najwygodniej jako <strong>Home Assistant OS</strong> – z dodatkami, kopiami zapasowymi i aktualizacjami jednym kliknięciem. Wybierz sprzęt, który już masz albo najłatwiej kupić.</p></div></div>
+      <div class="grid">
+        <div class="card"><span class="pill">najprościej</span><h3>Home Assistant Green</h3><p>Gotowe pudełko od twórców HA. Kabel sieciowy, zasilanie i działa.</p></div>
+        <div class="card"><span class="pill">najlepszy stosunek ceny</span><h3>Mini PC z N100</h3><p>Kilkaset złotych, cichy i szybki. Spokojnie udźwignie kamery i Music Assistanta.</p></div>
+        <div class="card"><span class="pill lamp">dla majsterkowiczów</span><h3>Proxmox + maszyna wirtualna</h3><p>HA jako VM obok innych usług. Kopia całej maszyny w kilka sekund.</p></div>
+        <div class="card"><span class="pill">ok, z SSD</span><h3>Raspberry Pi 5</h3><p>Działa, ale z dyskiem SSD – karty microSD potrafią się zużyć i zgubić dane.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lista" class="chapter" style="--c:var(--c2)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-check"/></svg><span>02</span></div>
+        <div><div class="ch-kicker">Rozdział 2 · checklist</div><h2 class="ch-title">Pierwszy dzień – lista kontrolna</h2>
+        <p class="ch-intro">Dziesięć rzeczy, które warto zrobić od razu. Zaznaczaj – strona zapamięta postęp w tej przeglądarce.</p></div></div>
+      <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">0 / 10</span></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" id="c1"><span><strong>Lokalizacja, strefa czasowa, jednostki</strong> – od tego zależą pogoda i automatyzacje „po zmroku”.</span></label></li>
+        <li><label><input type="checkbox" id="c2"><span><strong>Konta dla domowników</strong> – każdy z własnym loginem, bez zbędnych uprawnień administratora.</span></label></li>
+        <li><label><input type="checkbox" id="c3"><span><strong>Aplikacja HA na telefonach</strong> – powiadomienia i informacja, kto jest w domu.</span></label></li>
+        <li><label><input type="checkbox" id="c4"><span><strong>Automatyczne kopie zapasowe</strong> – najlepiej z kopią poza domem (Google Drive, NAS).</span></label></li>
+        <li><label><input type="checkbox" id="c5"><span><strong>Obszary (pokoje)</strong> – przypisz urządzenia, z obszarów korzysta asystent głosowy.</span></label></li>
+        <li><label><input type="checkbox" id="c6"><span><strong>Edytor plików</strong> – File editor albo Studio Code Server do wygodnej pracy z YAML.</span></label></li>
+        <li><label><input type="checkbox" id="c7"><span><strong>HACS</strong> – sklep z kartami i integracjami społeczności.</span></label></li>
+        <li><label><input type="checkbox" id="c8"><span><strong>Zigbee</strong> – ZHA (wbudowane) albo Zigbee2MQTT + Mosquitto przy wielu czujnikach.</span></label></li>
+        <li><label><input type="checkbox" id="c9"><span><strong>Logowanie dwuetapowe</strong> – Profil → Bezpieczeństwo.</span></label></li>
+        <li><label><input type="checkbox" id="c10"><span><strong>Pierwsza automatyzacja</strong> – np. otwarte drzwi albo światło po zmroku (rozdział 6).</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dodatki" class="chapter" style="--c:var(--c3)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-puzzle"/></svg><span>03</span></div>
+        <div><div class="ch-kicker">Rozdział 3 · supervisor.addons</div><h2 class="ch-title">Dodatki i HACS, które naprawdę warto mieć</h2>
+        <p class="ch-intro">Krótka lista sprawdzonych rzeczy – bez instalowania wszystkiego „na zapas”.</p></div></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Nazwa</th><th>Rodzaj</th><th>Po co</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HACS</strong></td><td><span class="kind">sklep</span></td><td>Karty, motywy i integracje spoza oficjalnej listy, z aktualizacjami.</td></tr>
+          <tr><td><strong>Mosquitto + Zigbee2MQTT</strong></td><td><span class="kind">dodatek</span></td><td>Najszersza obsługa czujników Zigbee bez chmury producenta.</td></tr>
+          <tr><td><strong>ESPHome</strong></td><td><span class="kind">dodatek</span></td><td>Własne urządzenia na ESP32 za kilkanaście złotych, także Bluetooth proxy.</td></tr>
+          <tr><td><strong>Music Assistant</strong></td><td><span class="kind">dodatek</span></td><td>Spotify, radio i pliki na głośnikach Google, Sonos i AirPlay.</td></tr>
+          <tr><td><strong>Studio Code Server</strong></td><td><span class="kind">dodatek</span></td><td>Edytor z podpowiedziami YAML – mniej literówek, mniej restartów.</td></tr>
+          <tr><td><strong>Google Drive Backup</strong></td><td><span class="kind">dodatek</span></td><td>Kopie zapasowe wysyłane automatycznie poza dom.</td></tr>
+          <tr><td><strong>Tailscale</strong></td><td><span class="kind">dodatek</span></td><td>Bezpieczny dostęp z zewnątrz bez otwierania portów w routerze.</td></tr>
+          <tr><td><strong>Integracje lokalne</strong></td><td><span class="kind">porada</span></td><td>Gdzie się da, wybieraj lokalne zamiast chmurowych (np. Local Tuya) – szybciej i bez internetu.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="wyglad" class="chapter" style="--c:var(--c4)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-palette"/></svg><span>04</span></div>
+        <div><div class="ch-kicker">Rozdział 4 · lovelace.views</div><h2 class="ch-title">Ładny dashboard, który rozumie cała rodzina</h2>
+        <p class="ch-intro">Trzy zasady: <strong>jeden pokój – jeden widok</strong>, <strong>najważniejsze na górze</strong>, <strong>szczegóły w wyskakujących okienkach</strong>. Rodzice mają klikać bez tłumaczenia.</p></div></div>
+      <div class="grid">
+        <div class="card"><span class="pill">karta</span><h3>Bubble Card</h3><p>Duże przyciski i suwaki, wyskakujące okienka zamiast osobnych stron.</p></div>
+        <div class="card"><span class="pill">karta</span><h3>Mushroom</h3><p>Kafelki z szablonami: „Świecą 2 światła”, „Pranie skończy się o 14:20”.</p></div>
+        <div class="card"><span class="pill">styl</span><h3>card-mod</h3><p>Własny wygląd kart – np. mleczne szkło czytelne na zdjęciu w tle.</p></div>
+        <div class="card"><span class="pill lamp">tło</span><h3>Animated Background</h3><p>Tło według pogody, pory dnia i świąt. Przygaś do ok. 50%, żeby nie zagłuszało tekstu.</p></div>
+        <div class="card"><span class="pill lamp">motyw</span><h3>Material You</h3><p>Kolory z jednego koloru bazowego – może być inny dla każdego domownika.</p></div>
+        <div class="card"><span class="pill">AGD</span><h3>Animated Appliance Card</h3><p>Animowana pralka, suszarka, zmywarka, lodówka i piekarnik – widać, co dzieje się w środku.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="polskie" class="chapter" style="--c:var(--c5)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-flag"/></svg><span>05</span></div>
+        <div><div class="ch-kicker">Rozdział 5 · pl.integrations</div><h2 class="ch-title">Polskie integracje</h2>
+        <p class="ch-intro">Prąd, gaz, szkoła i święta – rzeczy, których nie znajdziesz w zagranicznych poradnikach.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="mini"><i><svg><use href="#i-bolt"/></svg></i><h3>Taryfy energii PL</h3></div><p>G11–G13 dla Tauron, Enea, Energa, PGE i Stoen z cennikami dystrybucji – koszt każdej kWh na bieżąco.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-bolt"/></svg></i><h3>Liczniki Energa / Tauron</h3></div><p>Zużycie godzinowe z licznika zdalnego operatora prosto do panelu Energia.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-flag"/></svg></i><h3>myORLEN eBOK</h3></div><p>Faktury za gaz, odczyty licznika, saldo i terminy płatności.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-book"/></svg></i><h3>Librus</h3></div><p>Oceny, plan lekcji, terminarz sprawdzianów i szczęśliwy numerek.</p></div>
+        <div class="card"><span class="pill">Webdroonix</span><h3>EduPage – zastępstwa</h3><p>Zastępstwa i odwołane lekcje dla Twojej klasy, kalendarz i powiadomienia. Bez logowania.</p></div>
+        <div class="card"><span class="pill">Webdroonix</span><h3>Polskie święta i dni wolne</h3><p>Offline: „dziś / jutro wolne?”, Wielkanoc i święta ruchome, najbliższy długi weekend.</p></div>
+        <div class="card"><span class="pill">Webdroonix</span><h3>School Card</h3><p>Plan z dowolnego kalendarza, zastępstwa nałożone na lekcje, odliczanie do przerwy.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-palette"/></svg></i><h3>Open-Meteo</h3></div><p>Dokładna prognoza dla Twojej miejscowości – często trafniejsza niż domyślna pogoda.</p></div>
+      </div>
+      <p style="margin-top:1.1rem; color:var(--muted)">Projekty oznaczone <span class="pill" style="margin:0">Webdroonix</span> to integracje autora tego poradnika – <a href="https://webdroonix.netlify.app/" target="_blank" rel="noopener">webdroonix.netlify.app</a>. Publikacja w HACS wkrótce.</p>
+    </div>
+  </section>
+
+  <section id="przepisy" class="chapter" style="--c:var(--c6)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-bolt"/></svg><span>06</span></div>
+        <div><div class="ch-kicker">Rozdział 6 · automations.yaml</div><h2 class="ch-title">Gotowe automatyzacje do skopiowania</h2>
+        <p class="ch-intro">Kliknij <strong>Kopiuj</strong>, wklej w edytorze automatyzacji (tryb YAML) i podmień nazwy encji na swoje.</p></div></div>
+      <div class="recipes">
+        <article class="recipe"><header><h3>🚪 Drzwi otwarte za długo</h3><p>Powiadomienie po 5 minutach.</p></header>
+          <div class="code"><button class="copy" type="button">Kopiuj</button><pre><span class="k">alias:</span> <span class="s">Drzwi otwarte za długo</span>
+<span class="k">triggers:</span>
+  - <span class="k">trigger:</span> state
+    <span class="k">entity_id:</span> binary_sensor.drzwi_wejsciowe
+    <span class="k">to:</span> <span class="s">"on"</span>
+    <span class="k">for:</span> <span class="s">"00:05:00"</span>
+<span class="k">actions:</span>
+  - <span class="k">action:</span> notify.mobile_app_moj_telefon
+    <span class="k">data:</span>
+      <span class="k">title:</span> <span class="s">"Drzwi"</span>
+      <span class="k">message:</span> <span class="s">"Drzwi są otwarte od 5 minut."</span></pre></div></article>
+        <article class="recipe"><header><h3>🤖 Odkurzacz, gdy nikogo nie ma</h3><p>Raz dziennie, między 9 a 19.</p></header>
+          <div class="code"><button class="copy" type="button">Kopiuj</button><pre><span class="k">alias:</span> <span class="s">Sprzątanie, gdy dom jest pusty</span>
+<span class="k">triggers:</span>
+  - <span class="k">trigger:</span> state
+    <span class="k">entity_id:</span> zone.home
+    <span class="k">to:</span> <span class="s">"0"</span>
+    <span class="k">for:</span> <span class="s">"00:10:00"</span>
+<span class="k">conditions:</span>
+  - <span class="k">condition:</span> time
+    <span class="k">after:</span> <span class="s">"09:00:00"</span>
+    <span class="k">before:</span> <span class="s">"19:00:00"</span>
+<span class="k">actions:</span>
+  - <span class="k">action:</span> vacuum.start
+    <span class="k">target:</span> { <span class="k">entity_id:</span> vacuum.odkurzacz }</pre></div></article>
+        <article class="recipe"><header><h3>⏰ Budzik tylko w dni robocze</h3><p>Z integracją Polskie święta – bez budzenia 11 listopada.</p></header>
+          <div class="code"><button class="copy" type="button">Kopiuj</button><pre><span class="k">alias:</span> <span class="s">Poranne światło</span>
+<span class="k">triggers:</span>
+  - <span class="k">trigger:</span> time
+    <span class="k">at:</span> <span class="s">"06:30:00"</span>
+<span class="k">conditions:</span>
+  - <span class="k">condition:</span> state
+    <span class="k">entity_id:</span> binary_sensor.polskie_swieta_dzis_wolne
+    <span class="k">state:</span> <span class="s">"off"</span>
+<span class="k">actions:</span>
+  - <span class="k">action:</span> light.turn_on
+    <span class="k">target:</span> { <span class="k">entity_id:</span> light.sypialnia }
+    <span class="k">data:</span> { <span class="k">brightness_pct:</span> 40, <span class="k">transition:</span> 600 }</pre></div></article>
+        <article class="recipe"><header><h3>👕 Pranie skończone</h3><p>Nawet z „głupią” pralką i gniazdkiem z pomiarem mocy.</p></header>
+          <div class="code"><button class="copy" type="button">Kopiuj</button><pre><span class="k">alias:</span> <span class="s">Pranie skończone</span>
+<span class="k">triggers:</span>
+  - <span class="k">trigger:</span> numeric_state
+    <span class="k">entity_id:</span> sensor.gniazdko_pralka_moc
+    <span class="k">below:</span> 5
+    <span class="k">for:</span> <span class="s">"00:03:00"</span>
+<span class="k">conditions:</span>
+  <span class="c"># wcześniej pobierała ponad 50 W</span>
+  - <span class="k">condition:</span> template
+    <span class="k">value_template:</span> <span class="s">"{{ trigger.from_state.state | float(0) > 50 }}"</span>
+<span class="k">actions:</span>
+  - <span class="k">action:</span> notify.mobile_app_moj_telefon
+    <span class="k">data:</span> { <span class="k">message:</span> <span class="s">"Pranie gotowe!"</span> }</pre></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bezpieczenstwo" class="chapter" style="--c:var(--c7)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-shield"/></svg><span>07</span></div>
+        <div><div class="ch-kicker">Rozdział 7 · homeassistant.security</div><h2 class="ch-title">Bezpieczeństwo</h2>
+        <p class="ch-intro">Dom podłączony do internetu musi być zamknięty jak prawdziwe drzwi.</p></div></div>
+      <div class="alert"><i><svg><use href="#i-alert"/></svg></i><p><strong>Nigdy nie otwieraj portu 8123 w routerze na świat.</strong> Do dostępu z zewnątrz użyj Nabu Casa (płatne, wspiera rozwój HA) albo Tailscale (darmowa prywatna sieć).</p></div>
+      <ul class="rules">
+        <li><span>Włącz <strong>logowanie dwuetapowe</strong> dla administratorów.</span></li>
+        <li><span>Hasła trzymaj w <code>secrets.yaml</code> – nigdy na forach, czatach ani zrzutach ekranu.</span></li>
+        <li><span>Tokeny dostępu twórz tylko na chwilę i usuwaj nieużywane.</span></li>
+        <li><span>Z HACS instaluj popularne, aktualizowane repozytoria – to kod działający w Twoim domu.</span></li>
+        <li><span>Przed dużą aktualizacją zrób kopię zapasową – HA zrobi ją sam, jeśli zaznaczysz opcję.</span></li>
+        <li><span>Urządzenia z chmury producenta odcinaj, gdy działają też lokalnie.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problemy" class="chapter" style="--c:var(--c8)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-wrench"/></svg><span>08</span></div>
+        <div><div class="ch-kicker">Rozdział 8 · developer-tools</div><h2 class="ch-title">Gdy coś nie działa</h2>
+        <p class="ch-intro">Sześć kroków, które rozwiązują większość problemów – zanim zaczniesz szukać na forach.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="mini"><i><svg><use href="#i-check"/></svg></i><h3>Sprawdź konfigurację</h3></div><p>Narzędzia deweloperskie → YAML → <em>Sprawdź konfigurację</em>. Dopiero potem restart.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-bolt"/></svg></i><h3>Przeładuj zamiast restartu</h3></div><p>Automatyzacje, skrypty, szablony i pomocniki przeładujesz bez restartu całego systemu.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-puzzle"/></svg></i><h3>Testuj szablony</h3></div><p>Narzędzia deweloperskie → Szablon. Wklej <code>{{ states('sensor.x') }}</code> i od razu widzisz wynik.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-wrench"/></svg></i><h3>Ślady automatyzacji</h3></div><p>W edytorze automatyzacji kliknij <em>Ślady</em> – widać krok po kroku, gdzie się zatrzymała.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-book"/></svg></i><h3>Dzienniki</h3></div><p>Ustawienia → System → Dzienniki. Filtruj po nazwie integracji.</p></div>
+        <div class="card"><div class="mini"><i><svg><use href="#i-server"/></svg></i><h3>Za duża baza danych</h3></div><p>Wyklucz z historii czujniki zmieniające się co sekundę (<code>recorder: exclude:</code>).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="slowniczek" class="chapter" style="--c:var(--c9)">
+    <div class="wrap">
+      <div class="ch-head"><div class="ch-badge"><svg><use href="#i-book"/></svg><span>09</span></div>
+        <div><div class="ch-kicker">Rozdział 9 · glossary</div><h2 class="ch-title">Słowniczek</h2>
+        <p class="ch-intro">Pojęcia, które pojawiają się w każdym poradniku o Home Assistancie.</p></div></div>
+      <dl class="glossary">
+        <div><dt>Encja <code>light.salon</code></dt><dd>Pojedyncza rzecz znana HA: lampa, czujnik, przełącznik. Ma stan i atrybuty.</dd></div>
+        <div><dt>Urządzenie</dt><dd>Fizyczny sprzęt z kilkoma encjami (pralka: stan, czas do końca, temperatura).</dd></div>
+        <div><dt>Integracja</dt><dd>Połączenie z marką lub usługą: Tuya, Google Cast, Roborock.</dd></div>
+        <div><dt>Dodatek (add-on)</dt><dd>Osobny program działający obok HA, np. Zigbee2MQTT albo ESPHome.</dd></div>
+        <div><dt>Wyzwalacz · warunek · akcja</dt><dd>Trzy części automatyzacji: <em>kiedy</em>, <em>pod jakim warunkiem</em>, <em>co zrobić</em>.</dd></div>
+        <div><dt>Szablon <code>{{ … }}</code></dt><dd>Kawałek logiki (Jinja) do wyliczania tekstów i wartości.</dd></div>
+        <div><dt>Pomocnik</dt><dd>Przełącznik, liczba, data albo licznik tworzony w HA, np. „tryb gości”.</dd></div>
+        <div><dt>Obszar</dt><dd>Pokój lub strefa domu – grupuje urządzenia dla dashboardu i asystenta głosowego.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap credits">
+    <div class="logo">W</div>
+    <div>
+      <strong>Twórca: <a href="https://webdroonix.netlify.app/" target="_blank" rel="noopener">Webdroonix</a></strong> <span class="url">· webdroonix.netlify.app</span>
+      <p><a href="https://github.com/Webdroonix/ha-niezbednik" target="_blank" rel="noopener">Źródło strony na GitHubie</a> · Niezbędnik Home Assistanta · materiał poradnikowy, niezwiązany z Nabu Casa ani twórcami wymienionych integracji · nazwy marek należą do ich właścicieli.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.checklist input'));
+  var KEY = 'niezbednik-ha-lista', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('count').textContent = done + ' / ' + boxes.length;
+    document.getElementById('bar').style.width = (100 * done / boxes.length) + '%';
+  }
+  boxes.forEach(function (b) {
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function () { saved[b.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} update(); });
+  });
+  update();
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentNode.querySelector('pre'), text = pre.innerText;
+      function done(ok) { btn.textContent = ok ? 'Skopiowano ✓' : 'Zaznaczono'; setTimeout(function () { btn.textContent = 'Kopiuj'; }, 1600); }
+      function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(false); }
+      try { navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  // podświetlenie bieżącego rozdziału w pasku
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  var map = {}; tabs.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; a.style.setProperty('--c', 'var(' + a.dataset.c + ')'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          tabs.forEach(function (a) { a.classList.remove('on'); });
+          var a = map[en.target.id]; if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.chapter, .projects').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var USER = 'Webdroonix', TOPIC = 'webdroonix-ha', CACHE = 'niezbednik-projekty-v1';
+  var grid = document.getElementById('projGrid'), note = document.getElementById('projNote');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pretty(n) { return n.replace(/^ha-/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, function (c) { return c.toUpperCase(); }); }
+  function typeOf(topics, t) { if (t) return t; topics = topics || []; return topics.indexOf('hacs-plugin') >= 0 || topics.indexOf('lovelace-card') >= 0 ? 'plugin' : (topics.indexOf('hacs-integration') >= 0 ? 'integration' : 'other'); }
+  var LABEL = { plugin: 'karta', integration: 'integracja', other: 'projekt' };
+  function ago(iso) { var d = (Date.now() - Date.parse(iso)) / 86400000; return d < 1 ? 'dziś' : d < 2 ? 'wczoraj' : d < 31 ? Math.round(d) + ' dni temu' : new Date(iso).toLocaleDateString('pl-PL'); }
+  function render(list) {
+    if (!list.length) { grid.innerHTML = '<p class="proj-note">Brak projektów do pokazania.</p>'; return; }
+    grid.innerHTML = list.map(function (p) {
+      var hacs = p.public && p.type !== 'other' ? '<a class="btn primary" target="_blank" rel="noopener" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=' + USER + '&repository=' + encodeURIComponent(p.repo) + '&category=' + (p.type === 'plugin' ? 'plugin' : 'integration') + '">＋ Dodaj do HACS</a>' : '';
+      var gh = p.public ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">GitHub ↗</a>' : '';
+      var icon = p.icon ? '<img src="' + esc(p.icon) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(p.title.charAt(0)) + '</span>\'">' : '<span class="ph">' + esc(p.title.charAt(0)) + '</span>';
+      var stats = p.public ? '<span class="proj-stats">★ ' + (p.stars || 0) + ' · aktualizacja ' + ago(p.updated) + '</span>' : '';
+      return '<article class="proj"><div class="proj-top">' + icon + '<div style="min-width:0"><h3>' + esc(p.title) + '</h3><div class="meta"><span class="badge">' + LABEL[p.type] + '</span>' +
+        (p.beta ? '<span class="badge beta">beta</span>' : '') + (p.public ? '<span class="badge ok">dostępne</span>' : '<span class="badge soon">wkrótce</span>') + '</div></div></div>' +
+        '<p>' + esc(p.desc || 'Projekt Home Assistant.') + '</p>' + stats + (hacs || gh ? '<div class="actions">' + hacs + gh + '</div>' : '') + '</article>';
+    }).join('');
+  }
+  function merge(curated, api) {
+    var byRepo = {}, out = [];
+    curated.forEach(function (c) { byRepo[c.repo.toLowerCase()] = c; });
+    (api || []).forEach(function (r) {
+      var c = byRepo[r.name.toLowerCase()] || {};
+      delete byRepo[r.name.toLowerCase()];
+      out.push({ repo: r.name, title: c.title || pretty(r.name), desc: c.desc || r.description, type: typeOf(r.topics, c.type), beta: c.beta,
+        public: true, url: r.html_url, stars: r.stargazers_count, updated: r.pushed_at || r.updated_at, icon: 'icons/' + r.name + '.png' });
+    });
+    Object.keys(byRepo).forEach(function (k) { var c = byRepo[k]; out.push({ repo: c.repo, title: c.title, desc: c.desc, type: c.type, beta: c.beta, public: false, icon: 'icons/' + c.repo + '.png' }); });
+    var rank = { plugin: 0, integration: 1, other: 2 };
+    out.sort(function (a, b) { return (b.public - a.public) || (rank[a.type] - rank[b.type]) || a.title.localeCompare(b.title, 'pl'); });
+    return out;
+  }
+  function load() {
+    var curatedP = fetch('projects.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
+    var apiP = (cached && Date.now() - cached.t < 15 * 60000) ? Promise.resolve(cached.items) :
+      fetch('https://api.github.com/search/repositories?q=user:' + USER + '+topic:' + TOPIC + '&per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { try { localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), items: d.items })); } catch (e) {} return d.items; })
+        .catch(function () { note.textContent = 'Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.'; return cached ? cached.items : []; });
+    Promise.all([curatedP, apiP]).then(function (res) {
+      var list = merge(res[0], res[1]);
+      render(list);
+      var pub = list.filter(function (p) { return p.public; }).length;
+      if (!note.textContent) note.textContent = pub + ' z ' + list.length + ' projektów jest już publicznych. Projekty „wkrótce” pojawią się z przyciskiem HACS, gdy zostaną udostępnione.';
+    });
+  }
+  load();
+})();
+</script>
+
+</body>
+</html>
