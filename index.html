@@ -680,7 +680,7 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
   background:var(--surface); color:var(--muted); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.15); cursor:pointer; }
 .x-secrets b { color:var(--lamp); }
 .x-hint { position:fixed; right:16px; bottom:60px; z-index:9995; width:min(300px, calc(100vw - 32px)); padding:12px 14px; border-radius:16px; font:14px/1.5 var(--body);
-  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.2); display:none; }
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.2); display:none; max-height:min(70vh, 560px); overflow:auto; overscroll-behavior:contain; }
 .x-hint.show { display:block; } .x-hint li.ok { color:var(--ok); text-decoration:line-through; } .x-hint ul { margin:6px 0 0; padding-left:18px; }
 @media (prefers-reduced-motion: reduce) { .x-fall, .x-spark { display:none; } html.x-party :is(.hero, .overview, .projects, .tabs, main, footer) { animation:none; } }
 </style>
@@ -701,13 +701,15 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
   <div class="x-papal-btns"><button type="button" class="x-disco-go">🪩 Papieska dyskoteka</button>
   <a href="https://www.youtube.com/results?search_query=barka+pie%C5%9B%C5%84" target="_blank" rel="noopener">▶ Barka na YouTube</a></div></div>
 <button class="x-secrets" type="button" aria-expanded="false">🔍 Sekrety <b>0</b></button>
-<div class="x-hint"><strong>Na tej stronie schowało się 11 sekretów:</strong><ul>
-  <li data-s="win">Kliknij okna domu w nagłówku</li><li data-s="dark">Zgaś światło na stronie</li>
+<div class="x-hint"><strong>Na tej stronie schowało się 13 sekretów:</strong><ul>
+  <li data-s="win">Kliknij okna domu w nagłówku</li><li data-s="dark">Zgaś światło na stronie (na telefonie: przytrzymaj palec na tle)</li>
   <li data-s="2137">Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)</li><li data-s="konami">Kod Konami ↑↑↓↓←→←→BA (albo dyskoteka o 21:37)</li>
   <li data-s="logo">Kliknij 5× kropkę w tytule</li>
   <li data-s="grazyna">Wpisz „grazyna”</li><li data-s="robot">Złap robota na dole strony</li>
   <li data-s="gravity">Wpisz „grawitacja”</li><li data-s="door">Zapukaj 3× w drzwi domu</li>
-  <li data-s="sleep">Zostaw stronę w spokoju na 40 s</li><li data-s="tilt">Kliknij 2× w tło strony</li></ul></div>
+  <li data-s="sleep">Zostaw stronę w spokoju na 40 s</li><li data-s="tilt">Kliknij 2× w tło strony (na telefonie: stuknij 2×)</li>
+  <li data-s="shake">📱 Potrząśnij telefonem</li><li data-s="tiltbot">📱 Przechyl telefon – Grażyna pojedzie</li></ul>
+  <button type="button" class="x-sensors">📱 Włącz czujniki telefonu</button></div>
 <script>
 (function () {
   var root = document.documentElement, fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -716,7 +718,7 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
   var TOTAL = hint.querySelectorAll('li').length;
   function paint() { var n = Object.keys(found).length; badge.querySelector('b').textContent = n + '/' + TOTAL;
     hint.querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', !!found[li.dataset.s]); }); }
-  function secret(k, msg) { if (!found[k]) { found[k] = 1; try { localStorage.setItem('niezbednik-sekrety', JSON.stringify(found)); } catch (e) {} paint();
+  function secret(k, msg) { if (!found[k]) { try { navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {} found[k] = 1; try { localStorage.setItem('niezbednik-sekrety', JSON.stringify(found)); } catch (e) {} paint();
       toast('🏆 <b>Sekret odkryty!</b> ' + msg, Object.keys(found).length === TOTAL ? 'Wszystkie ' + TOTAL + ' – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (TOTAL - Object.keys(found).length)); if (Object.keys(found).length === TOTAL) rain(['🎉','💡','🏠','✨'], 40); } }
   badge.addEventListener('click', function () { var s = hint.classList.toggle('show'); badge.setAttribute('aria-expanded', s); });
   paint();
@@ -888,7 +890,8 @@ html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
     d.style.left = dx + 'px'; d.style.bottom = (24 + Math.random() * 20) + 'px'; document.body.appendChild(d); dust.push({ el: d, x: dx }); }
   setInterval(addDust, 4000); addDust(); addDust();
   (function move() {
-    if (!drag) { x += dir * speed; var max = innerWidth - 64; if (x > max || x < 6) { dir *= -1; x = Math.max(6, Math.min(max, x)); if (Math.random() < .4) say(says[Math.random() * says.length | 0]); }
+    var tl = window.X_tilt;
+    if (!drag) { if (tl != null && Math.abs(tl) > 5 && speed < 3) { x += tl * .25; dir = tl > 0 ? 1 : -1; } else x += dir * speed; var max = innerWidth - 64; if (x > max || x < 6) { dir *= -1; x = Math.max(6, Math.min(max, x)); if (Math.random() < .4) say(says[Math.random() * says.length | 0]); }
       r.style.left = x + 'px'; r.querySelector('svg').style.transform = 'rotate(' + (dir > 0 ? 90 : -90) + 'deg)';
       dust = dust.filter(function (d) { if (Math.abs(d.x - x - 29) < 20) { d.el.style.opacity = 0; d.el.style.transform = 'scale(0)'; setTimeout(function () { d.el.remove(); }, 300); return false; } return true; }); }
     requestAnimationFrame(move); })();
@@ -1021,6 +1024,86 @@ html.x-disco-on .x-disco-ctl { display:flex; }
   document.querySelector('.x-mute').addEventListener('click', function (e) { muted = !muted; if (master) master.gain.value = muted ? 0 : .5; e.target.textContent = muted ? '🔊 Muzyka' : '🔇 Cisza'; });
   document.querySelector('.x-stop').addEventListener('click', function () { window.X_disco(false); });
   var go = document.querySelector('.x-disco-go'); if (go) go.addEventListener('click', function () { window.X_disco(true); });
+})();
+</script>
+
+<!-- ===== EXTRAS 4: telefon – iskry pod palcem, potrząśnij, przechyl, przytrzymaj, wibracje, ekran główny ===== -->
+<style id="x4-style">
+.x-sensors { display:none; margin-top:10px; width:100%; padding:9px 12px; border-radius:12px; border:0; font:700 14px var(--body); background:var(--brand); color:#fff; cursor:pointer; }
+html.x-touch .x-sensors { display:block; }
+.x-tspark { position:fixed; z-index:9998; pointer-events:none; width:10px; height:10px; border-radius:50%; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, #fff, var(--lamp) 45%, transparent 70%); animation:xTs .8s ease-out forwards; }
+@keyframes xTs { to { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(2.2); } }
+.x-install { position:fixed; left:12px; right:12px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:9997; display:flex; gap:12px; align-items:center;
+  padding:12px 14px; border-radius:18px; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 14px 40px rgba(0,0,0,.3);
+  font:14px/1.4 var(--body); transform:translateY(160%); transition:transform .6s cubic-bezier(.2,.9,.3,1.2); }
+.x-install.show { transform:none; }
+.x-install img { width:44px; height:44px; border-radius:11px; flex:none; }
+.x-install b { display:block; } .x-install button { margin-left:auto; border:0; background:none; font-size:22px; color:var(--muted); }
+html.x-tilting .house { transition: transform .15s ease-out; }
+.x-hold { position:fixed; z-index:9998; pointer-events:none; width:70px; height:70px; margin:-35px 0 0 -35px; border-radius:50%; border:3px solid var(--lamp);
+  animation:xHold .6s linear forwards; }
+@keyframes xHold { from { transform:scale(.3); opacity:.2; } to { transform:scale(1); opacity:1; } }
+</style>
+<div class="x-install" role="dialog" aria-label="Dodaj do ekranu głównego"><img src="https://webdroonix.github.io/ha-niezbednik/apple-touch-icon.png" alt="">
+  <div><b>Dodaj Niezbędnik do ekranu głównego</b><span class="x-inst-txt"></span></div><button type="button" aria-label="Zamknij">×</button></div>
+<script>
+(function () {
+  var X = window.X || {}, root = document.documentElement, calm = X.calm;
+  var touch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+  if (!touch) return;
+  root.classList.add('x-touch');
+  var toast = X.toast || function () {}, secret = X.secret || function () {};
+
+  /* iskry pod palcem */
+  var lastS = 0;
+  addEventListener('touchmove', function (e) { if (calm || Date.now() - lastS < 35) return; lastS = Date.now(); var t = e.touches[0], s = document.createElement('i');
+    s.className = 'x-tspark'; s.style.left = t.clientX + 'px'; s.style.top = t.clientY + 'px';
+    s.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px'); s.style.setProperty('--dy', (Math.random() * 50 - 25) + 'px');
+    document.body.appendChild(s); setTimeout(function () { s.remove(); }, 800); }, { passive: true });
+
+  /* podwójne stuknięcie w tło = fala + trzęsienie; przytrzymanie = latarka */
+  var lastTap = 0, holdT, holdEl, sx, sy;
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (e.touches.length > 1 || e.target.closest('a,button,input,label,pre,.x-robot,.x-hint')) return;
+    sx = t.clientX; sy = t.clientY;
+    var now = Date.now(); if (now - lastTap < 300) { lastTap = 0; window.dispatchEvent(new MouseEvent('dblclick', { clientX: sx, clientY: sy, bubbles: true })); return; } lastTap = now;
+    holdEl = document.createElement('i'); holdEl.className = 'x-hold'; holdEl.style.left = sx + 'px'; holdEl.style.top = sy + 'px'; document.body.appendChild(holdEl);
+    holdT = setTimeout(function () { var sw = document.querySelector('.x-switch'); if (sw) sw.click(); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} cancelHold(); }, 650); }, { passive: true });
+  function cancelHold() { clearTimeout(holdT); if (holdEl) { holdEl.remove(); holdEl = null; } }
+  addEventListener('touchmove', function (e) { var t = e.touches[0]; if (Math.hypot(t.clientX - sx, t.clientY - sy) > 12) cancelHold(); }, { passive: true });
+  addEventListener('touchend', cancelHold, { passive: true }); addEventListener('touchcancel', cancelHold, { passive: true });
+
+  /* czujniki: potrząśnij → dyskoteka, przechyl → Grażyna jedzie, domek się przechyla */
+  var house = document.querySelector('.house'), shakeT = 0, tiltSeen = 0, on = false;
+  function motion(e) { var a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+    var g = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+    if (g > 24 && Date.now() - shakeT > 1500) { shakeT = Date.now(); secret('shake', 'Potrząśnięty, nie zmieszany.'); if (window.X_disco) window.X_disco(); try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (x) {} } }
+  function orient(e) { if (e.gamma == null) return; window.X_tilt = e.gamma;
+    if (house) { root.classList.add('x-tilting'); house.style.transform = 'perspective(600px) rotateY(' + (e.gamma * .5) + 'deg) rotateX(' + (Math.max(-30, Math.min(30, (e.beta || 45) - 45)) * -.4) + 'deg)'; }
+    if (Math.abs(e.gamma) > 15 && ++tiltSeen > 30) secret('tiltbot', 'Grażyna na sterowanie.'); }
+  function enable() { if (on) return; on = true; addEventListener('devicemotion', motion); addEventListener('deviceorientation', orient);
+    toast('<b>sensor.telefon</b> → on 📱', 'Potrząśnij albo przechyl telefon'); document.querySelector('.x-sensors').textContent = '📱 Czujniki włączone ✓'; }
+  var btn = document.querySelector('.x-sensors');
+  btn.addEventListener('click', function () {
+    var need = window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function';
+    if (need) { DeviceMotionEvent.requestPermission().then(function (r) { if (r === 'granted') { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(function () {}); enable(); }
+      else toast('<b>sensor.telefon</b> → odmowa', 'Zezwól na „Ruch i orientacja”'); }).catch(function () {}); }
+    else enable(); });
+  if (!(window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function')) enable();   // Android – bez pytania
+
+  /* wibracje w rytm dyskoteki (Android) */
+  new MutationObserver(function () { if (root.classList.contains('x-beat') && root.classList.contains('x-disco-on')) { try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} } })
+    .observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  /* dodaj do ekranu głównego */
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var inst = document.querySelector('.x-install'), dismissed = false; try { dismissed = localStorage.getItem('x-install') === '1'; } catch (e) {}
+  var deferred = null; addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  if (!standalone && !dismissed && !calm) setTimeout(function () {
+    inst.querySelector('.x-inst-txt').textContent = ios ? 'Stuknij „Udostępnij” ⬆️ → „Do ekranu początkowego”. Otworzy się jak aplikacja.' : (deferred ? 'Stuknij tutaj – zainstaluje się jak aplikacja.' : 'Menu przeglądarki ⋮ → „Dodaj do ekranu głównego”.');
+    inst.classList.add('show'); }, 25000);
+  inst.addEventListener('click', function (e) { if (e.target.closest('button')) { inst.classList.remove('show'); try { localStorage.setItem('x-install', '1'); } catch (x) {} return; }
+    if (deferred) { deferred.prompt(); deferred = null; inst.classList.remove('show'); } });
 })();
 </script>
 
