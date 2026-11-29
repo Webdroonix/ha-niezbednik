@@ -614,5 +614,176 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
 })();
 </script>
 
+<!-- ===== EXTRAS: kursor-lampka, latarka, 21:37, tryb imprezy, sekrety ===== -->
+<style id="x-style">
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.x-cur, html.x-cur * { cursor: none !important; }
+}
+.x-dot, .x-ring { position:fixed; left:0; top:0; pointer-events:none; z-index:9999; border-radius:50%; transform:translate(-50%,-50%); }
+.x-dot { width:8px; height:8px; background:var(--lamp); box-shadow:0 0 12px 3px color-mix(in srgb, var(--lamp) 70%, transparent); transition: width .2s, height .2s, background .2s; }
+.x-ring { width:36px; height:36px; border:2px solid color-mix(in srgb, var(--brand) 70%, transparent); transition: width .25s, height .25s, border-color .25s, background .25s; }
+.x-ring.hot { width:62px; height:62px; border-color:var(--lamp); background: color-mix(in srgb, var(--lamp) 14%, transparent); }
+.x-ring.down { width:24px; height:24px; }
+.x-ring .x-emo { position:absolute; inset:0; display:grid; place-items:center; font-size:22px; }
+.x-spark { position:fixed; pointer-events:none; z-index:9998; width:5px; height:5px; border-radius:50%; background:var(--lamp); transform:translate(-50%,-50%); animation:xSpark .7s ease-out forwards; }
+@keyframes xSpark { to { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2); } }
+.x-progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:9997; background:linear-gradient(90deg, var(--c1), var(--c3), var(--c5), var(--lamp)); box-shadow:0 0 8px var(--brand); }
+/* latarka */
+.x-dark { position:fixed; inset:0; z-index:9990; pointer-events:none; opacity:0; transition:opacity .6s;
+  background: radial-gradient(circle 170px at var(--mx,50%) var(--my,50%), rgba(0,0,0,0) 0, rgba(0,0,0,.15) 55%, rgba(3,6,10,.94) 100%); }
+html.x-lightsoff .x-dark { opacity:1; }
+.x-switch { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); font:600 14px var(--body); cursor:pointer; }
+.x-switch i { width:34px; height:20px; border-radius:10px; background:var(--line); position:relative; transition:background .3s; }
+.x-switch i::after { content:""; position:absolute; left:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .3s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+html.x-lightsoff .x-switch i { background:var(--lamp); } html.x-lightsoff .x-switch i::after { left:16px; }
+/* okna domu w nagłówku – klikalne */
+.house .x-win { cursor:pointer; transition: fill .4s; }
+.house .x-win.on { fill:#ffe7a3; } .house .x-win.off { fill:#2b3a45; }
+/* toasty „na żywo” */
+.x-toasts { position:fixed; left:16px; bottom:16px; z-index:9995; display:flex; flex-direction:column; gap:8px; pointer-events:none; max-width:min(380px, calc(100vw - 32px)); }
+.x-toast { font:500 13px/1.35 var(--mono); padding:10px 14px; border-radius:14px; background:color-mix(in srgb, var(--code-bg) 92%, transparent); color:var(--code-ink);
+  border:1px solid rgba(255,255,255,.12); box-shadow:0 10px 30px rgba(0,0,0,.35); backdrop-filter:blur(8px); animation:xIn .45s cubic-bezier(.2,.9,.3,1.3); }
+.x-toast b { color:var(--lamp); font-weight:600; } .x-toast small { display:block; opacity:.6; font-size:11px; }
+.x-toast.out { animation:xOut .4s forwards; }
+@keyframes xIn { from { opacity:0; transform:translateY(16px) scale(.96); } }
+@keyframes xOut { to { opacity:0; transform:translateX(-30px); } }
+/* 21:37 */
+.x-papal { position:fixed; left:50%; top:18px; z-index:9996; transform:translate(-50%,-160%); transition:transform .7s cubic-bezier(.2,.9,.3,1.2);
+  width:min(560px, calc(100vw - 24px)); padding:16px 18px; border-radius:20px; background:linear-gradient(135deg,#fff8e7,#ffe9b3); color:#3e2c12;
+  border:1px solid #e9c46a; box-shadow:0 20px 50px rgba(0,0,0,.3); font:500 15px/1.45 var(--body); }
+.x-papal.show { transform:translate(-50%,0); }
+.x-papal h3 { margin:0 0 4px; font:700 20px var(--display); } .x-papal pre { margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#3e2c12; color:#ffe9b3; font:12px/1.5 var(--mono); white-space:pre-wrap; }
+.x-papal button { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:#3e2c12; }
+.x-fall { position:fixed; top:-40px; z-index:9994; pointer-events:none; font-size:28px; animation:xFall linear forwards; }
+@keyframes xFall { to { transform:translateY(calc(100vh + 80px)) rotate(var(--r)); } }
+/* tryb imprezy */
+html.x-party body { animation:xHue 3s linear infinite; }
+@keyframes xHue { to { filter:hue-rotate(360deg); } }
+html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
+@keyframes xBounce { to { transform:translateY(-8px) rotate(-1deg); } }
+/* sekrety */
+.x-secrets { position:fixed; right:16px; bottom:16px; z-index:9995; font:600 13px var(--body); padding:8px 12px; border-radius:999px;
+  background:var(--surface); color:var(--muted); border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.15); cursor:pointer; }
+.x-secrets b { color:var(--lamp); }
+.x-hint { position:fixed; right:16px; bottom:60px; z-index:9995; width:min(300px, calc(100vw - 32px)); padding:12px 14px; border-radius:16px; font:14px/1.5 var(--body);
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.2); display:none; }
+.x-hint.show { display:block; } .x-hint li.ok { color:var(--ok); text-decoration:line-through; } .x-hint ul { margin:6px 0 0; padding-left:18px; }
+@media (prefers-reduced-motion: reduce) { .x-fall, .x-spark { display:none; } html.x-party body { animation:none; } }
+</style>
+<div class="x-progress" aria-hidden="true"></div>
+<div class="x-dark" aria-hidden="true"></div>
+<div class="x-toasts" aria-live="polite"></div>
+<div class="x-papal" role="status"><button aria-label="Zamknij">×</button><h3>🕯️ 21:37 – godzina papieska</h3>
+  Dom wie, która jest godzina. Kremówki podane, Grażyna wraca do bazy z szacunkiem.
+<pre>automation:
+  - alias: "Kremówka o 21:37"
+    triggers:
+      - trigger: time
+        at: "21:37:00"
+    actions:
+      - action: notify.wszyscy
+        data:
+          message: "21:37 🍰 czas na kremówkę"</pre></div>
+<button class="x-secrets" type="button" aria-expanded="false">🔍 Sekrety <b>0/5</b></button>
+<div class="x-hint"><strong>Na tej stronie schowało się 5 sekretów:</strong><ul>
+  <li data-s="win">Kliknij okna domu w nagłówku</li><li data-s="dark">Zgaś światło na stronie</li>
+  <li data-s="2137">Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)</li><li data-s="konami">Kod Konami ↑↑↓↓←→←→BA</li>
+  <li data-s="logo">Kliknij 5× kropkę w tytule</li></ul></div>
+<script>
+(function () {
+  var root = document.documentElement, fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var found = {}; try { found = JSON.parse(localStorage.getItem('niezbednik-sekrety') || '{}') || {}; } catch (e) {}
+  var badge = document.querySelector('.x-secrets'), hint = document.querySelector('.x-hint');
+  function paint() { var n = Object.keys(found).length; badge.querySelector('b').textContent = n + '/5';
+    hint.querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', !!found[li.dataset.s]); }); }
+  function secret(k, msg) { if (!found[k]) { found[k] = 1; try { localStorage.setItem('niezbednik-sekrety', JSON.stringify(found)); } catch (e) {} paint();
+      toast('🏆 <b>Sekret odkryty!</b> ' + msg, Object.keys(found).length === 5 ? 'Wszystkie 5 – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (5 - Object.keys(found).length)); if (Object.keys(found).length === 5) rain(['🎉','💡','🏠','✨'], 40); } }
+  badge.addEventListener('click', function () { var s = hint.classList.toggle('show'); badge.setAttribute('aria-expanded', s); });
+  paint();
+
+  /* toasty */
+  var box = document.querySelector('.x-toasts');
+  function toast(html, small) { var t = document.createElement('div'); t.className = 'x-toast'; t.innerHTML = html + (small ? '<small>' + small + '</small>' : '');
+    box.appendChild(t); while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 5200); }
+
+  /* kursor-lampka */
+  var mx = innerWidth / 2, my = innerHeight / 2;
+  if (fine && !calm) {
+    root.classList.add('x-cur');
+    var dot = document.createElement('div'), ring = document.createElement('div'); dot.className = 'x-dot'; ring.className = 'x-ring';
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    var rx = mx, ry = my, last = 0, lx = mx, ly = my;
+    addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      var v = Math.hypot(mx - lx, my - ly); lx = mx; ly = my;
+      if (v > 28 && Date.now() - last > 30) { last = Date.now(); var s = document.createElement('i'); s.className = 'x-spark';
+        s.style.left = mx + 'px'; s.style.top = my + 'px'; s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); s.style.setProperty('--dy', (Math.random() * 40 - 10) + 'px');
+        document.body.appendChild(s); setTimeout(function () { s.remove(); }, 700); } }, { passive: true });
+    (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    document.addEventListener('mouseover', function (e) { ring.classList.toggle('hot', !!e.target.closest('a,button,label,input,summary,.copy,.x-win,h1 em')); });
+    addEventListener('mousedown', function () { ring.classList.add('down'); }); addEventListener('mouseup', function () { ring.classList.remove('down'); });
+    root.x_ring = ring;
+  }
+  addEventListener('mousemove', function (e) { root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+  addEventListener('touchmove', function (e) { var t = e.touches[0]; root.style.setProperty('--mx', t.clientX + 'px'); root.style.setProperty('--my', t.clientY + 'px'); }, { passive: true });
+
+  /* pasek postępu czytania */
+  var bar = document.querySelector('.x-progress');
+  addEventListener('scroll', function () { var h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; }, { passive: true });
+
+  /* latarka – zgaś światło */
+  var by = document.querySelector('.hero .byline');
+  var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'x-switch'; sw.innerHTML = '<i></i><span>Zgaś światło</span>';
+  if (by) by.parentNode.insertBefore(sw, by.nextSibling);
+  sw.addEventListener('click', function () { var off = root.classList.toggle('x-lightsoff'); sw.querySelector('span').textContent = off ? 'Zapal światło' : 'Zgaś światło';
+    if (off) { toast('<b>light.strona</b> → off', 'Tryb latarki: świeci tylko kursor 🔦'); secret('dark', 'Latarka w ręku.'); } });
+
+  /* okna domu – klik zapala/gasi, nocą same się świecą */
+  var wins = document.querySelectorAll('.house rect[width="56"]'), lit = 0;
+  var night = (function (h) { return h >= 18 || h < 6; })(new Date().getHours());
+  wins.forEach(function (w, i) { w.classList.add('x-win', (night || i === 0) ? 'on' : 'off');
+    w.addEventListener('click', function () { var on = !w.classList.contains('on'); w.classList.toggle('on', on); w.classList.toggle('off', !on);
+      toast('<b>light.okno_' + (i + 1) + '</b> → ' + (on ? 'on' : 'off'), 'Kliknięcie w dashboardzie = usługa light.toggle'); if (++lit >= 3) secret('win', 'Okna sterowane jak w HA.'); }); });
+
+  /* kropka w tytule */
+  var em = document.querySelector('h1 em'), clicks = 0, ct;
+  if (em) { em.style.cursor = 'pointer'; em.addEventListener('click', function () { clearTimeout(ct); ct = setTimeout(function () { clicks = 0; }, 1500);
+    em.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.8)' }, { transform: 'scale(1)' }], { duration: 300 });
+    if (++clicks >= 5) { clicks = 0; secret('logo', 'Kropka to też encja.'); toast('<b>binary_sensor.dom_jest_madry</b> → <b>bardzo on</b>'); } }); }
+
+  /* deszcz emoji */
+  function rain(set, n) { if (calm) return; for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { var f = document.createElement('span'); f.className = 'x-fall';
+    f.textContent = set[i % set.length]; f.style.left = Math.random() * 100 + 'vw'; f.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    f.style.animationDuration = (2.5 + Math.random() * 2.5) + 's'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 5200); }, i * 70); })(i); }
+
+  /* 21:37 */
+  var papal = document.querySelector('.x-papal'), papalShown = false;
+  function papalMode(auto) { papal.classList.add('show'); rain(['🍰', '🕯️', '☕'], 36); secret('2137', 'Godzina papieska.');
+    if (root.x_ring) { root.x_ring.innerHTML = '<span class="x-emo">🍰</span>'; setTimeout(function () { root.x_ring.innerHTML = ''; }, 60000); }
+    setTimeout(function () { papal.classList.remove('show'); }, auto ? 60000 : 14000); }
+  papal.querySelector('button').addEventListener('click', function () { papal.classList.remove('show'); });
+  setInterval(function () { var d = new Date(); if (d.getHours() === 21 && d.getMinutes() === 37 && !papalShown) { papalShown = true; papalMode(true); } }, 5000);
+
+  /* klawiatura: 2137, Konami */
+  var buf = '', K = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], ki = 0;
+  addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    buf = (buf + e.key).slice(-4); if (buf === '2137') papalMode(false);
+    ki = (e.key === K[ki] || e.key.toLowerCase() === K[ki]) ? ki + 1 : (e.key === K[0] ? 1 : 0);
+    if (ki === K.length) { ki = 0; var on = root.classList.toggle('x-party'); secret('konami', 'Tryb imprezy!');
+      toast('<b>scene.impreza</b> → ' + (on ? 'on 🪩' : 'off'), on ? 'Wpisz kod jeszcze raz, żeby wyłączyć' : ''); if (on) rain(['🪩','🎶','💃','🕺'], 30); }
+  });
+
+  /* „na żywo z domu” – przykładowe zdarzenia */
+  var ev = [['vacuum.grazyna', 'cleaning', 'Grażyna ruszyła do salonu 🧹'], ['sensor.pralka_etap', 'wirowanie', 'Pralka wiruje 1200 obr./min 🌀'],
+    ['light.salon', 'on', 'Po zmroku zapaliło się światło 💡'], ['binary_sensor.drzwi', 'off', 'Drzwi zamknięte 🚪'], ['sensor.zastepstwa_dzis', '1', 'Nowe zastępstwo w szkole 🏫'],
+    ['climate.piec', 'heat', 'Piec grzeje dom 🔥 modulacja 42%'], ['automation.dobranoc', 'triggered', 'Dobranoc – wszystko zgaszone 🌙']];
+  var ei = Math.floor(Math.random() * ev.length);
+  setTimeout(function tick() { if (!document.hidden) { var x = ev[ei++ % ev.length]; toast('<b>' + x[0] + '</b> → ' + x[1], x[2] + ' · przykład'); }
+    setTimeout(tick, 22000 + Math.random() * 12000); }, 6000);
+})();
+</script>
+
 </body>
 </html>
