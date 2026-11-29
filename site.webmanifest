@@ -1,0 +1,2 @@
+{"name":"Niezbędnik Home Assistanta","short_name":"Niezbędnik HA","start_url":"./","display":"standalone","background_color":"#0b131a","theme_color":"#0a84c6",
+ "icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"favicon.svg","sizes":"any","type":"image/svg+xml"}]}

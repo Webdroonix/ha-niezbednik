@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Niezbędnik Home Assistanta</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0a84c6">
+<meta property="og:title" content="Niezbędnik Home Assistanta">
+<meta property="og:description" content="Poradnik po polsku: instalacja, dodatki, polskie integracje, gotowe automatyzacje – i sekrety do znalezienia.">
+<meta property="og:image" content="https://webdroonix.github.io/ha-niezbednik/icon-512.png">
+
 <meta name="description" content="Niezbędnik Home Assistanta po polsku: instalacja, dodatki, dashboard, polskie integracje, gotowe automatyzacje i projekty Webdroonix.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 
@@ -654,7 +663,10 @@ html.x-lightsoff .x-switch i { background:var(--lamp); } html.x-lightsoff .x-swi
   border:1px solid #e9c46a; box-shadow:0 20px 50px rgba(0,0,0,.3); font:500 15px/1.45 var(--body); }
 .x-papal.show { transform:translate(-50%,0); }
 .x-papal h3 { margin:0 0 4px; font:700 20px var(--display); } .x-papal pre { margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#3e2c12; color:#ffe9b3; font:12px/1.5 var(--mono); white-space:pre-wrap; }
-.x-papal button { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:#3e2c12; }
+.x-papal-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.x-papal-btns button, .x-papal-btns a { position:static; font:700 14px var(--body); padding:9px 14px; border-radius:999px; border:0; cursor:pointer; text-decoration:none; background:#3e2c12; color:#ffe9b3; }
+.x-papal-btns a { background:#c4302b; color:#fff; }
+.x-papal > button { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:#3e2c12; }
 .x-fall { position:fixed; top:-40px; z-index:9994; pointer-events:none; font-size:28px; animation:xFall linear forwards; }
 @keyframes xFall { to { transform:translateY(calc(100vh + 80px)) rotate(var(--r)); } }
 /* tryb imprezy */
@@ -684,21 +696,27 @@ html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
     actions:
       - action: notify.wszyscy
         data:
-          message: "21:37 🍰 czas na kremówkę"</pre></div>
-<button class="x-secrets" type="button" aria-expanded="false">🔍 Sekrety <b>0/5</b></button>
-<div class="x-hint"><strong>Na tej stronie schowało się 5 sekretów:</strong><ul>
+          message: "21:37 🍰 czas na kremówkę"</pre>
+  <div class="x-papal-btns"><button type="button" class="x-disco-go">🪩 Papieska dyskoteka</button>
+  <a href="https://www.youtube.com/results?search_query=barka+pie%C5%9B%C5%84" target="_blank" rel="noopener">▶ Barka na YouTube</a></div></div>
+<button class="x-secrets" type="button" aria-expanded="false">🔍 Sekrety <b>0</b></button>
+<div class="x-hint"><strong>Na tej stronie schowało się 11 sekretów:</strong><ul>
   <li data-s="win">Kliknij okna domu w nagłówku</li><li data-s="dark">Zgaś światło na stronie</li>
-  <li data-s="2137">Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)</li><li data-s="konami">Kod Konami ↑↑↓↓←→←→BA</li>
-  <li data-s="logo">Kliknij 5× kropkę w tytule</li></ul></div>
+  <li data-s="2137">Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)</li><li data-s="konami">Kod Konami ↑↑↓↓←→←→BA (albo dyskoteka o 21:37)</li>
+  <li data-s="logo">Kliknij 5× kropkę w tytule</li>
+  <li data-s="grazyna">Wpisz „grazyna”</li><li data-s="robot">Złap robota na dole strony</li>
+  <li data-s="gravity">Wpisz „grawitacja”</li><li data-s="door">Zapukaj 3× w drzwi domu</li>
+  <li data-s="sleep">Zostaw stronę w spokoju na 40 s</li><li data-s="tilt">Kliknij 2× w tło strony</li></ul></div>
 <script>
 (function () {
   var root = document.documentElement, fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var found = {}; try { found = JSON.parse(localStorage.getItem('niezbednik-sekrety') || '{}') || {}; } catch (e) {}
   var badge = document.querySelector('.x-secrets'), hint = document.querySelector('.x-hint');
-  function paint() { var n = Object.keys(found).length; badge.querySelector('b').textContent = n + '/5';
+  var TOTAL = hint.querySelectorAll('li').length;
+  function paint() { var n = Object.keys(found).length; badge.querySelector('b').textContent = n + '/' + TOTAL;
     hint.querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', !!found[li.dataset.s]); }); }
   function secret(k, msg) { if (!found[k]) { found[k] = 1; try { localStorage.setItem('niezbednik-sekrety', JSON.stringify(found)); } catch (e) {} paint();
-      toast('🏆 <b>Sekret odkryty!</b> ' + msg, Object.keys(found).length === 5 ? 'Wszystkie 5 – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (5 - Object.keys(found).length)); if (Object.keys(found).length === 5) rain(['🎉','💡','🏠','✨'], 40); } }
+      toast('🏆 <b>Sekret odkryty!</b> ' + msg, Object.keys(found).length === TOTAL ? 'Wszystkie ' + TOTAL + ' – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (TOTAL - Object.keys(found).length)); if (Object.keys(found).length === TOTAL) rain(['🎉','💡','🏠','✨'], 40); } }
   badge.addEventListener('click', function () { var s = hint.classList.toggle('show'); badge.setAttribute('aria-expanded', s); });
   paint();
 
@@ -762,7 +780,7 @@ html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
   function papalMode(auto) { papal.classList.add('show'); rain(['🍰', '🕯️', '☕'], 36); secret('2137', 'Godzina papieska.');
     if (root.x_ring) { root.x_ring.innerHTML = '<span class="x-emo">🍰</span>'; setTimeout(function () { root.x_ring.innerHTML = ''; }, 60000); }
     setTimeout(function () { papal.classList.remove('show'); }, auto ? 60000 : 14000); }
-  papal.querySelector('button').addEventListener('click', function () { papal.classList.remove('show'); });
+  papal.querySelector(':scope > button').addEventListener('click', function () { papal.classList.remove('show'); });
   setInterval(function () { var d = new Date(); if (d.getHours() === 21 && d.getMinutes() === 37 && !papalShown) { papalShown = true; papalMode(true); } }, 5000);
 
   /* klawiatura: 2137, Konami */
@@ -770,11 +788,12 @@ html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
   addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input,textarea')) return;
     buf = (buf + e.key).slice(-4); if (buf === '2137') papalMode(false);
+    if (window.X_keys) window.X_keys(e.key);
     ki = (e.key === K[ki] || e.key.toLowerCase() === K[ki]) ? ki + 1 : (e.key === K[0] ? 1 : 0);
-    if (ki === K.length) { ki = 0; var on = root.classList.toggle('x-party'); secret('konami', 'Tryb imprezy!');
-      toast('<b>scene.impreza</b> → ' + (on ? 'on 🪩' : 'off'), on ? 'Wpisz kod jeszcze raz, żeby wyłączyć' : ''); if (on) rain(['🪩','🎶','💃','🕺'], 30); }
+    if (ki === K.length) { ki = 0; if (window.X_disco) window.X_disco(); }
   });
 
+  window.X = { toast: toast, secret: secret, rain: rain, calm: calm, fine: fine };
   /* „na żywo z domu” – przykładowe zdarzenia */
   var ev = [['vacuum.grazyna', 'cleaning', 'Grażyna ruszyła do salonu 🧹'], ['sensor.pralka_etap', 'wirowanie', 'Pralka wiruje 1200 obr./min 🌀'],
     ['light.salon', 'on', 'Po zmroku zapaliło się światło 💡'], ['binary_sensor.drzwi', 'off', 'Drzwi zamknięte 🚪'], ['sensor.zastepstwa_dzis', '1', 'Nowe zastępstwo w szkole 🏫'],
@@ -782,6 +801,221 @@ html.x-party .house { animation:xBounce .45s ease-in-out infinite alternate; }
   var ei = Math.floor(Math.random() * ev.length);
   setTimeout(function tick() { if (!document.hidden) { var x = ev[ei++ % ev.length]; toast('<b>' + x[0] + '</b> → ' + x[1], x[2] + ' · przykład'); }
     setTimeout(tick, 22000 + Math.random() * 12000); }, 6000);
+})();
+</script>
+
+<!-- ===== EXTRAS 2: boot, Grażyna, grawitacja, wygaszacz, tilt, odszyfrowywanie ===== -->
+<style id="x2-style">
+.x-boot { position:fixed; inset:0; z-index:10000; background:#05090d; color:#7ee787; font:14px/1.6 var(--mono); padding:6vh 6vw; overflow:hidden; cursor:pointer; transition:opacity .6s, transform .6s; }
+.x-boot.done { opacity:0; transform:scale(1.04); pointer-events:none; }
+.x-boot .ok { color:#7ee787; } .x-boot .w { color:#ffc14d; } .x-boot .b { color:#58a6ff; } .x-boot small { position:absolute; right:24px; bottom:18px; color:#6e7681; }
+.x-boot .cur { display:inline-block; width:9px; height:16px; background:#7ee787; vertical-align:-3px; animation:xBl .8s steps(1) infinite; }
+@keyframes xBl { 50% { opacity:0; } }
+.x-boot h2 { font:800 clamp(28px,6vw,64px)/1 var(--display); color:#fff; margin:18px 0 0; letter-spacing:-.02em; opacity:0; transform:translateY(12px); transition:all .5s; }
+.x-boot h2.in { opacity:1; transform:none; } .x-boot h2 em { color:var(--lamp); font-style:normal; }
+/* Grażyna na dole strony */
+.x-robot { position:fixed; bottom:10px; left:0; z-index:9993; width:58px; height:58px; cursor:grab; touch-action:none; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.x-robot svg { width:100%; height:100%; transition:transform .3s; }
+.x-robot.spin svg { animation:xSpin .5s linear infinite; }
+@keyframes xSpin { to { transform:rotate(360deg); } }
+.x-robot .bubble { position:absolute; bottom:64px; left:50%; transform:translateX(-50%); white-space:nowrap; font:600 12px var(--body); padding:6px 10px; border-radius:12px;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 6px 16px rgba(0,0,0,.2); opacity:0; transition:opacity .3s; pointer-events:none; }
+.x-robot .bubble.show { opacity:1; }
+.x-dust { position:fixed; z-index:9992; width:6px; height:6px; border-radius:50%; background:#9e8f7a; pointer-events:none; transition:opacity .3s, transform .3s; }
+/* wielkie sprzątanie */
+.x-sweep { position:fixed; top:0; bottom:0; left:-30vw; width:30vw; z-index:9991; pointer-events:none;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 35%, transparent) 40%, var(--bg) 70%); animation:xSweep 2.4s ease-in-out forwards; }
+@keyframes xSweep { to { left:110vw; } }
+/* grawitacja */
+.x-fallen { transition: transform 1.2s cubic-bezier(.5,0,.75,0), opacity 1.2s; }
+html.x-grav .x-fallen { transform: translateY(var(--fy)) rotate(var(--fr)) !important; }
+.x-grav-btn { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); z-index:9996; padding:16px 26px; border-radius:999px; border:0; font:700 18px var(--display);
+  background:var(--lamp); color:#2b1d00; box-shadow:0 14px 40px rgba(0,0,0,.35); cursor:pointer; display:none; }
+html.x-grav .x-grav-btn { display:block; animation:xIn .5s; }
+/* wygaszacz – YAML deszcz */
+.x-saver { position:fixed; inset:0; z-index:9989; background:rgba(3,7,11,.96); opacity:0; pointer-events:none; transition:opacity 1s; }
+.x-saver.on { opacity:1; pointer-events:auto; }
+.x-saver canvas { width:100%; height:100%; display:block; }
+.x-saver .msg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font:800 clamp(26px,5vw,54px)/1.1 var(--display); text-shadow:0 0 30px var(--brand); }
+.x-saver .msg small { display:block; font:500 15px var(--mono); color:#7ee787; margin-top:12px; text-shadow:none; }
+/* tilt 3D kart */
+.x-tilt { transition: transform .15s ease-out; transform-style:preserve-3d; will-change:transform; }
+html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
+@keyframes xWob { 20% { transform:rotate(1.2deg) scale(.99); } 40% { transform:rotate(-1.2deg); } 60% { transform:rotate(.8deg) scale(1.01); } 80% { transform:rotate(-.4deg); } }
+.x-ripple { position:fixed; z-index:9990; width:20px; height:20px; border-radius:50%; border:3px solid var(--lamp); transform:translate(-50%,-50%); pointer-events:none; animation:xRip .9s ease-out forwards; }
+@keyframes xRip { to { width:600px; height:600px; opacity:0; } }
+.x-knock { position:fixed; z-index:9996; font:800 22px var(--display); color:var(--lamp); pointer-events:none; animation:xKnock .8s ease-out forwards; }
+@keyframes xKnock { to { transform:translateY(-40px) scale(1.4); opacity:0; } }
+.x-open { position:fixed; inset:0; z-index:9996; display:grid; place-items:center; background:radial-gradient(circle at 50% 50%, #ffe7a3, #f2a91c 40%, #2b1d00); color:#2b1d00;
+  font:800 clamp(26px,5vw,60px)/1.1 var(--display); text-align:center; animation:xDoor 3.2s ease-in-out forwards; pointer-events:none; }
+.x-open small { display:block; font:500 16px var(--body); margin-top:10px; }
+@keyframes xDoor { 0% { clip-path:circle(0 at 50% 60%); } 25%,75% { clip-path:circle(150% at 50% 60%); } 100% { clip-path:circle(150% at 50% 60%); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .x-boot, .x-robot, .x-saver { display:none !important; } }
+</style>
+<div class="x-saver" aria-hidden="true"><canvas></canvas><div class="msg">Dom śpi 💤<small>automation.wygaszacz → on · rusz myszką</small></div></div>
+<button class="x-grav-btn" type="button">↑ Przywróć grawitację</button>
+<script>
+(function () {
+  var X = window.X || {}, root = document.documentElement, calm = X.calm;
+  if (calm) return;
+  var toast = X.toast || function () {}, secret = X.secret || function () {}, rain = X.rain || function () {};
+
+  /* ---------- 1. ekran startowy (raz na sesję) ---------- */
+  try { var seen = sessionStorage.getItem('x-boot'); } catch (e) { seen = 1; }
+  if (!seen) {
+    try { sessionStorage.setItem('x-boot', 1); } catch (e) {}
+    var b = document.createElement('div'); b.className = 'x-boot'; b.innerHTML = '<div class="log"></div><h2>Niezbędnik <em>Home Assistanta</em></h2><small>kliknij, żeby pominąć</small>';
+    document.body.appendChild(b);
+    var lines = [['b', 'Home Assistant 2026.11 – start systemu…'], ['ok', '✔ Ładowanie integracji: light, climate, vacuum'], ['ok', '✔ Grażyna: zadokowana, bateria 100%'],
+      ['ok', '✔ Pralka: czeka na skarpetki'], ['w', '⚠ sensor.kremowki: niski stan zapasów'], ['ok', '✔ Zigbee: 42 urządzenia online'], ['ok', '✔ Automatyzacje: 128 włączonych'],
+      ['b', '→ Otwieram poradnik…']], i = 0, log = b.querySelector('.log'), t;
+    function next() { if (i < lines.length) { var d = document.createElement('div'); d.className = lines[i][0]; d.textContent = lines[i][1]; log.appendChild(d); i++; t = setTimeout(next, 170 + Math.random() * 180); }
+      else { log.insertAdjacentHTML('beforeend', '<span class="cur"></span>'); b.querySelector('h2').classList.add('in'); t = setTimeout(end, 1100); } }
+    function end() { clearTimeout(t); b.classList.add('done'); setTimeout(function () { b.remove(); }, 700); }
+    b.addEventListener('click', end); addEventListener('keydown', function k() { end(); removeEventListener('keydown', k); });
+    next();
+  }
+
+  /* ---------- 2. Grażyna jeździ po dole strony ---------- */
+  var r = document.createElement('div'); r.className = 'x-robot'; r.setAttribute('aria-hidden', 'true');
+  r.innerHTML = '<div class="bubble"></div><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#f5f7fa" stroke="#90a4ae" stroke-width="2"/><circle cx="30" cy="30" r="19" fill="#cfd8dc"/><circle cx="30" cy="17" r="7" fill="#37474f"/><circle cx="30" cy="17" r="3" fill="#4fc3f7"/><rect x="18" y="44" width="24" height="4" rx="2" fill="#90a4ae"/></svg>';
+  document.body.appendChild(r);
+  var x = 40, dir = 1, speed = 1.1, drag = false, caught = 0, bub = r.querySelector('.bubble'), dust = [];
+  var says = ['Brrrum 🧹', 'Tu był okruszek!', 'Nie depcz mi kabla', 'Szukam stacji…', '517 sprzątań i nic', 'Kto tu jadł kremówkę?', 'Wolne – sprzątam!'];
+  function say(t) { bub.textContent = t; bub.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(function () { bub.classList.remove('show'); }, 2200); }
+  function addDust() { if (dust.length > 6) return; var d = document.createElement('i'); d.className = 'x-dust'; var dx = Math.random() * (innerWidth - 40) + 20;
+    d.style.left = dx + 'px'; d.style.bottom = (24 + Math.random() * 20) + 'px'; document.body.appendChild(d); dust.push({ el: d, x: dx }); }
+  setInterval(addDust, 4000); addDust(); addDust();
+  (function move() {
+    if (!drag) { x += dir * speed; var max = innerWidth - 64; if (x > max || x < 6) { dir *= -1; x = Math.max(6, Math.min(max, x)); if (Math.random() < .4) say(says[Math.random() * says.length | 0]); }
+      r.style.left = x + 'px'; r.querySelector('svg').style.transform = 'rotate(' + (dir > 0 ? 90 : -90) + 'deg)';
+      dust = dust.filter(function (d) { if (Math.abs(d.x - x - 29) < 20) { d.el.style.opacity = 0; d.el.style.transform = 'scale(0)'; setTimeout(function () { d.el.remove(); }, 300); return false; } return true; }); }
+    requestAnimationFrame(move); })();
+  r.addEventListener('pointerdown', function (e) { drag = true; r.setPointerCapture(e.pointerId); r.classList.add('spin'); say('Puść mnie! 😵'); });
+  r.addEventListener('pointermove', function (e) { if (!drag) return; x = e.clientX - 29; r.style.left = x + 'px'; r.style.bottom = Math.max(10, innerHeight - e.clientY - 29) + 'px'; });
+  r.addEventListener('pointerup', function () { drag = false; r.classList.remove('spin'); r.style.transition = 'bottom .5s cubic-bezier(.5,1.6,.5,1)'; r.style.bottom = '10px';
+    setTimeout(function () { r.style.transition = ''; }, 600); say('Dzięki… chyba 🙃'); if (++caught >= 1) secret('robot', 'Złapałeś Grażynę.'); });
+
+  function bigClean() { say('WIELKIE SPRZĄTANIE!'); speed = 7; r.classList.add('spin'); var s = document.createElement('div'); s.className = 'x-sweep'; document.body.appendChild(s);
+    toast('<b>vacuum.grazyna</b> → cleaning', 'Tryb turbo: cała strona'); setTimeout(function () { s.remove(); speed = 1.1; r.classList.remove('spin'); say('Czysto ✨'); rain(['✨', '🧽', '🫧'], 24); }, 2500);
+    secret('grazyna', 'Grażyna na turbo.'); }
+
+  /* ---------- 3. klawiatura: grazyna, grawitacja ---------- */
+  var kb = '';
+  window.X_keys = function (k) { if (k.length !== 1) return; kb = (kb + k.toLowerCase()).slice(-12);
+    if (/grazyna$|grażyna$/.test(kb)) { kb = ''; bigClean(); }
+    if (/grawitacja$|gravity$/.test(kb)) { kb = ''; gravity(true); } };
+  function gravity(on) {
+    var els = document.querySelectorAll('.chapter .card, .chapter li, .ov-item, .overview a, .proj-card, .chapter h2, .hero h1, .hero .lead, pre');
+    if (on) { els.forEach(function (el, i) { el.classList.add('x-fallen'); var rc = el.getBoundingClientRect();
+        el.style.setProperty('--fy', (innerHeight - rc.top + 200 + Math.random() * 300) + 'px'); el.style.setProperty('--fr', (Math.random() * 90 - 45) + 'deg'); el.style.transitionDelay = (Math.random() * .5) + 's'; });
+      requestAnimationFrame(function () { root.classList.add('x-grav'); }); toast('<b>physics.grawitacja</b> → 9.81 m/s²', 'Wszystko spadło 😬'); secret('gravity', 'Newton byłby dumny.'); }
+    else { root.classList.remove('x-grav'); setTimeout(function () { els.forEach(function (el) { el.classList.remove('x-fallen'); el.style.transitionDelay = ''; }); }, 1300); } }
+  document.querySelector('.x-grav-btn').addEventListener('click', function () { gravity(false); });
+
+  /* ---------- 4. wygaszacz po 40 s bezczynności ---------- */
+  var saver = document.querySelector('.x-saver'), cv = saver.querySelector('canvas'), cx = cv.getContext('2d'), idle, raf, cols = [];
+  var words = 'light.turn_on trigger: state for: 00:05:00 binary_sensor vacuum.grazyna 21:37 automation: action: climate kremówka mode: restart sensor.pralka zigbee mqtt'.split(' ');
+  function draw() { cx.fillStyle = 'rgba(3,7,11,.12)'; cx.fillRect(0, 0, cv.width, cv.height); cx.font = '14px monospace';
+    cols.forEach(function (c, i) { cx.fillStyle = i % 7 === 0 ? '#ffc14d' : '#2ea043'; cx.fillText(c.w[c.n % c.w.length], i * 18, c.y);
+      c.y += 16; c.n++; if (c.y > cv.height && Math.random() > .975) { c.y = 0; c.w = words[Math.random() * words.length | 0]; c.n = 0; } }); raf = requestAnimationFrame(draw); }
+  function sleep() { cv.width = innerWidth; cv.height = innerHeight; cols = []; for (var i = 0; i < innerWidth / 18; i++) cols.push({ y: Math.random() * -500, w: words[Math.random() * words.length | 0], n: 0 });
+    saver.classList.add('on'); draw(); secret('sleep', 'Dom poszedł spać.'); }
+  function wake() { if (saver.classList.contains('on')) { saver.classList.remove('on'); cancelAnimationFrame(raf); toast('<b>automation.wygaszacz</b> → off', 'Dzień dobry 👋'); }
+    clearTimeout(idle); idle = setTimeout(sleep, 40000); }
+  ['mousemove', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (e) { addEventListener(e, wake, { passive: true }); }); wake();
+
+  /* ---------- 5. karty przechylają się w 3D za kursorem ---------- */
+  if (X.fine) document.querySelectorAll('.chapter .card, .proj-card, .overview a').forEach(function (el) {
+    el.classList.add('x-tilt');
+    el.addEventListener('mousemove', function (e) { var b = el.getBoundingClientRect(), px = (e.clientX - b.left) / b.width - .5, py = (e.clientY - b.top) / b.height - .5;
+      el.style.transform = 'perspective(700px) rotateY(' + (px * 10) + 'deg) rotateX(' + (-py * 10) + 'deg) translateZ(6px)'; });
+    el.addEventListener('mouseleave', function () { el.style.transform = ''; }); });
+
+  /* ---------- 6. podwójne kliknięcie w tło – fala i trzęsienie ---------- */
+  addEventListener('dblclick', function (e) { if (e.target.closest('a,button,pre,input,label,.x-robot')) return;
+    var w = document.createElement('i'); w.className = 'x-ripple'; w.style.left = e.clientX + 'px'; w.style.top = e.clientY + 'px'; document.body.appendChild(w); setTimeout(function () { w.remove(); }, 900);
+    root.classList.remove('x-wobble'); void root.offsetWidth; root.classList.add('x-wobble'); setTimeout(function () { root.classList.remove('x-wobble'); }, 1000);
+    secret('tilt', 'Trzęsienie domu.'); });
+
+  /* ---------- 7. pukanie do drzwi ---------- */
+  var door = document.querySelector('.house rect[x="184"]'), knocks = 0, kt;
+  if (door) { door.style.cursor = 'pointer'; door.addEventListener('click', function (e) { clearTimeout(kt); kt = setTimeout(function () { knocks = 0; }, 1400);
+    var k = document.createElement('div'); k.className = 'x-knock'; k.textContent = 'puk!'; k.style.left = e.clientX + 'px'; k.style.top = (e.clientY - 20) + 'px'; document.body.appendChild(k); setTimeout(function () { k.remove(); }, 800);
+    if (++knocks >= 3) { knocks = 0; var o = document.createElement('div'); o.className = 'x-open'; o.innerHTML = '<div>Proszę, wejdź! 🏠<small>binary_sensor.drzwi → on · lock.wejscie → unlocked</small></div>'; document.body.appendChild(o);
+      setTimeout(function () { o.remove(); }, 3300); secret('door', 'Drzwi otwarte.'); } }); }
+
+  /* ---------- 8. nagłówki rozdziałów „odszyfrowują się” ---------- */
+  if ('IntersectionObserver' in window) {
+    var chars = '01{}[]:#_./ABCDEFGHIJKLMNOPRSTUWZ';
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting || en.target.dataset.x) return; en.target.dataset.x = 1;
+      var el = en.target, fin = el.textContent, f = 0, n = fin.length; (function step() { el.textContent = fin.split('').map(function (c, i) { return i < f ? c : (c === ' ' ? ' ' : chars[Math.random() * chars.length | 0]); }).join('');
+        f += Math.max(1, n / 18); if (f < n + 1) requestAnimationFrame(step); else el.textContent = fin; })(); }); }, { threshold: .6 });
+    document.querySelectorAll('.ch-title').forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+<!-- ===== EXTRAS 3: dyskoteka (kula, reflektory, własny bit z Web Audio) ===== -->
+<style id="x3-style">
+.x-disco { position:fixed; inset:0; z-index:9988; pointer-events:none; opacity:0; transition:opacity .6s; overflow:hidden; }
+html.x-disco-on .x-disco { opacity:1; }
+.x-disco .ball { position:absolute; left:50%; top:-10px; width:90px; height:90px; margin-left:-45px; border-radius:50%;
+  background: conic-gradient(from 0deg, #ddd, #888, #fff, #777, #eee, #999, #fff, #888, #ddd);
+  box-shadow: 0 0 40px rgba(255,255,255,.7), inset -10px -10px 25px rgba(0,0,0,.4); animation:xBall 3s linear infinite; }
+.x-disco .ball::before { content:""; position:absolute; left:50%; top:-40px; width:2px; height:40px; background:#aaa; }
+.x-disco .ball::after { content:""; position:absolute; inset:0; border-radius:50%;
+  background: repeating-linear-gradient(0deg, transparent 0 8px, rgba(0,0,0,.25) 8px 9px), repeating-linear-gradient(90deg, transparent 0 8px, rgba(0,0,0,.25) 8px 9px); }
+@keyframes xBall { to { filter:hue-rotate(360deg) brightness(1.2); } }
+.x-disco .beam { position:absolute; top:40px; left:50%; width:14vw; height:130vh; transform-origin:50% 0; mix-blend-mode:screen; opacity:.38;
+  background:linear-gradient(to bottom, var(--bc), transparent 85%); clip-path:polygon(45% 0, 55% 0, 100% 100%, 0 100%); animation:xBeam var(--bd) ease-in-out infinite alternate; }
+@keyframes xBeam { from { transform:translateX(-50%) rotate(var(--a1)); } to { transform:translateX(-50%) rotate(var(--a2)); } }
+.x-disco .dots { position:absolute; inset:0; background-image: radial-gradient(circle, rgba(255,255,255,.9) 0 2px, transparent 3px); background-size:70px 70px; animation:xDots 6s linear infinite; opacity:.5; }
+@keyframes xDots { to { background-position:280px 140px; } }
+html.x-disco-on.x-beat body { transform:scale(1.006); } html.x-disco-on body { transition: transform .08s; }
+.x-disco-ctl { position:fixed; right:16px; bottom:64px; z-index:9996; display:none; gap:6px; }
+html.x-disco-on .x-disco-ctl { display:flex; }
+.x-disco-ctl button { font:700 13px var(--body); padding:8px 12px; border-radius:999px; border:0; cursor:pointer; background:#111; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,.35); }
+</style>
+<div class="x-disco" aria-hidden="true"><div class="dots"></div><div class="ball"></div></div>
+<div class="x-disco-ctl"><button type="button" class="x-mute">🔇 Cisza</button><button type="button" class="x-stop">⏹ Koniec imprezy</button></div>
+<script>
+(function () {
+  var X = window.X || {}, root = document.documentElement, disco = document.querySelector('.x-disco');
+  [['#ff2fb4', '-38deg', '20deg', '3.1s'], ['#30e3ff', '30deg', '-25deg', '2.6s'], ['#ffe14d', '-15deg', '40deg', '3.7s'], ['#7cff4d', '45deg', '-10deg', '2.2s'], ['#a16bff', '-45deg', '5deg', '4.1s']]
+    .forEach(function (b) { var d = document.createElement('div'); d.className = 'beam'; d.style.setProperty('--bc', b[0]); d.style.setProperty('--a1', b[1]); d.style.setProperty('--a2', b[2]); d.style.setProperty('--bd', b[3]); disco.appendChild(d); });
+
+  /* własny, oryginalny bit disco 124 BPM (Web Audio – bez nagrań) */
+  var ac, timer, step = 0, muted = false, master;
+  var bass = [41, 41, 53, 41, 44, 44, 56, 44, 39, 39, 51, 39, 46, 46, 58, 46];
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function kick(t) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+    g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.connect(g).connect(master); o.start(t); o.stop(t + .26); }
+  function hat(t, open) { var len = open ? .18 : .04, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = buf; f.type = 'highpass'; f.frequency.value = 7000; g.gain.setValueAtTime(open ? .18 : .12, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f).connect(g).connect(master); s.start(t); }
+  function clap(t) { var buf = ac.createBuffer(1, ac.sampleRate * .15, ac.sampleRate), d = buf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 1800);
+    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1500; g.gain.value = .35; s.connect(f).connect(g).connect(master); s.start(t); }
+  function bassNote(t, m) { var o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz(m);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(220, t + .2); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+    o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + .24); }
+  function startBeat() {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    ac.resume(); master = master || ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination);
+    var spb = 60 / 124 / 4, next = ac.currentTime + .05; clearInterval(timer);
+    timer = setInterval(function () { while (next < ac.currentTime + .12) { var s = step % 16;
+        if (s % 4 === 0) { kick(next); setTimeout(function () { root.classList.add('x-beat'); setTimeout(function () { root.classList.remove('x-beat'); }, 90); }, (next - ac.currentTime) * 1000); }
+        if (s % 4 === 2) hat(next, true); else hat(next, false); if (s === 4 || s === 12) clap(next); if (s % 2 === 0) bassNote(next, bass[(step / 2 | 0) % 16]);
+        step++; next += spb; } }, 25);
+  }
+  function stopBeat() { clearInterval(timer); if (ac) ac.suspend(); }
+  window.X_disco = function (on) { on = on === undefined ? !root.classList.contains('x-disco-on') : on;
+    root.classList.toggle('x-disco-on', on); root.classList.toggle('x-party', on);
+    if (on) { startBeat(); X.toast && X.toast('<b>scene.dyskoteka</b> → on 🪩', 'Bit 124 BPM · ' + (muted ? 'wyciszony' : 'głośno!')); X.rain && X.rain(['🪩', '🎶', '💃', '🕺', '✨'], 30); X.secret && X.secret('konami', 'Dyskoteka!'); }
+    else stopBeat(); };
+  document.querySelector('.x-mute').addEventListener('click', function (e) { muted = !muted; if (master) master.gain.value = muted ? 0 : .5; e.target.textContent = muted ? '🔊 Muzyka' : '🔇 Cisza'; });
+  document.querySelector('.x-stop').addEventListener('click', function () { window.X_disco(false); });
+  var go = document.querySelector('.x-disco-go'); if (go) go.addEventListener('click', function () { window.X_disco(true); });
 })();
 </script>
 
