@@ -9,7 +9,7 @@
     "repo": "ha-discord-dom",
     "title": "Discord – bot domowy",
     "type": "integration",
-    "desc": "Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, kalendarz adwentowy i polskie święta."
+    "desc": "Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki."
   },
   {
     "repo": "ha-animated-appliance-card",
