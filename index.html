@@ -1154,7 +1154,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EN = (function(){ var l=(location.search.match(/[?&]lang=(pl|en)/)||[])[1]; if (l) return l==='en'; try { var v=localStorage.getItem('nz-lang'); if (v) return v==='en'; } catch(e) {} return !/^pl/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'pl'); })();
   function L(pl,en){ return EN ? en : pl; }
-  var HN = {'Nowy Rok':"New Year's Day",'Trzech Króli':'Epiphany','Walentynki':"Valentine's Day",'Tłusty Czwartek':'Fat Thursday (doughnut day)','Dzień Kobiet':"Women's Day",'Wielkanoc':'Easter','Lany Poniedziałek':'Wet Monday (Śmigus-dyngus)','Święto Pracy':'Labour Day','Święto Konstytucji 3 Maja':'Constitution Day','Zielone Świątki':'Pentecost','Dzień Matki':"Mother's Day (PL)",'Dzień Dziecka':"Children's Day",'Boże Ciało':'Corpus Christi','Dzień Ojca':"Father's Day (PL)",'Wniebowzięcie NMP':'Assumption Day','Wszystkich Świętych':"All Saints' Day",'Święto Niepodległości':'Independence Day','Andrzejki':"St Andrew's Eve",'Mikołajki':"St Nicholas' Day",'Wigilia':'Christmas Eve (Wigilia)','Boże Narodzenie':'Christmas Day','Drugi dzień świąt':'Second day of Christmas','Sylwester':"New Year's Eve"};
+  var HN = {'Nowy Rok':"New Year's Day",'Trzech Króli':'Epiphany','Walentynki':"Valentine's Day",'Tłusty Czwartek':'Fat Thursday (doughnut day)','Dzień Kobiet':"Women's Day",'Wielkanoc':'Easter','Lany Poniedziałek':'Wet Monday (Śmigus-dyngus)','Święto Pracy':'Labour Day','Święto Konstytucji 3 Maja':'Constitution Day','Zielone Świątki':'Pentecost','Dzień Matki':"Mother's Day (PL)",'Dzień Dziecka':"Children's Day",'Boże Ciało':'Corpus Christi','Dzień Ojca':"Father's Day (PL)",'Wniebowzięcie NMP':'Assumption Day','Wszystkich Świętych':"All Saints' Day",'Święto Niepodległości':'Independence Day','Andrzejki':"St Andrew's Eve",'Urodziny strony':"This site's birthday",'Urodziny Webdroonix na GitHubie':"Webdroonix's GitHub birthday",'Mikołajki':"St Nicholas' Day",'Wigilia':'Christmas Eve (Wigilia)','Boże Narodzenie':'Christmas Day','Drugi dzień świąt':'Second day of Christmas','Sylwester':"New Year's Eve"};
   function hn(n){ return EN ? (HN[n]||n) : n; }
   function D(y,m,d){ return new Date(y,m-1,d); }
   function easter(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return D(y,mo,da); }
@@ -1164,9 +1164,10 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     [D(y,3,8),'Dzień Kobiet','🌷'],[E,'Wielkanoc','🐣'],[add(E,1),'Lany Poniedziałek','💦'],[D(y,5,1),'Święto Pracy','🇵🇱'],
     [D(y,5,3),'Święto Konstytucji 3 Maja','🇵🇱'],[add(E,49),'Zielone Świątki','🌿'],[D(y,5,26),'Dzień Matki','💐'],[D(y,6,1),'Dzień Dziecka','🎈'],
     [add(E,60),'Boże Ciało','⛪'],[D(y,6,23),'Dzień Ojca','👔'],[D(y,8,15),'Wniebowzięcie NMP','🌾'],[D(y,11,1),'Wszystkich Świętych','🕯️'],
-    [D(y,11,11),'Święto Niepodległości','🇵🇱'],[D(y,11,29),'Andrzejki','🕯️'],[D(y,12,6),'Mikołajki','🎅'],[D(y,12,24),'Wigilia','⭐'],
+    [D(y,11,11),'Święto Niepodległości','🇵🇱'],[D(y,7,31),'Urodziny Webdroonix na GitHubie','🎉'],[D(y,11,29),'Urodziny strony','🎂'],[D(y,11,29),'Andrzejki','🕯️'],[D(y,12,6),'Mikołajki','🎅'],[D(y,12,24),'Wigilia','⭐'],
     [D(y,12,25),'Boże Narodzenie','🎄'],[D(y,12,26),'Drugi dzień świąt','🎁'],[D(y,12,31),'Sylwester','🥂'] ]; }
   function dayDiff(a,b){ return Math.round((D(b.getFullYear(),b.getMonth()+1,b.getDate())-D(a.getFullYear(),a.getMonth()+1,a.getDate()))/864e5); }
+  function lat(n){ return EN ? (n===1?'1 year':n+' years') : (n===1?'1 rok':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?n+' lata':n+' lat'); }
   function dni(n){ return EN ? (n===1?'1 day':n+' days') : (n===1?'1 dzień':n+' dni'); }
   var now = new Date(), Y = now.getFullYear(), M = now.getMonth()+1, Dd = now.getDate();
   var E = easter(Y), today = D(Y,M,Dd);
@@ -1188,8 +1189,10 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   else if (M===6 && Dd===1) season = 'dziendziecka';
   else if (M===11 && Dd<=2) season = 'zaduszki';
   else if (M===11 && (Dd===10||Dd===11)) season = 'niepodleglosci';
-  else if (M===11 && Dd===29) season = 'andrzejki';
+  else if (M===11 && Dd===29) season = Y>2026 ? 'urodziny' : 'andrzejki';
+  else if (M===7 && Dd===31) season = 'urodzinygh';
   var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1];
+  var BORN = D(2026,11,29), wiek = Math.max(1, Y-2026), wiekGH = Math.max(1, Y-2025);
   if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } }
 
   var anchor = document.querySelector('.overview');
@@ -1283,6 +1286,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     dziendziecka:{bg:'#1e3a8a',acc:'#fde047',h:'Dzień Dziecka 🎈',p:'Wszystkiego najlepszego dla młodszych i starszych dzieci HA.',rain:'🎈',deco:'party'},
     zaduszki:{bg:'#1c1917',acc:'#fbbf24',h:'Wszystkich Świętych 🕯️',p:'Dzień zadumy. Strona na chwilę wycisza się i świeci tylko zniczami.',rain:'🕯️',deco:'candle'},
     niepodleglosci:{bg:'#991b1b',acc:'#ffffff',h:'Narodowe Święto Niepodległości 🇵🇱',p:'11 listopada – flaga na kominie domu i polskie dodatki do HA.',rain:'🇵🇱',deco:'flag'},
+    urodziny:{bg:'#9d174d',acc:'#fde047',h:'Urodziny strony! 🎂 Już '+lat(wiek),p:'Niezbędnik wystartował 29 listopada 2026. Dziękuję, że tu zaglądasz! A że to też Andrzejki – kliknij domek i lej wosk.',rain:'🎉',deco:'cake'},
+    urodzinygh:{bg:'#1e1b4b',acc:'#a5f3fc',h:'Urodziny Webdroonix na GitHubie 🎉',p:'Konto powstało 31 lipca 2025 – dziś mija '+lat(wiekGH)+' kodowania dla Home Assistanta. Zostaw gwiazdkę w prezencie ⭐',rain:'🎂',deco:'cake'},
     andrzejki:{bg:'#312e81',acc:'#c4b5fd',h:'Andrzejki 🕯️',p:'Wróżba na dziś: Twój dom będzie jeszcze mądrzejszy. Kliknij dom, żeby lać wosk.',rain:'✨',deco:'candle'}
   };
   var TE = {
@@ -1302,6 +1307,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     dziendziecka:['Children’s Day 🎈','Best wishes to all the young and not-so-young HA kids.'],
     zaduszki:['All Saints’ Day 🕯️','Poles light candles at cemeteries tonight. The page goes quiet and glows with candles.'],
     niepodleglosci:['Polish Independence Day 🇵🇱','11 November – a flag on the chimney and Polish add-ons for HA.'],
+    urodziny:['Happy birthday, website! 🎂 '+lat(wiek)+' old','The Essentials launched on 29 November 2026. Thanks for visiting! It’s also St Andrew’s Eve – click the house to pour wax.'],
+    urodzinygh:['Webdroonix’s GitHub birthday 🎉','The account was born on 31 July 2025 – '+lat(wiekGH)+' of building for Home Assistant. A star makes a great present ⭐'],
     andrzejki:['St Andrew’s Eve 🕯️','Polish fortune-telling night. Click the house to pour wax and see your fortune.']
   };
   var t = season && T[season];
@@ -1309,7 +1316,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 
   if (!t) {
     var nx = upcoming(1)[0];
-    sec.innerHTML = '<div class="x5-strip"><span>'+nx[2]+' '+L('Najbliższe święto','Next Polish holiday')+': <b>'+hn(nx[1])+'</b> '+L('za ','in ')+dni(dayDiff(today,nx[0]))+'</span>'+promo(L('Twój HA też może to wiedzieć – Polskie święta (HACS)','Polish holidays for Home Assistant (HACS)'))+'</div>';
+    sec.innerHTML = '<div class="x5-strip"><span>'+nx[2]+' '+L('Najbliższe święto','Next Polish holiday')+': <b>'+hn(nx[1])+'</b> '+L('za ','in ')+dni(dayDiff(today,nx[0]))+'</span><span style="color:var(--muted)">'+L('🎂 strona działa od ','🎂 online for ')+dni(Math.max(1,dayDiff(BORN,today)))+'</span>'+promo(L('Twój HA też może to wiedzieć – Polskie święta (HACS)','Polish holidays for Home Assistant (HACS)'))+'</div>';
     return;
   }
   var adv = season==='adwent'||season==='mikolajki'||season==='wigilia';
@@ -1342,6 +1349,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   else if (t.deco==='crown') svg('<path d="M244 70 L246 46 L255 58 L261 42 L267 58 L276 46 L278 70 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>');
   else if (t.deco==='heart') svg('<path d="M140 200 C120 186 122 168 134 168 C140 168 140 174 140 176 C140 174 140 168 146 168 C158 168 160 186 140 200 Z" fill="#e11d48"/>');
   else if (t.deco==='egg') svg('<ellipse cx="160" cy="268" rx="9" ry="12" fill="#f472b6"/><ellipse cx="240" cy="268" rx="9" ry="12" fill="#60a5fa"/><path d="M151 266 h18 M231 266 h18" stroke="#fff" stroke-width="3"/>');
+  else if (t.deco==='cake') { var cn='', k, nC=Math.min(t===T.urodziny?wiek:wiekGH,6); for (k=0;k<nC;k++){ var cx=258+(k+.5)*(44/nC); cn+='<rect x="'+(cx-1.5).toFixed(1)+'" y="226" width="3" height="10" fill="'+cols[k%5]+'"/><path class="bulb" d="M'+cx.toFixed(1)+' 217 c3 4 2 8 0 8 c-2 0 -3 -4 0 -8z" fill="#fbbf24" style="animation-delay:'+(k%3)*.3+'s"/>'; }
+    svg('<g transform="translate(-16 0)"><rect x="250" y="236" width="60" height="16" rx="4" fill="#f9a8d4"/><rect x="246" y="250" width="68" height="22" rx="5" fill="#fbcfe8"/><path d="M250 244 q7 6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M246 260 q8.5 6 17 0 t17 0 t17 0 t17 0" fill="none" stroke="#ec4899" stroke-width="3"/><ellipse cx="280" cy="274" rx="40" ry="5" fill="#cbd5e1"/>'+cn+'</g>'); }
   else if (t.deco==='candle') svg('<g transform="translate(200 252)"><rect x="-8" y="0" width="16" height="22" rx="3" fill="#b91c1c"/><path d="M0 -14 C6 -6 4 0 0 0 C-4 0 -6 -6 0 -14Z" fill="#fbbf24" class="bulb"/></g>');
 
   // ---------- niebo: śnieg, deszcz emoji, fajerwerki (jedno płótno, pauza w tle)
@@ -1373,7 +1382,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   }
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', function(){ running = !document.hidden; if (running) requestAnimationFrame(frame); });
-  if (season==='andrzejki' && house) house.addEventListener('click', function(){ var w=EN?['A new integration this year','Zero Wi-Fi outages','The robot will find your lost sock','Power bill 20 % lower','HACS without errors']:['Nowa integracja w tym roku','Zero awarii Wi-Fi','Robot sam znajdzie skarpetkę','Rachunek za prąd niższy o 20 %','HACS bez błędów']; var b=house.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/3,'#fbbf24',40); var tp=sec.querySelector('p'); if (tp) tp.textContent=L('🔮 Wróżba z wosku: ','🔮 Your wax fortune: ')+w[Math.floor(Math.random()*w.length)]+'.'; });
+  if ((season==='andrzejki'||season==='urodziny') && house) house.addEventListener('click', function(){ var w=EN?['A new integration this year','Zero Wi-Fi outages','The robot will find your lost sock','Power bill 20 % lower','HACS without errors']:['Nowa integracja w tym roku','Zero awarii Wi-Fi','Robot sam znajdzie skarpetkę','Rachunek za prąd niższy o 20 %','HACS bez błędów']; var b=house.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/3,'#fbbf24',40); var tp=sec.querySelector('p'); if (tp) tp.textContent=L('🔮 Wróżba z wosku: ','🔮 Your wax fortune: ')+w[Math.floor(Math.random()*w.length)]+'.'; });
 })();
 </script>
 
