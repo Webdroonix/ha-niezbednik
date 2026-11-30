@@ -1152,6 +1152,10 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   var REPO = 'https://github.com/Webdroonix/ha-swieta-pl';
   var GH = 'https://github.com/Webdroonix/';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = (function(){ var l=(location.search.match(/[?&]lang=(pl|en)/)||[])[1]; if (l) return l==='en'; try { var v=localStorage.getItem('nz-lang'); if (v) return v==='en'; } catch(e) {} return !/^pl/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'pl'); })();
+  function L(pl,en){ return EN ? en : pl; }
+  var HN = {'Nowy Rok':"New Year's Day",'Trzech Króli':'Epiphany','Walentynki':"Valentine's Day",'Tłusty Czwartek':'Fat Thursday (doughnut day)','Dzień Kobiet':"Women's Day",'Wielkanoc':'Easter','Lany Poniedziałek':'Wet Monday (Śmigus-dyngus)','Święto Pracy':'Labour Day','Święto Konstytucji 3 Maja':'Constitution Day','Zielone Świątki':'Pentecost','Dzień Matki':"Mother's Day (PL)",'Dzień Dziecka':"Children's Day",'Boże Ciało':'Corpus Christi','Dzień Ojca':"Father's Day (PL)",'Wniebowzięcie NMP':'Assumption Day','Wszystkich Świętych':"All Saints' Day",'Święto Niepodległości':'Independence Day','Andrzejki':"St Andrew's Eve",'Mikołajki':"St Nicholas' Day",'Wigilia':'Christmas Eve (Wigilia)','Boże Narodzenie':'Christmas Day','Drugi dzień świąt':'Second day of Christmas','Sylwester':"New Year's Eve"};
+  function hn(n){ return EN ? (HN[n]||n) : n; }
   function D(y,m,d){ return new Date(y,m-1,d); }
   function easter(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return D(y,mo,da); }
   function add(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
@@ -1163,7 +1167,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     [D(y,11,11),'Święto Niepodległości','🇵🇱'],[D(y,11,29),'Andrzejki','🕯️'],[D(y,12,6),'Mikołajki','🎅'],[D(y,12,24),'Wigilia','⭐'],
     [D(y,12,25),'Boże Narodzenie','🎄'],[D(y,12,26),'Drugi dzień świąt','🎁'],[D(y,12,31),'Sylwester','🥂'] ]; }
   function dayDiff(a,b){ return Math.round((D(b.getFullYear(),b.getMonth()+1,b.getDate())-D(a.getFullYear(),a.getMonth()+1,a.getDate()))/864e5); }
-  function dni(n){ return n===1?'1 dzień':n+' dni'; }
+  function dni(n){ return EN ? (n===1?'1 day':n+' days') : (n===1?'1 dzień':n+' dni'); }
   var now = new Date(), Y = now.getFullYear(), M = now.getMonth()+1, Dd = now.getDate();
   var E = easter(Y), today = D(Y,M,Dd);
   function is(d){ return dayDiff(d,today)===0; }
@@ -1190,7 +1194,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 
   var anchor = document.querySelector('.overview');
   if (!anchor) return;
-  var sec = document.createElement('section'); sec.className = 'wrap x5'; sec.setAttribute('aria-label','Kalendarz świąt');
+  var sec = document.createElement('section'); sec.className = 'wrap x5'; sec.setAttribute('aria-label',L('Kalendarz świąt','Holiday calendar'));
   anchor.parentNode.insertBefore(sec, anchor);
 
   // ---------- adwent: 24 okienka, codziennie trik HA albo projekt
@@ -1220,6 +1224,33 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     '<b>Kontrola kopii.</b> Powiadomienie, gdy ostatnia udana kopia jest starsza niż 36 h – lepiej wiedzieć przed świętami.',
     '<b>Wesołych Świąt!</b> ⭐ Dzięki, że tu zaglądasz. Jeśli coś Ci się przydało, zostaw gwiazdkę na <a href="https://github.com/Webdroonix" target="_blank" rel="noopener">GitHubie</a> – to najlepszy prezent.'
   ];
+  var ADV_EN = [
+    '<b>The Home Assistant advent calendar!</b> A new door every day with a trick or an add-on. To start: turn on <b>automatic backups</b> (Settings → System → Backups) before the holiday tinkering begins.',
+    '<b>No alarm on holidays.</b> With <a href="'+REPO+'" target="_blank" rel="noopener">Polish holidays</a> your alarm checks <code>binary_sensor.polskie_swieta_dzis_wolne</code> and you sleep in.',
+    '<b>Christmas tree on a smart plug.</b> Trigger <code>sun</code> → sunset, action <code>switch.turn_on</code>; off at 23:00.',
+    '<b>Gingerbread under control.</b> <a href="'+GH+'ha-animated-appliance-card" target="_blank" rel="noopener">Animated Appliance Card</a> shows your oven live: heaters, fan, time left.',
+    '<b>Frost and an open window.</b> Outside below 0 °C and a window open for 10+ minutes – push notification.',
+    '<b>St Nicholas’ Day!</b> 🎅 <a href="'+GH+'ha-zofia-asystent" target="_blank" rel="noopener">Zofia</a> – a Windows voice assistant: “Zofia, turn on the lights”.',
+    '<b>Guest mode.</b> A helper <code>input_boolean.goscie</code> mutes motion alerts and leaves the hallway light on.',
+    '<b>Days until the winter break?</b> <a href="'+GH+'ha-school-card" target="_blank" rel="noopener">School Card</a> shows the timetable and substitutions.',
+    '<b>A “Christmas Eve” scene.</b> All lamps 2700 K at 40 %, tree on, TV off. One button on the dashboard.',
+    '<b>Carols from a BT speaker.</b> <a href="'+GH+'ha-bt-parowanie" target="_blank" rel="noopener">Bluetooth pairing</a> pairs a speaker with HA in one click.',
+    '<b>Music in every room.</b> Music Assistant + a speaker group = the same carol everywhere.',
+    '<b>What does the tree cost?</b> An energy-monitoring plug + a monthly <code>utility_meter</code>.',
+    '<b>Updates before the holidays.</b> <a href="'+GH+'ha-proxmox-aktualizacje" target="_blank" rel="noopener">Proxmox updates</a> installs them from HA, so nothing breaks on the 24th.',
+    '<b>Visiting family?</b> Presence simulation: random lights every 20–50 min after dark, all off at 23:40.',
+    '<b>Ready recipes.</b> The <a href="#przepisy">Automations</a> chapter of this guide – copy and paste.',
+    '<b>Christmas countdown sensor:</b> <code>{{ (as_datetime(now().year ~ \'-12-24\').date() - now().date()).days }}</code>',
+    '<b>Courier with presents.</b> Doorbell → notification with a camera snapshot and an “open gate” button.',
+    '<b>Cleaning before guests.</b> The 3D map in <a href="'+GH+'ha-animated-appliance-card" target="_blank" rel="noopener">Animated Appliance Card</a>: long-press a room and the robot cleans only there.',
+    '<b>Heating while away.</b> Nobody home for 20 h → eco mode, back to comfort when someone heads home.',
+    '<b>Winter theme.</b> Profile → Theme: dark in the evening, light in the morning, automatically.',
+    '<b>The shortest day.</b> Automations based on <code>sun.sun</code> adapt to 15:40 sunsets on their own.',
+    '<b>“Zofia, how many days to Christmas?”</b> The assistant asks Home Assistant and answers in Zofia’s voice.',
+    '<b>Backup watchdog.</b> A notification when the last good backup is older than 36 h.',
+    '<b>Merry Christmas!</b> ⭐ Thanks for stopping by. If something helped, leave a star on <a href="https://github.com/Webdroonix" target="_blank" rel="noopener">GitHub</a> – the best present.'
+  ];
+  if (EN) ADV = ADV_EN;
   var opened = {}; try { opened = JSON.parse(localStorage.getItem('x5-adwent')||'{}'); } catch(e) {}
   function save(){ try { localStorage.setItem('x5-adwent', JSON.stringify(opened)); } catch(e) {} }
 
@@ -1230,9 +1261,9 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     var iv = setInterval(tick,1000); tick();
   }
   function upcoming(n){ var all = holidays(Y).concat(holidays(Y+1)).filter(function(h){ return dayDiff(today,h[0])>0; }); return all.slice(0,n); }
-  function nextList(n){ return '<ul class="x5-next">' + upcoming(n).map(function(h){ var k=dayDiff(today,h[0]); return '<li><span>'+h[2]+' '+h[1]+'</span><span>za '+dni(k)+'</span></li>'; }).join('') + '</ul>'; }
-  function promo(lbl){ return '<a href="'+REPO+'" target="_blank" rel="noopener">🇵🇱 '+(lbl||'Polskie święta w Twoim HA')+'</a>'; }
-  function share(){ var u = location.origin + location.pathname; if (navigator.share) navigator.share({ title:document.title, url:u }).catch(function(){}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ shBtn && (shBtn.textContent='Skopiowano link ✓'); }); }
+  function nextList(n){ return '<ul class="x5-next">' + upcoming(n).map(function(h){ var k=dayDiff(today,h[0]); return '<li><span>'+h[2]+' '+hn(h[1])+'</span><span>'+L('za ','in ')+dni(k)+'</span></li>'; }).join('') + '</ul>'; }
+  function promo(lbl){ return '<a href="'+REPO+'" target="_blank" rel="noopener">🇵🇱 '+(lbl||L('Polskie święta w Twoim HA','Polish holidays in your HA'))+'</a>'; }
+  function share(){ var u = location.origin + location.pathname; if (navigator.share) navigator.share({ title:document.title, url:u }).catch(function(){}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ shBtn && (shBtn.textContent=L('Skopiowano link ✓','Link copied ✓')); }); }
   var shBtn = null;
 
   var T = {
@@ -1254,24 +1285,44 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     niepodleglosci:{bg:'#991b1b',acc:'#ffffff',h:'Narodowe Święto Niepodległości 🇵🇱',p:'11 listopada – flaga na kominie domu i polskie dodatki do HA.',rain:'🇵🇱',deco:'flag'},
     andrzejki:{bg:'#312e81',acc:'#c4b5fd',h:'Andrzejki 🕯️',p:'Wróżba na dziś: Twój dom będzie jeszcze mądrzejszy. Kliknij dom, żeby lać wosk.',rain:'✨',deco:'candle'}
   };
+  var TE = {
+    adwent:['Christmas Eve in '+dni(24-Dd),'A Home Assistant advent calendar from Poland: one door a day with a trick or an add-on for your home.'],
+    mikolajki:['St Nicholas’ Day! 🎅','In Poland kids find presents under the pillow today. Door 6 has a surprise. '+dni(18)+' to Christmas Eve.'],
+    wigilia:['It’s Wigilia – Polish Christmas Eve ⭐','Dinner starts when the first star appears in the sky. The last door is open.'],
+    swieta:['Merry Christmas! 🎄','Peace, warmth and a home that takes care of everything. Thanks for being here.'],
+    poswietach:['New Year’s Eve in '+dni(31-Dd),'Time to plan New Year automations – and fireworks on the dashboard.'],
+    sylwester:['New Year’s Eve '+Y+' 🥂','In Poland it’s called Sylwester. Counting down to midnight – keep the page open for fireworks!'],
+    nowyrok:['Happy New Year '+Y+'! 🎆','New year, new automations. Let the house do the work.'],
+    trzechkroli:['Epiphany 👑','A public holiday in Poland – HA with the Polish holidays integration knows it offline.'],
+    walentynki:['Valentine’s Day 💘','A “Romantic evening” scene: 2200 K, 20 %, a playlist in the background.'],
+    tlusty:['Fat Thursday 🍩','Poland eats about 100 million pączki (doughnuts) today. They’re raining from the sky.'],
+    wielkanoc:['Happy Easter 🐣','On Monday Poles splash each other with water (Śmigus-dyngus) – mind your leak sensors 💦'],
+    majowka:['Majówka 🇵🇱','1–3 May: Poland’s favourite long weekend. Away mode switches on when everyone leaves.'],
+    dzienmatki:['Mother’s Day in Poland 💐','Flowers today – and maybe an automation that reminds you to water them.'],
+    dziendziecka:['Children’s Day 🎈','Best wishes to all the young and not-so-young HA kids.'],
+    zaduszki:['All Saints’ Day 🕯️','Poles light candles at cemeteries tonight. The page goes quiet and glows with candles.'],
+    niepodleglosci:['Polish Independence Day 🇵🇱','11 November – a flag on the chimney and Polish add-ons for HA.'],
+    andrzejki:['St Andrew’s Eve 🕯️','Polish fortune-telling night. Click the house to pour wax and see your fortune.']
+  };
   var t = season && T[season];
+  if (t && EN && TE[season]) { t.h = TE[season][0]; t.p = TE[season][1]; }
 
   if (!t) {
     var nx = upcoming(1)[0];
-    sec.innerHTML = '<div class="x5-strip"><span>'+nx[2]+' Najbliższe święto: <b>'+nx[1]+'</b> za '+dni(dayDiff(today,nx[0]))+'</span>'+promo('Twój HA też może to wiedzieć – Polskie święta (HACS)')+'</div>';
+    sec.innerHTML = '<div class="x5-strip"><span>'+nx[2]+' '+L('Najbliższe święto','Next Polish holiday')+': <b>'+hn(nx[1])+'</b> '+L('za ','in ')+dni(dayDiff(today,nx[0]))+'</span>'+promo(L('Twój HA też może to wiedzieć – Polskie święta (HACS)','Polish holidays for Home Assistant (HACS)'))+'</div>';
     return;
   }
   var adv = season==='adwent'||season==='mikolajki'||season==='wigilia';
-  var right = adv ? '<div><div class="x5-doors">'+ADV.map(function(_,i){ var n=i+1, cls = n<Dd?'':(n===Dd?' today':' lock'); if (opened[n]) cls+=' open'; return '<button class="x5-door'+cls+'" data-n="'+n+'" aria-label="Okienko '+n+'">'+n+'</button>'; }).join('')+'</div><div class="x5-tip" aria-live="polite">Kliknij dzisiejsze okienko ('+Dd+').</div></div>' : nextList(4);
-  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd?'<div class="x5-count" data-lbl="do Nowego Roku"></div>':'')+
-    '<div class="x5-btns">'+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 Odpal fajerwerki</button>':'')+'<button class="ghost x5-share">Udostępnij</button></div></div>'+right+'</div>';
+  var right = adv ? '<div><div class="x5-doors">'+ADV.map(function(_,i){ var n=i+1, cls = n<Dd?'':(n===Dd?' today':' lock'); if (opened[n]) cls+=' open'; return '<button class="x5-door'+cls+'" data-n="'+n+'" aria-label="'+L('Okienko ','Door ')+n+'">'+n+'</button>'; }).join('')+'</div><div class="x5-tip" aria-live="polite">'+L('Kliknij dzisiejsze okienko','Open today’s door')+' ('+Dd+').</div></div>' : nextList(4);
+  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd?'<div class="x5-count" data-lbl="'+L('do Nowego Roku','to New Year')+'"></div>':'')+
+    '<div class="x5-btns">'+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 '+L('Odpal fajerwerki','Launch fireworks')+'</button>':'')+'<button class="ghost x5-share">'+L('Udostępnij','Share')+'</button></div></div>'+right+'</div>';
   shBtn = sec.querySelector('.x5-share'); shBtn.onclick = share;
   if (adv) {
     var tip = sec.querySelector('.x5-tip');
     sec.querySelectorAll('.x5-door').forEach(function(b){ b.onclick = function(){ var n=+b.dataset.n;
-      if (n>Dd) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); tip.innerHTML = '🔒 Okienko '+n+' otworzysz za '+dni(n-Dd)+'. Bez podglądania!'; return; }
-      opened[n]=1; save(); b.classList.add('open'); tip.innerHTML = '<b>'+n+' grudnia · </b>'+ADV[n-1]; burst(b); }; });
-    if (season==='wigilia') { opened[24]=1; save(); var b24=sec.querySelector('[data-n="24"]'); b24.classList.add('open'); tip.innerHTML='<b>24 grudnia · </b>'+ADV[23]; }
+      if (n>Dd) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); tip.innerHTML = '🔒 '+L('Okienko '+n+' otworzysz za '+dni(n-Dd)+'. Bez podglądania!','Door '+n+' opens in '+dni(n-Dd)+'. No peeking!'); return; }
+      opened[n]=1; save(); b.classList.add('open'); tip.innerHTML = '<b>'+L(n+' grudnia',n+' December')+' · </b>'+ADV[n-1]; burst(b); }; });
+    if (season==='wigilia') { opened[24]=1; save(); var b24=sec.querySelector('[data-n="24"]'); b24.classList.add('open'); tip.innerHTML='<b>'+L('24 grudnia','24 December')+' · </b>'+ADV[23]; }
   }
   if (t.cd) { var tgt = D(Y+1,1,1); countdown(sec.querySelector('.x5-count'), tgt, function(){ finale(); }); }
 
@@ -1304,7 +1355,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   function rocket(x){ if (!P) return; P.push({k:'r',x:x==null?W*(.15+Math.random()*.7):x,y:H,vy:-(H*.011+Math.random()*4),c:cols[Math.floor(Math.random()*5)]}); }
   function explode(x,y,c,n){ if (!P) return; for (var j=0;j<n;j++){ var a=Math.random()*6.283, sp=1+Math.random()*4.5; P.push({k:'p',x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:60+Math.random()*30,c:Math.random()<.3?'#fff':c}); } }
   function burst(el){ var b=el.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/2,t.acc,26); }
-  function finale(){ for (var j=0;j<14;j++) setTimeout(rocket, j*220); var h=sec.querySelector('h2'); if (h) h.textContent='Szczęśliwego Nowego Roku '+(Y+1)+'! 🎆'; }
+  function finale(){ for (var j=0;j<14;j++) setTimeout(rocket, j*220); var h=sec.querySelector('h2'); if (h) h.textContent=L('Szczęśliwego Nowego Roku ','Happy New Year ')+(Y+1)+'! 🎆'; }
   var boom = sec.querySelector('.x5-boom'); if (boom) boom.onclick = function(){ for (var j=0;j<6;j++) setTimeout(rocket, j*180); };
   var lastR = 0;
   function frame(ts){
@@ -1322,7 +1373,185 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   }
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', function(){ running = !document.hidden; if (running) requestAnimationFrame(frame); });
-  if (season==='andrzejki' && house) house.addEventListener('click', function(){ var w=['Nowa integracja w tym roku','Zero awarii Wi-Fi','Robot sam znajdzie skarpetkę','Rachunek za prąd niższy o 20 %','HACS bez błędów']; var b=house.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/3,'#fbbf24',40); var tp=sec.querySelector('p'); if (tp) tp.textContent='🔮 Wróżba z wosku: '+w[Math.floor(Math.random()*w.length)]+'.'; });
+  if (season==='andrzejki' && house) house.addEventListener('click', function(){ var w=EN?['A new integration this year','Zero Wi-Fi outages','The robot will find your lost sock','Power bill 20 % lower','HACS without errors']:['Nowa integracja w tym roku','Zero awarii Wi-Fi','Robot sam znajdzie skarpetkę','Rachunek za prąd niższy o 20 %','HACS bez błędów']; var b=house.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/3,'#fbbf24',40); var tp=sec.querySelector('p'); if (tp) tp.textContent=L('🔮 Wróżba z wosku: ','🔮 Your wax fortune: ')+w[Math.floor(Math.random()*w.length)]+'.'; });
+})();
+</script>
+
+<!-- ===== EXTRAS 6: język – goście spoza Polski dostają angielską wersję (przełącznik PL/EN, ?lang=en|pl, link do tłumacza dla innych języków) ===== -->
+<style id="x6-style">
+.x6-lang { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); z-index:9996; display:flex; border-radius:999px; overflow:hidden;
+  background:var(--surface); border:1px solid var(--line); box-shadow:0 6px 20px rgba(0,0,0,.12); font:700 13px var(--body); }
+.x6-lang button { border:0; background:none; color:var(--muted); padding:8px 12px; min-height:36px; cursor:pointer; font:inherit; }
+.x6-lang button[aria-pressed="true"] { background:var(--brand); color:#fff; }
+.x6-note { margin:14px 0 0; padding:10px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--line); font-size:15px; max-width:60ch; }
+.x6-note a { color:var(--brand); font-weight:600; }
+</style>
+<script>
+(function(){
+  var q = (location.search.match(/[?&]lang=(pl|en)/)||[])[1], saved = null;
+  try { saved = localStorage.getItem('nz-lang'); } catch(e) {}
+  if (q) { try { localStorage.setItem('nz-lang', q); } catch(e) {} }
+  var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'pl';
+  var lang = q || saved || (/^pl/i.test(nav) ? 'pl' : 'en');
+  var EN = lang === 'en';
+
+  var sw = document.createElement('div'); sw.className = 'x6-lang'; sw.setAttribute('role','group'); sw.setAttribute('aria-label', EN ? 'Language' : 'Język');
+  sw.innerHTML = '<button type="button" data-l="pl" aria-pressed="'+!EN+'">PL</button><button type="button" data-l="en" aria-pressed="'+EN+'">EN</button>';
+  sw.onclick = function(e){ var l = e.target.dataset && e.target.dataset.l; if (!l || l === lang) return; try { localStorage.setItem('nz-lang', l); } catch(x) {}
+    var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString(); };
+  document.body.appendChild(sw);
+  if (!EN) return;
+
+  var T = {
+"Poradnik po polsku · wydanie 2026":"A Home Assistant guide from Poland · 2026 edition",
+"Niezbędnik Home Assistanta":"The Home Assistant Essentials",
+"Od pierwszej instalacji do domu, który sam gasi światło, pilnuje prania i przypomina o sprawdzianie. Dziewięć rozdziałów, gotowe automatyzacje do skopiowania i polskie integracje, których nie ma w zagranicznych poradnikach.":"From the first install to a home that turns off the lights, watches the laundry and reminds you about tests. Nine chapters, copy-ready automations and Polish integrations you won't find in other guides.",
+"przygotował":"made by",
+"Rozdziały":"Chapters",
+"Moje projekty":"My projects","integracje i karty":"integrations and cards","Na start":"Getting started","sprzęt i instalacja":"hardware and install",
+"Pierwszy dzień":"First day","lista 10 kroków":"10-step checklist","Dodatki i HACS":"Add-ons and HACS","co zainstalować":"what to install",
+"Ładny dashboard":"A nice dashboard","karty i motywy":"cards and themes","Polskie integracje":"Polish integrations","prąd, gaz, szkoła":"power, gas, school",
+"Automatyzacje":"Automations","gotowe do skopiowania":"ready to copy","Bezpieczeństwo":"Security","czego nie robić":"what not to do",
+"Gdy coś nie działa":"When something breaks","szybka diagnoza":"quick diagnosis","Słowniczek":"Glossary","pojęcia w pigułce":"terms in a nutshell",
+"github.com/Webdroonix · aktualizuje się samo":"github.com/Webdroonix · updates itself",
+"Integracje i karty do Home Assistanta mojego autorstwa. Lista pobiera się na żywo z GitHuba – każdy nowy projekt pojawia się tu automatycznie.":"Home Assistant integrations and cards I made. The list loads live from GitHub, so every new project shows up here automatically.",
+"Wczytuję projekty z GitHuba…":"Loading projects from GitHub…",
+"Przejdź do rozdziału":"Go to chapter","★ Projekty":"★ Projects","1 · Start":"1 · Start","2 · Pierwszy dzień":"2 · First day","3 · Dodatki":"3 · Add-ons",
+"5 · Polskie":"5 · Polish","6 · Automatyzacje":"6 · Automations","7 · Bezpieczeństwo":"7 · Security","8 · Problemy":"8 · Troubleshooting","9 · Słowniczek":"9 · Glossary",
+"Rozdział 1 · homeassistant.install":"Chapter 1 · homeassistant.install","Na czym postawić Home Assistanta":"What to run Home Assistant on",
+"Najwygodniej jako":"The easiest way is","– z dodatkami, kopiami zapasowymi i aktualizacjami jednym kliknięciem. Wybierz sprzęt, który już masz albo najłatwiej kupić.":"– with add-ons, backups and one-click updates. Pick hardware you already have or can buy easily.",
+"najprościej":"easiest","Gotowe pudełko od twórców HA. Kabel sieciowy, zasilanie i działa.":"A ready-made box from the HA team. Plug in network and power and it works.",
+"najlepszy stosunek ceny":"best value","Mini PC z N100":"Mini PC with N100","Kilkaset złotych, cichy i szybki. Spokojnie udźwignie kamery i Music Assistanta.":"Cheap, quiet and fast. Easily handles cameras and Music Assistant.",
+"dla majsterkowiczów":"for tinkerers","Proxmox + maszyna wirtualna":"Proxmox + virtual machine","HA jako VM obok innych usług. Kopia całej maszyny w kilka sekund.":"HA as a VM next to other services. Back up the whole machine in seconds.",
+"ok, z SSD":"ok, with an SSD","Działa, ale z dyskiem SSD – karty microSD potrafią się zużyć i zgubić dane.":"Works, but use an SSD – microSD cards wear out and lose data.",
+"Rozdział 2 · checklist":"Chapter 2 · checklist","Pierwszy dzień – lista kontrolna":"First day – checklist",
+"Dziesięć rzeczy, które warto zrobić od razu. Zaznaczaj – strona zapamięta postęp w tej przeglądarce.":"Ten things worth doing right away. Tick them off – the page remembers your progress in this browser.",
+"Lokalizacja, strefa czasowa, jednostki":"Location, time zone, units","– od tego zależą pogoda i automatyzacje „po zmroku”.":"– weather and “after dark” automations depend on them.",
+"Konta dla domowników":"Accounts for the household","– każdy z własnym loginem, bez zbędnych uprawnień administratora.":"– everyone with their own login, no unnecessary admin rights.",
+"Aplikacja HA na telefonach":"HA app on phones","– powiadomienia i informacja, kto jest w domu.":"– notifications and who's at home.",
+"Automatyczne kopie zapasowe":"Automatic backups","– najlepiej z kopią poza domem (Google Drive, NAS).":"– ideally with a copy off-site (Google Drive, NAS).",
+"Obszary (pokoje)":"Areas (rooms)","– przypisz urządzenia, z obszarów korzysta asystent głosowy.":"– assign devices; the voice assistant uses areas.",
+"Edytor plików":"File editor","– File editor albo Studio Code Server do wygodnej pracy z YAML.":"– File editor or Studio Code Server for comfortable YAML editing.",
+"– sklep z kartami i integracjami społeczności.":"– the store for community cards and integrations.",
+"– ZHA (wbudowane) albo Zigbee2MQTT + Mosquitto przy wielu czujnikach.":"– ZHA (built-in) or Zigbee2MQTT + Mosquitto for many sensors.",
+"Logowanie dwuetapowe":"Two-factor login","– Profil → Bezpieczeństwo.":"– Profile → Security.",
+"Pierwsza automatyzacja":"First automation","– np. otwarte drzwi albo światło po zmroku (rozdział 6).":"– e.g. door left open or lights after dark (chapter 6).",
+"Rozdział 3 · supervisor.addons":"Chapter 3 · supervisor.addons","Dodatki i HACS, które naprawdę warto mieć":"Add-ons and HACS that are really worth having",
+"Krótka lista sprawdzonych rzeczy – bez instalowania wszystkiego „na zapas”.":"A short list of proven things – no installing everything “just in case”.",
+"Nazwa":"Name","Rodzaj":"Type","Po co":"Why","sklep":"store","Karty, motywy i integracje spoza oficjalnej listy, z aktualizacjami.":"Cards, themes and integrations outside the official list, with updates.",
+"dodatek":"add-on","Najszersza obsługa czujników Zigbee bez chmury producenta.":"The widest Zigbee sensor support without vendor clouds.",
+"Własne urządzenia na ESP32 za kilkanaście złotych, także Bluetooth proxy.":"Your own ESP32 devices for a few euros, including Bluetooth proxy.",
+"Spotify, radio i pliki na głośnikach Google, Sonos i AirPlay.":"Spotify, radio and files on Google, Sonos and AirPlay speakers.",
+"Edytor z podpowiedziami YAML – mniej literówek, mniej restartów.":"An editor with YAML hints – fewer typos, fewer restarts.",
+"Kopie zapasowe wysyłane automatycznie poza dom.":"Backups sent off-site automatically.","Bezpieczny dostęp z zewnątrz bez otwierania portów w routerze.":"Secure remote access without opening router ports.",
+"Integracje lokalne":"Local integrations","porada":"tip","Gdzie się da, wybieraj lokalne zamiast chmurowych (np. Local Tuya) – szybciej i bez internetu.":"Where possible, choose local over cloud (e.g. Local Tuya) – faster and works without internet.",
+"Rozdział 4 · lovelace.views":"Chapter 4 · lovelace.views","Ładny dashboard, który rozumie cała rodzina":"A nice dashboard the whole family understands",
+"Trzy zasady:":"Three rules:","jeden pokój – jeden widok":"one room – one view","najważniejsze na górze":"most important on top","szczegóły w wyskakujących okienkach":"details in pop-ups",
+". Rodzice mają klikać bez tłumaczenia.":". Parents should be able to use it without explanation.",
+"karta":"card","Duże przyciski i suwaki, wyskakujące okienka zamiast osobnych stron.":"Big buttons and sliders, pop-ups instead of separate pages.",
+"Kafelki z szablonami: „Świecą 2 światła”, „Pranie skończy się o 14:20”.":"Template tiles: “2 lights on”, “Laundry done at 14:20”.",
+"styl":"style","Własny wygląd kart – np. mleczne szkło czytelne na zdjęciu w tle.":"Custom card styling – e.g. frosted glass readable over a background photo.",
+"tło":"background","Tło według pogody, pory dnia i świąt. Przygaś do ok. 50%, żeby nie zagłuszało tekstu.":"Background by weather, time of day and holidays. Dim to ~50% so it doesn't fight the text.",
+"motyw":"theme","Kolory z jednego koloru bazowego – może być inny dla każdego domownika.":"Colours from one base colour – can differ for each household member.",
+"AGD":"appliances","Animowana pralka, suszarka, zmywarka, lodówka i piekarnik – widać, co dzieje się w środku.":"Animated washer, dryer, dishwasher, fridge and oven – you can see what's happening inside.",
+"Rozdział 5 · pl.integrations":"Chapter 5 · pl.integrations",
+"Prąd, gaz, szkoła i święta – rzeczy, których nie znajdziesz w zagranicznych poradnikach.":"Power, gas, school and holidays in Poland – useful if you live here, and a peek at how Polish homes use HA.",
+"Taryfy energii PL":"Polish energy tariffs","G11–G13 dla Tauron, Enea, Energa, PGE i Stoen z cennikami dystrybucji – koszt każdej kWh na bieżąco.":"G11–G13 for Tauron, Enea, Energa, PGE and Stoen with distribution prices – the live cost of every kWh.",
+"Liczniki Energa / Tauron":"Energa / Tauron meters","Zużycie godzinowe z licznika zdalnego operatora prosto do panelu Energia.":"Hourly usage from the operator's smart meter straight into the Energy dashboard.",
+"Faktury za gaz, odczyty licznika, saldo i terminy płatności.":"Gas invoices, meter readings, balance and due dates.",
+"Oceny, plan lekcji, terminarz sprawdzianów i szczęśliwy numerek.":"Grades, timetable, test calendar and the “lucky number”.",
+"EduPage – zastępstwa":"EduPage – substitutions","Zastępstwa i odwołane lekcje dla Twojej klasy, kalendarz i powiadomienia. Bez logowania.":"Substitutions and cancelled lessons for your class, calendar and notifications. No login needed.",
+"Polskie święta i dni wolne":"Polish holidays and days off","Offline: „dziś / jutro wolne?”, Wielkanoc i święta ruchome, najbliższy długi weekend.":"Offline: “day off today / tomorrow?”, Easter and moving feasts, next long weekend.",
+"Plan z dowolnego kalendarza, zastępstwa nałożone na lekcje, odliczanie do przerwy.":"Timetable from any calendar, substitutions on top of lessons, countdown to the break.",
+"Dokładna prognoza dla Twojej miejscowości – często trafniejsza niż domyślna pogoda.":"Accurate forecast for your town – often better than the default weather.",
+"Projekty oznaczone":"Projects marked","to integracje autora tego poradnika –":"are by the author of this guide –",". Publikacja w HACS wkrótce.":". Coming to HACS soon.",
+"Rozdział 6 · automations.yaml":"Chapter 6 · automations.yaml","Gotowe automatyzacje do skopiowania":"Ready-to-copy automations",
+"Kliknij":"Click","Kopiuj":"Copy",", wklej w edytorze automatyzacji (tryb YAML) i podmień nazwy encji na swoje.":", paste into the automation editor (YAML mode) and replace the entity names with yours.",
+"🚪 Drzwi otwarte za długo":"🚪 Door open too long","Powiadomienie po 5 minutach.":"Notification after 5 minutes.",
+"🤖 Odkurzacz, gdy nikogo nie ma":"🤖 Vacuum when nobody's home","Raz dziennie, między 9 a 19.":"Once a day, between 9:00 and 19:00.",
+"⏰ Budzik tylko w dni robocze":"⏰ Alarm on working days only","Z integracją Polskie święta – bez budzenia 11 listopada.":"With the Polish holidays integration – no alarm on 11 November.",
+"👕 Pranie skończone":"👕 Laundry done","Nawet z „głupią” pralką i gniazdkiem z pomiarem mocy.":"Even with a “dumb” washer and a power-monitoring plug.",
+"Rozdział 7 · homeassistant.security":"Chapter 7 · homeassistant.security","Dom podłączony do internetu musi być zamknięty jak prawdziwe drzwi.":"A home connected to the internet must be locked like a real door.",
+"Nigdy nie otwieraj portu 8123 w routerze na świat.":"Never open port 8123 on your router to the world.",
+"Do dostępu z zewnątrz użyj Nabu Casa (płatne, wspiera rozwój HA) albo Tailscale (darmowa prywatna sieć).":"For remote access use Nabu Casa (paid, supports HA development) or Tailscale (free private network).",
+"Włącz":"Turn on","logowanie dwuetapowe":"two-factor login","dla administratorów.":"for administrators.","Hasła trzymaj w":"Keep passwords in",
+"– nigdy na forach, czatach ani zrzutach ekranu.":"– never on forums, chats or screenshots.","Tokeny dostępu twórz tylko na chwilę i usuwaj nieużywane.":"Create access tokens only when needed and delete unused ones.",
+"Z HACS instaluj popularne, aktualizowane repozytoria – to kod działający w Twoim domu.":"From HACS, install popular, maintained repositories – it's code running in your home.",
+"Przed dużą aktualizacją zrób kopię zapasową – HA zrobi ją sam, jeśli zaznaczysz opcję.":"Back up before a big update – HA does it for you if you tick the option.",
+"Urządzenia z chmury producenta odcinaj, gdy działają też lokalnie.":"Cut devices off the vendor cloud when they also work locally.",
+"Rozdział 8 · developer-tools":"Chapter 8 · developer-tools","Sześć kroków, które rozwiązują większość problemów – zanim zaczniesz szukać na forach.":"Six steps that fix most problems – before you start searching forums.",
+"Sprawdź konfigurację":"Check the configuration","Narzędzia deweloperskie → YAML →":"Developer tools → YAML →",". Dopiero potem restart.":". Only then restart.",
+"Przeładuj zamiast restartu":"Reload instead of restarting","Automatyzacje, skrypty, szablony i pomocniki przeładujesz bez restartu całego systemu.":"Automations, scripts, templates and helpers reload without restarting the whole system.",
+"Testuj szablony":"Test templates","Narzędzia deweloperskie → Szablon. Wklej":"Developer tools → Template. Paste","i od razu widzisz wynik.":"and see the result instantly.",
+"Ślady automatyzacji":"Automation traces","W edytorze automatyzacji kliknij":"In the automation editor click","Ślady":"Traces","– widać krok po kroku, gdzie się zatrzymała.":"– you see step by step where it stopped.",
+"Dzienniki":"Logs","Ustawienia → System → Dzienniki. Filtruj po nazwie integracji.":"Settings → System → Logs. Filter by integration name.",
+"Za duża baza danych":"Database too big","Wyklucz z historii czujniki zmieniające się co sekundę (":"Exclude sensors that change every second from history (",
+"Rozdział 9 · glossary":"Chapter 9 · glossary","Pojęcia, które pojawiają się w każdym poradniku o Home Assistancie.":"Terms you'll meet in every Home Assistant guide.",
+"Encja":"Entity","Pojedyncza rzecz znana HA: lampa, czujnik, przełącznik. Ma stan i atrybuty.":"A single thing HA knows: a lamp, sensor, switch. It has a state and attributes.",
+"Urządzenie":"Device","Fizyczny sprzęt z kilkoma encjami (pralka: stan, czas do końca, temperatura).":"Physical hardware with several entities (washer: state, time left, temperature).",
+"Integracja":"Integration","Połączenie z marką lub usługą: Tuya, Google Cast, Roborock.":"A connection to a brand or service: Tuya, Google Cast, Roborock.",
+"Dodatek (add-on)":"Add-on","Osobny program działający obok HA, np. Zigbee2MQTT albo ESPHome.":"A separate program running next to HA, e.g. Zigbee2MQTT or ESPHome.",
+"Wyzwalacz · warunek · akcja":"Trigger · condition · action","Trzy części automatyzacji:":"The three parts of an automation:","kiedy":"when","pod jakim warunkiem":"under what condition","co zrobić":"what to do",
+"Szablon":"Template","Kawałek logiki (Jinja) do wyliczania tekstów i wartości.":"A piece of logic (Jinja) to compute texts and values.",
+"Pomocnik":"Helper","Przełącznik, liczba, data albo licznik tworzony w HA, np. „tryb gości”.":"A toggle, number, date or counter created in HA, e.g. “guest mode”.",
+"Obszar":"Area","Pokój lub strefa domu – grupuje urządzenia dla dashboardu i asystenta głosowego.":"A room or zone – groups devices for the dashboard and voice assistant.",
+"W":"W","Twórca:":"Made by:","Źródło strony na GitHubie":"Page source on GitHub",
+"· Niezbędnik Home Assistanta · materiał poradnikowy, niezwiązany z Nabu Casa ani twórcami wymienionych integracji · nazwy marek należą do ich właścicieli.":"· The Home Assistant Essentials · a community guide, not affiliated with Nabu Casa or the authors of the listed integrations · brand names belong to their owners.",
+"Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","kliknij, żeby pominąć":"click to skip",
+// projekty (dynamiczne)
+"integracja":"integration","aplikacja":"app","projekt":"project","dostępne":"available","wkrótce":"soon","dziś":"today","wczoraj":"yesterday",
+"Brak projektów do pokazania.":"No projects to show.","Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.":"Couldn't reach GitHub – showing the last saved list.",
+"Zofia – asystent głosowy":"Zofia – voice assistant","Powiedz „Zofia” i steruj komputerem z Windowsem, Home Assistantem i pytaj AI. Polskie słowo budzące offline, głos Zofii. Beta.":"Say “Zofia” to control your Windows PC and Home Assistant and ask AI. Offline Polish wake word, Zofia's voice. Beta.",
+"Animowane AGD i dom: pralka, suszarka, zmywarka, lodówka, piekarnik, piec, pompa ciepła, klimatyzacja, robot sprzątający i cały dom na mapie 3D.":"Animated appliances and home: washer, dryer, dishwasher, fridge, oven, boiler, heat pump, AC, robot vacuum and the whole home on a 3D map.",
+"Karta „Szkoła”: plan lekcji z dowolnego kalendarza, zastępstwa nałożone na lekcje, sprawdziany, szczęśliwy numerek, odliczanie do przerwy.":"School card: timetable from any calendar, substitutions on top of lessons, tests, lucky number, countdown to the break.",
+"Zastępstwa i odwołane lekcje dla Twojej klasy z EduPage, kalendarz do subskrypcji w telefonie i powiadomienia. Bez logowania.":"EduPage substitutions and cancelled lessons for your class, a phone calendar subscription and notifications. No login.",
+"Offline: czy dziś/jutro wolne, święta ruchome od Wielkanocy, najbliższy długi weekend, kalendarz świąt.":"Offline: is today/tomorrow a day off, Easter-based moving feasts, next long weekend, holiday calendar.",
+"Proxmox – aktualizacje":"Proxmox – updates","Instalowanie aktualizacji Proxmox VE z Home Assistanta: lista pakietów, pasek postępu, informacja o potrzebnym restarcie.":"Install Proxmox VE updates from Home Assistant: package list, progress bar, reboot-needed notice.",
+"Parowanie Bluetooth":"Bluetooth pairing","Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.":"A Zigbee2MQTT-style panel: pairing mode, nearby devices with real names, one-click adding.",
+"Home Assistant po polsku":"Home Assistant in Polish","Material Design 3 – dashboard na tablet":"Material Design 3 – tablet dashboard",
+"Polskie tłumaczenie i instrukcja instalacji dynamicznego dashboardu Material Design 3 na tablet.":"Polish translation and install guide for the dynamic Material Design 3 tablet dashboard.",
+"+ Dodaj do HACS":"+ Add to HACS","Dodaj do HACS":"Add to HACS","Swieta pl":"Polish holidays","Bt parowanie":"Bluetooth pairing","Proxmox aktualizacje":"Proxmox updates","Zofia asystent":"Zofia assistant","Home Assistant poland":"Home Assistant Poland",
+"Proste parowanie urządzeń Bluetooth w Home Assistant – panel jak Zigbee2MQTT (HACS)":"Simple Bluetooth device pairing in Home Assistant – a Zigbee2MQTT-style panel (HACS)",
+"Instalowanie aktualizacji Proxmox VE z Home Assistant (bezpieczny klucz SSH, postęp, restart) – HACS":"Install Proxmox VE updates from Home Assistant (secure SSH key, progress, reboot) – HACS",
+"Polskie święta i dni wolne dla Home Assistant – offline, kalendarz, długie weekendy (HACS)":"Polish public holidays and days off for Home Assistant – offline, calendar, long weekends (HACS)",
+"Karta Szkoła dla Home Assistant: plan lekcji, zastępstwa, sprawdziany, numerek (Librus, EduPage, Vulcan) – HACS":"School card for Home Assistant: timetable, substitutions, tests, lucky number (Librus, EduPage, Vulcan) – HACS",
+"Animowana karta AGD dla Home Assistant: pralki, suszarki, zmywarki, lodówki, piekarniki (HACS) – animated appliance card":"Animated appliance card for Home Assistant: washers, dryers, dishwashers, fridges, ovens, boilers, heat pumps, AC, robot vacuum and a 3D home map (HACS)",
+"Zofia – polski asystent głosowy na komputer z Windowsem: steruje komputerem, Home Assistantem i odpowiada przez AI (beta)":"Zofia – a Polish voice assistant for Windows: controls your PC and Home Assistant and answers with AI (beta)",
+"Zastępstwa z EduPage dla Twojej klasy w Home Assistant (HACS) – EduPage substitutions":"EduPage substitutions for your class in Home Assistant (HACS)",
+"Projekt Home Assistant.":"Home Assistant project."
+  };
+  var RX = [
+    [/^(\d+) dni temu$/, '$1 days ago'],
+    [/^★ (\d+) · aktualizacja (.+)$/, function(m,a,b){ return '★ '+a+' · updated '+(T[b]||b.replace(/(\d+) dni temu/,'$1 days ago')); }],
+    [/^(\d+) z (\d+) projektów jest już publicznych\..*$/, '$1 of $2 projects are public. “Soon” projects get a HACS button once released.']
+  ];
+  function tr(s){ var k = s.replace(/\s+/g,' ').trim(); if (!k) return null; if (T[k]) return T[k];
+    for (var i=0;i<RX.length;i++) if (RX[i][0].test(k)) return k.replace(RX[i][0], RX[i][1]); return null; }
+  var SKIP = /^(SCRIPT|STYLE|PRE|CODE|TEXTAREA|NOSCRIPT)$/;
+  function walk(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:function(n){ for (var p=n.parentNode;p&&p!==document.body;p=p.parentNode) if (SKIP.test(p.nodeName)) return 2; return 1; } }), n, list=[];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function(n){ var t = tr(n.nodeValue); if (t) { var m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); n.nodeValue = m[1] + t + m[2]; } });
+    (root.querySelectorAll ? root.querySelectorAll('[aria-label],[title],[placeholder]') : []).forEach(function(el){
+      ['aria-label','title','placeholder'].forEach(function(a){ var v = el.getAttribute(a), t = v && tr(v); if (t) el.setAttribute(a,t); }); });
+  }
+  document.documentElement.lang = 'en';
+  document.title = 'The Home Assistant Essentials – a guide from Poland';
+  walk(document.body);
+  var busy = false;
+  new MutationObserver(function(ms){ if (busy) return; busy = true;
+    ms.forEach(function(m){ m.addedNodes.forEach(function(a){ if (a.nodeType===1) walk(a); else if (a.nodeType===3) { var t=tr(a.nodeValue); if (t) a.nodeValue=t; } });
+      if (m.type==='characterData') { var t=tr(m.target.nodeValue); if (t) m.target.nodeValue=t; } });
+    busy = false; }).observe(document.body, { childList:true, subtree:true, characterData:true });
+
+  // inne języki niż angielski: podpowiedź z tłumaczem
+  var code = nav.slice(0,2).toLowerCase();
+  var NAMES = { de:'Auf Deutsch lesen', fr:'Lire en français', es:'Leer en español', it:'Leggi in italiano', uk:'Читати українською', cs:'Číst česky', nl:'Lees in het Nederlands', pt:'Ler em português', sk:'Čítať po slovensky', lt:'Skaityti lietuviškai' };
+  var lead = document.querySelector('.hero .lead');
+  if (lead) { var note = document.createElement('p'); note.className = 'x6-note';
+    var tu = 'https://webdroonix-github-io.translate.goog/ha-niezbednik/?lang=pl&_x_tr_sl=pl&_x_tr_tl=' + (NAMES[code] ? code : 'en') + '&_x_tr_hl=' + (NAMES[code] ? code : 'en');
+    note.innerHTML = '🇵🇱 Made in Poland – you are seeing the English version. ' + (NAMES[code] ? '<a href="'+tu+'">'+NAMES[code]+' ↗</a> · ' : '') + 'Code examples stay as they are; entity names are just examples.';
+    lead.parentNode.insertBefore(note, lead.nextSibling); }
 })();
 </script>
 
