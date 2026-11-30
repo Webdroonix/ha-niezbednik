@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-11-30-7">
+<meta name="nz-wersja" content="2026-11-30-8">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -601,7 +601,7 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           tabs.forEach(function (a) { a.classList.remove('on'); });
-          var a = map[en.target.id]; if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+          var a = map[en.target.id]; if (a) { a.classList.add('on'); var w = a.parentElement; w.scrollTo({ left: a.offsetLeft - (w.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -667,15 +667,11 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
 
 <!-- ===== EXTRAS: kursor-lampka, latarka, 21:37, tryb imprezy, sekrety ===== -->
 <style id="x-style">
-.x-dot, .x-ring { position:fixed; left:0; top:0; pointer-events:none; z-index:9999; border-radius:50%; margin:0; will-change:transform; }
-.x-dot { display:none; }
-.x-ring { margin:-18px 0 0 -18px; }
-.x-dot { width:8px; height:8px; background:var(--lamp); box-shadow:0 0 12px 3px color-mix(in srgb, var(--lamp) 70%, transparent); transition: width .2s, height .2s, background .2s; }
-.x-ring { width:36px; height:36px; }
-.x-ring::before { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid color-mix(in srgb, var(--brand) 70%, transparent); transition: transform .2s ease, border-color .2s, background .2s; }
-.x-ring.hot::before { transform:scale(1.6); border-color:var(--lamp); background: color-mix(in srgb, var(--lamp) 14%, transparent); }
-.x-ring.down::before { transform:scale(.7); }
-.x-ring .x-emo { position:absolute; inset:0; display:grid; place-items:center; font-size:22px; }
+/* własny kursor: grafika systemowego kursora (zero opóźnienia, nic za nim nie goni) */
+html.x-cur, html.x-cur body { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230a84c6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300b3a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M3%202.5%20L3%2023%20L8.6%2017.6%20L12.4%2026%20L16.2%2024.3%20L12.5%2016.2%20L20%2016.2%20Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M23%202.4%20Q23.72%205.28%2026.6%206%20Q23.72%206.72%2023%209.6%20Q22.28%206.72%2019.4%206%20Q22.28%205.28%2023%202.4%20Z%22%20fill%3D%22%23ffc14d%22%20stroke%3D%22%232b1d00%22%20stroke-width%3D%22.6%22/%3E%3C/svg%3E") 3 2, auto; }
+html.x-cur :is(a, button, label, summary, select, [role=button], [role=option], .copy, .x-win, .x5-door:not(.lock), .house, h1 em, input[type=checkbox], input[type=radio]) { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cpath%20d%3D%22M3%202.5%20L3%2023%20L8.6%2017.6%20L12.4%2026%20L16.2%2024.3%20L12.5%2016.2%20L20%2016.2%20Z%22%20fill%3D%22%23ffc14d%22%20stroke%3D%22%230a3d5c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M23%201.0%20Q24.0%205.0%2028.0%206%20Q24.0%207.0%2023%2011.0%20Q22.0%207.0%2018.0%206%20Q22.0%205.0%2023%201.0%20Z%22%20fill%3D%22%23fff3c4%22%20stroke%3D%22%232b1d00%22%20stroke-width%3D%22.6%22/%3E%3C/svg%3E") 3 2, pointer !important; }
+html.x-cur :is(input:not([type=checkbox]):not([type=radio]), textarea, pre, code) { cursor:text; }
+html.x-cur.x-cake, html.x-cur.x-cake body, html.x-cur.x-cake * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2030%2030%22%3E%3Ctext%20x%3D%222%22%20y%3D%2224%22%20font-size%3D%2222%22%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E") 4 4, auto !important; }
 .x-spark { position:fixed; pointer-events:none; z-index:9998; width:5px; height:5px; border-radius:50%; background:var(--lamp); transform:translate(-50%,-50%); animation:xSpark .7s ease-out forwards; }
 @keyframes xSpark { to { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2); } }
 .x-progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:9997; background:linear-gradient(90deg, var(--c1), var(--c3), var(--c5), var(--lamp)); box-shadow:0 0 8px var(--brand); }
@@ -814,27 +810,15 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
     box.appendChild(t); while (box.children.length > 3) box.removeChild(box.firstChild);
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, innerWidth < 640 ? 3500 : 5200); }
 
-  /* kursor-lampka: zwykły kursor systemowy (zero opóźnienia) + lekka obwódka, która za nim podąża */
+  /* kursor: własna grafika kursora systemowego + iskry przy szybkim ruchu */
   var mx = innerWidth / 2, my = innerHeight / 2, ruch = false;
+  if (fine) root.classList.add('x-cur');
   if (fine && !calm) {
-    var ring = document.createElement('div'); ring.className = 'x-ring';
-    document.body.appendChild(ring);
-    var rx = mx, ry = my, last = 0, lx = mx, ly = my, petla = false;
-    function krok() {
-      rx += (mx - rx) * .45; ry += (my - ry) * .45;
-      if (Math.abs(mx - rx) < .3 && Math.abs(my - ry) < .3) { rx = mx; ry = my; petla = false; }
-      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-      if (petla) requestAnimationFrame(krok);
-    }
-    addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY;
-      if (!petla) { petla = true; requestAnimationFrame(krok); }
-      var v = Math.abs(mx - lx) + Math.abs(my - ly); lx = mx; ly = my;
+    var last = 0, lx = mx, ly = my;
+    addEventListener('mousemove', function (e) { var x = e.clientX, y = e.clientY, v = Math.abs(x - lx) + Math.abs(y - ly); lx = x; ly = y;
       if (v > 40 && e.timeStamp - last > 60) { last = e.timeStamp; var sp = document.createElement('i'); sp.className = 'x-spark';
-        sp.style.left = mx + 'px'; sp.style.top = my + 'px'; sp.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); sp.style.setProperty('--dy', (Math.random() * 40 - 10) + 'px');
+        sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); sp.style.setProperty('--dy', (Math.random() * 40 - 10) + 'px');
         document.body.appendChild(sp); setTimeout(function () { sp.remove(); }, 700); } }, { passive: true });
-    document.addEventListener('mouseover', function (e) { ring.classList.toggle('hot', !!e.target.closest('a,button,label,input,summary,.copy,.x-win,h1 em')); });
-    addEventListener('mousedown', function () { ring.classList.add('down'); }); addEventListener('mouseup', function () { ring.classList.remove('down'); });
-    root.x_ring = ring;
   }
   /* pozycja dla latarki – tylko gdy latarka włączona, raz na klatkę */
   function latarka(x, y) { mx = x; my = y; if (ruch || !root.classList.contains('x-lightsoff')) return; ruch = true;
@@ -874,7 +858,7 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
   /* 21:37 */
   var papal = document.querySelector('.x-papal'), papalShown = false;
   function papalMode(auto) { papal.classList.add('show'); rain(['🍰', '🕯️', '☕'], 36); secret('2137', 'Godzina papieska.');
-    if (root.x_ring) { root.x_ring.innerHTML = '<span class="x-emo">🍰</span>'; setTimeout(function () { root.x_ring.innerHTML = ''; }, 60000); }
+    root.classList.add('x-cake'); setTimeout(function () { root.classList.remove('x-cake'); }, 60000);
     setTimeout(function () { papal.classList.remove('show'); }, auto ? 60000 : 14000); }
   papal.querySelector(':scope > button').addEventListener('click', function () { papal.classList.remove('show'); });
   setInterval(function () { var d = new Date(); if (d.getHours() === 21 && d.getMinutes() === 37 && !papalShown) { papalShown = true; papalMode(true); } }, 5000);
@@ -951,6 +935,8 @@ html.x-grav .x-grav-btn { display:block; animation:xIn .5s; }
 .x-saver .msg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font:800 clamp(26px,5vw,54px)/1.1 var(--display); text-shadow:0 0 30px var(--brand); }
 .x-saver .msg small { display:block; font:500 15px var(--mono); color:#7ee787; margin-top:12px; text-shadow:none; }
 /* tilt 3D kart */
+.ch-title.x-rev { opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease; }
+.ch-title.x-rev.in { opacity:1; transform:none; }
 .x-glow:hover { background-image: radial-gradient(260px circle at var(--gx,50%) var(--gy,50%), color-mix(in srgb, var(--lamp) 12%, transparent), transparent 70%); }
 html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
 @keyframes xWob { 20% { transform:rotate(1.2deg) scale(.99); } 40% { transform:rotate(-1.2deg); } 60% { transform:rotate(.8deg) scale(1.01); } 80% { transform:rotate(-.4deg); } }
@@ -1061,13 +1047,10 @@ html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
     if (++knocks >= 3) { knocks = 0; var o = document.createElement('div'); o.className = 'x-open'; o.innerHTML = '<div>Proszę, wejdź! 🏠<small>binary_sensor.drzwi → on · lock.wejscie → unlocked</small></div>'; document.body.appendChild(o);
       setTimeout(function () { o.remove(); }, 3300); secret('door', 'Drzwi otwarte.'); } }); }
 
-  /* ---------- 8. nagłówki rozdziałów „odszyfrowują się” ---------- */
-  if ('IntersectionObserver' in window) {
-    var chars = '01{}[]:#_./ABCDEFGHIJKLMNOPRSTUWZ';
-    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting || en.target.dataset.x) return; en.target.dataset.x = 1;
-      var el = en.target, fin = el.textContent, f = 0, n = fin.length; (function step() { el.textContent = fin.split('').map(function (c, i) { return i < f ? c : (c === ' ' ? ' ' : chars[Math.random() * chars.length | 0]); }).join('');
-        f += Math.max(1, n / 18); if (f < n + 1) requestAnimationFrame(step); else el.textContent = fin; })(); }); }, { threshold: .6 });
-    document.querySelectorAll('.ch-title').forEach(function (h) { io.observe(h); });
+  /* ---------- 8. nagłówki rozdziałów płynnie się pojawiają (bez zmiany układu strony) ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: .2 });
+    document.querySelectorAll('.ch-title').forEach(function (h) { var b = h.getBoundingClientRect(); if (b.top < innerHeight) return; h.classList.add('x-rev'); io.observe(h); });
   }
 })();
 </script>
