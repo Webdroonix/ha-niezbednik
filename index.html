@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-01-1">
+<meta name="nz-wersja" content="2026-12-01-2">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -1707,6 +1707,112 @@ html.x-tilting .house { transition: transform .15s ease-out; }
         toast('<b>light.lampki_dach</b> → effect: '+L('impreza','party')+' 💡', L('Tak wygląda WLED po dwóch kieliszkach ajerkoniaku.','That’s WLED after two glasses of eggnog.'));
         secret('x-lampki', L('Lampki zaświecone.','Lights on!')); } }
   });
+})();
+</script>
+
+<!-- ===== EXTRAS 9: kartki świąteczne – własna kartka z życzeniami jako link (#kartka=…), otwiera się z animacją ===== -->
+<style id="x9-style">
+.x9-ov { position:fixed; inset:0; z-index:10002; display:grid; place-items:center; padding:16px; background:rgba(6,12,24,.72); backdrop-filter:blur(6px); }
+.x9-box { width:min(560px,100%); max-height:calc(100vh - 32px); overflow:auto; border-radius:22px; background:var(--surface); color:var(--ink); padding:20px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+.x9-box h3 { margin:0 0 12px; font:800 22px var(--display); }
+.x9-box label { display:block; margin:10px 0 4px; font:600 13px var(--body); color:var(--muted); }
+.x9-box input, .x9-box textarea { width:100%; box-sizing:border-box; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:16px var(--body); }
+.x9-box textarea { min-height:92px; resize:vertical; }
+.x9-mot { display:flex; gap:8px; margin-top:4px; }
+.x9-mot button { flex:1; min-height:44px; border-radius:12px; border:2px solid transparent; cursor:pointer; font-size:22px; }
+.x9-mot button[aria-pressed="true"] { border-color:var(--brand); }
+.x9-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.x9-row button, .x9-row a { min-height:44px; padding:10px 16px; border-radius:999px; border:0; cursor:pointer; font:700 14px var(--body); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.x9-go { background:var(--brand); color:#fff; } .x9-ghost { background:var(--line); color:var(--ink); }
+.x9-card { position:relative; width:min(520px,100%); aspect-ratio:4/5; max-height:calc(100vh - 32px); border-radius:26px; overflow:hidden; color:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; padding:28px 26px; box-sizing:border-box; box-shadow:0 30px 90px rgba(0,0,0,.6);
+  animation:x9In .9s cubic-bezier(.2,.8,.2,1.2) both; }
+.x9-card.m0 { background:radial-gradient(circle at 50% 0,#1e3a8a,#0b1d3a 70%); }
+.x9-card.m1 { background:radial-gradient(circle at 50% 0,#15803d,#0f3d2e 70%); }
+.x9-card.m2 { background:radial-gradient(circle at 50% 0,#dc2626,#7f1d1d 70%); }
+.x9-card .em { font-size:clamp(52px,14vw,84px); line-height:1; margin-bottom:10px; animation:x9Sw 3s ease-in-out infinite alternate; }
+.x9-card .do { font:700 15px var(--body); letter-spacing:.12em; text-transform:uppercase; color:#ffd36b; }
+.x9-card h2 { margin:6px 0 14px; font:800 clamp(28px,6vw,40px)/1.05 var(--display); color:#fff; }
+.x9-card p { margin:0 auto; max-width:34ch; font:clamp(16px,3.6vw,19px)/1.5 var(--body); color:rgba(255,255,255,.92); white-space:pre-wrap; overflow-wrap:anywhere; }
+.x9-card .od { margin-top:16px; font:italic 600 17px var(--body); color:#ffd36b; }
+.x9-card .x9-row { justify-content:center; }
+.x9-card .x9-go { background:#ffd36b; color:#14110a; } .x9-card .x9-ghost { background:rgba(255,255,255,.16); color:#fff; }
+.x9-card .zam { position:absolute; top:10px; right:12px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:20px; cursor:pointer; }
+.x9-card i { position:absolute; top:-10px; color:#fff; font-style:normal; opacity:.85; animation:x9Fall linear infinite; pointer-events:none; }
+@keyframes x9In { from { transform:scale(.6) rotate(-6deg); opacity:0 } }
+@keyframes x9Sw { to { transform:rotate(6deg) scale(1.06) } }
+@keyframes x9Fall { to { transform:translateY(110vh) rotate(200deg) } }
+@media (prefers-reduced-motion:reduce) { .x9-card, .x9-card .em, .x9-card i { animation:none } .x9-card i { display:none } }
+</style>
+<script>
+(function(){
+  var EN = (function(){ var l=(location.search.match(/[?&]lang=(pl|en)/)||[])[1]; if (l) return l==='en'; try { var v=localStorage.getItem('nz-lang'); if (v) return v==='en'; } catch(e) {} return !/^pl/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'pl'); })();
+  function L(pl,en){ return EN ? en : pl; }
+  var MOT = ['⭐','🎄','🎅'];
+  var ZY = EN ? ['Merry Christmas! Peace, warmth and lots of time with your loved ones.','Wishing you a calm Christmas and a New Year where everything just works.','May your home be warm, your table full and your heart light. Merry Christmas!']
+    : ['Wesołych Świąt! Spokoju, ciepła i dużo czasu z najbliższymi.','Zdrowych, spokojnych Świąt i Nowego Roku, w którym wszystko działa za pierwszym razem.','Niech w Twoim domu będzie ciepło, przy stole gwarno, a w sercu lekko. Wesołych Świąt!','Pachnącej choinki, smacznego karpia i prezentów, które naprawdę cieszą. Wesołych Świąt!'];
+  function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function dec(t){ try { t=t.replace(/-/g,'+').replace(/_/g,'/'); while (t.length%4) t+='='; return JSON.parse(decodeURIComponent(escape(atob(t)))); } catch(e) { return null; } }
+  function cut(v,n){ return String(v==null?'':v).slice(0,n); }
+  function el(tag, cls, txt){ var e=document.createElement(tag); if (cls) e.className=cls; if (txt!=null) e.textContent=txt; return e; }
+  function link(o){ return location.origin + location.pathname + '#kartka=' + enc(o); }
+
+  // ---------- pokaż kartkę
+  function pokaz(k){
+    var ov = el('div','x9-ov'), c = el('div','x9-card m'+(+k.m===1?1:+k.m===2?2:0));
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-label',L('Kartka świąteczna','Christmas card'));
+    for (var i=0;i<18;i++){ var f=el('i',null,'❄'); f.style.left=(Math.random()*100)+'%'; f.style.fontSize=(8+Math.random()*14)+'px'; f.style.animationDuration=(5+Math.random()*7)+'s'; f.style.animationDelay=(-Math.random()*8)+'s'; c.appendChild(f); }
+    var zam = el('button','zam','×'); zam.setAttribute('aria-label',L('Zamknij','Close'));
+    c.appendChild(zam); c.appendChild(el('div','em',MOT[+k.m]||MOT[0]));
+    if (k.d) c.appendChild(el('div','do',L('Kartka dla','A card for')));
+    c.appendChild(el('h2',null,k.d ? cut(k.d,40) : L('Wesołych Świąt!','Merry Christmas!')));
+    c.appendChild(el('p',null,cut(k.t,300) || ZY[0]));
+    if (k.o) c.appendChild(el('div','od','— '+cut(k.o,40)));
+    var row = el('div','x9-row'), b1 = el('button','x9-go','✉️ '+L('Zrób własną kartkę','Make your own card')), b2 = el('button','x9-ghost',L('Zobacz stronę','See the website'));
+    row.appendChild(b1); row.appendChild(b2); c.appendChild(row); ov.appendChild(c); document.body.appendChild(ov);
+    function close(){ ov.remove(); if (/^#kartka=/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
+    zam.onclick = b2.onclick = close; b1.onclick = function(){ close(); kreator(); };
+    ov.addEventListener('click', function(e){ if (e.target===ov) close(); });
+    document.addEventListener('keydown', function esc(e){ if (e.key==='Escape') { close(); document.removeEventListener('keydown',esc); } });
+    try { window.X && X.rain && X.rain(['🎁','⭐','❄️'],14); } catch(e) {}
+  }
+
+  // ---------- kreator
+  function kreator(){
+    var m = 0, ov = el('div','x9-ov'), box = el('div','x9-box');
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-label',L('Kartka świąteczna','Christmas card'));
+    box.appendChild(el('h3',null,'✉️ '+L('Kartka świąteczna','Christmas card')));
+    function pole(lbl, tag, ph, max){ box.appendChild(el('label',null,lbl)); var i=el(tag); i.placeholder=ph; i.maxLength=max; box.appendChild(i); return i; }
+    var dla = pole(L('Dla kogo?','Who is it for?'),'input',L('np. Babcia Krysia','e.g. Grandma Kate'),40);
+    var tx = pole(L('Życzenia','Wishes'),'textarea','',300); tx.value = ZY[Math.floor(Math.random()*ZY.length)];
+    var od = pole(L('Od kogo?','From'),'input',L('np. Krzysiek','e.g. Chris'),40);
+    box.appendChild(el('label',null,L('Wygląd','Style')));
+    var mot = el('div','x9-mot'), BG=['#0b1d3a','#0f3d2e','#7f1d1d'];
+    MOT.forEach(function(e,i){ var b=el('button',null,e); b.type='button'; b.style.background=BG[i]; b.setAttribute('aria-pressed',i===0); b.setAttribute('aria-label',[L('Gwiazdka','Star'),L('Choinka','Tree'),L('Mikołaj','Santa')][i]);
+      b.onclick=function(){ m=i; mot.querySelectorAll('button').forEach(function(x,j){ x.setAttribute('aria-pressed',j===i); }); }; mot.appendChild(b); });
+    box.appendChild(mot);
+    var row = el('div','x9-row'), wys = el('button','x9-go','📤 '+L('Wyślij link','Send the link')), pod = el('button','x9-ghost','👀 '+L('Podgląd','Preview')), zam = el('button','x9-ghost',L('Zamknij','Close'));
+    row.appendChild(wys); row.appendChild(pod); row.appendChild(zam); box.appendChild(row);
+    var info = el('p'); info.style.cssText='margin:10px 0 0;font-size:13px;color:var(--muted)'; info.textContent=L('Kartka zapisuje się w samym linku – nic nie wysyłam na żaden serwer.','The card lives inside the link – nothing is sent to any server.'); box.appendChild(info);
+    ov.appendChild(box); document.body.appendChild(ov); dla.focus();
+    function dane(){ return { d:cut(dla.value.trim(),40), o:cut(od.value.trim(),40), t:cut(tx.value.trim(),300), m:m }; }
+    zam.onclick = function(){ ov.remove(); }; ov.addEventListener('click', function(e){ if (e.target===ov) ov.remove(); });
+    pod.onclick = function(){ ov.remove(); pokaz(dane()); };
+    wys.onclick = function(){ var k=dane(), u=link(k), tytul=L('🎄 Kartka świąteczna','🎄 A Christmas card')+(k.o?' '+L('od','from')+' '+k.o:'');
+      if (navigator.share) navigator.share({ title:tytul, text:tytul, url:u }).catch(function(){});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ wys.textContent='✓ '+L('Link skopiowany – wklej go komuś!','Link copied – paste it to someone!'); });
+      else prompt(L('Skopiuj link:','Copy the link:'), u); };
+  }
+  window.X_kartka = kreator;
+
+  // ---------- link z kartką
+  var h = location.hash.match(/^#kartka=([A-Za-z0-9_-]+)/);
+  if (h) { var k = dec(h[1]); if (k) { if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ pokaz(k); }); else setTimeout(function(){ pokaz(k); }, 300); } }
+
+  // ---------- przycisk w banerze świątecznym (od 15.11 do 6.01)
+  var d = new Date(), sez = d.getMonth()===11 || (d.getMonth()===0 && d.getDate()<=6) || (d.getMonth()===10 && d.getDate()>=15);
+  var btns = document.querySelector('.x5 .x5-btns');
+  if (btns && sez) { var b = el('button','ghost','✉️ '+L('Wyślij kartkę','Send a card')); b.type='button'; b.onclick=kreator; btns.insertBefore(b, btns.querySelector('.x5-share')); }
 })();
 </script>
 
