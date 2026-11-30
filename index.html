@@ -706,6 +706,17 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
 .x-secrets b { color:var(--lamp); }
 .x-hint { position:fixed; right:16px; bottom:60px; z-index:9995; width:min(300px, calc(100vw - 32px)); padding:12px 14px; border-radius:16px; font:14px/1.5 var(--body);
   background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.2); display:none; max-height:min(70vh, 560px); overflow:auto; overscroll-behavior:contain; }
+.x-term { display:none; margin-top:10px; gap:6px; }
+html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
+.x-term label { min-width:0; box-sizing:border-box; }
+.x-term button { flex:none; }
+.x-term label { flex:1; display:flex; align-items:center; gap:6px; background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:0 10px; font:14px var(--mono); }
+.x-term span { color:var(--lamp); }
+.x-term input { flex:1; min-width:0; border:0; outline:0; background:none; color:inherit; font:16px var(--mono); padding:9px 0; }
+.x-term button { border:0; border-radius:10px; padding:0 14px; background:var(--brand); color:#fff; font-weight:800; cursor:pointer; }
+.x-hint-other { margin:8px 0 0; font-size:12.5px; color:var(--muted); }
+.x-hint-other:empty { display:none; }
+.x-hint li { padding:2px 0; }
 .x-hint.show { display:block; } .x-hint li.ok { color:var(--ok); text-decoration:line-through; } .x-hint ul { margin:6px 0 0; padding-left:18px; }
 @media (prefers-reduced-motion: reduce) { .x-fall, .x-spark { display:none; } html.x-party :is(.hero, .overview, .projects, .tabs, main, footer) { animation:none; } }
 </style>
@@ -726,26 +737,50 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
   <div class="x-papal-btns"><button type="button" class="x-disco-go">🪩 Papieska dyskoteka</button>
   <a href="https://www.youtube.com/results?search_query=barka+pie%C5%9B%C5%84" target="_blank" rel="noopener">▶ Barka na YouTube</a></div></div>
 <button class="x-secrets" type="button" aria-expanded="false">🔍 Sekrety <b>0</b></button>
-<div class="x-hint"><strong>Na tej stronie schowało się 13 sekretów:</strong><ul>
-  <li data-s="win">Kliknij okna domu w nagłówku</li><li data-s="dark">Zgaś światło na stronie (na telefonie: przytrzymaj palec na tle)</li>
-  <li data-s="2137">Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)</li><li data-s="konami">Kod Konami ↑↑↓↓←→←→BA (albo dyskoteka o 21:37)</li>
-  <li data-s="logo">Kliknij 5× kropkę w tytule</li>
-  <li data-s="grazyna">Wpisz „grazyna”</li><li data-s="robot">Złap robota na dole strony</li>
-  <li data-s="gravity">Wpisz „grawitacja”</li><li data-s="door">Zapukaj 3× w drzwi domu</li>
-  <li data-s="sleep">Zostaw stronę w spokoju na 40 s</li><li data-s="tilt">Kliknij 2× w tło strony (na telefonie: stuknij 2×)</li>
-  <li data-s="shake">📱 Potrząśnij telefonem</li><li data-s="tiltbot">📱 Przechyl telefon – Grażyna pojedzie</li></ul>
+<div class="x-hint" role="dialog" aria-label="Sekrety"><strong class="x-hint-h">Sekrety</strong><ul>
+  <li data-s="win" data-pc="Kliknij okna domu w nagłówku" data-tel="Stuknij okna domu w nagłówku">Kliknij okna domu w nagłówku</li>
+  <li data-s="dark" data-pc="Zgaś światło przełącznikiem pod nagłówkiem" data-tel="Przytrzymaj palec na tle strony">Zgaś światło na stronie</li>
+  <li data-s="2137" data-pc="Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)" data-tel="Wpisz 2137 w terminalu poniżej (albo zajrzyj o 21:37)">Wpisz 2137</li>
+  <li data-s="konami" data-pc="Kod Konami na klawiaturze: ↑↑↓↓←→←→BA" data-tel="Stuknij domek: dach, dach, drzwi, drzwi, lewa strona, prawa, lewa, prawa">Kod Konami</li>
+  <li data-s="logo" data-pc="Kliknij 5× kropkę w tytule" data-tel="Stuknij 5× kropkę w tytule">Kliknij 5× kropkę w tytule</li>
+  <li data-s="grazyna" data-pc="Wpisz na klawiaturze „grazyna”" data-tel="Wpisz „grazyna” w terminalu">Wpisz „grazyna”</li>
+  <li data-s="robot" data-pc="Złap robota na dole strony i rzuć nim" data-tel="Złap palcem robota na dole strony">Złap robota na dole strony</li>
+  <li data-s="gravity" data-pc="Wpisz na klawiaturze „grawitacja”" data-tel="Wpisz „grawitacja” w terminalu">Wpisz „grawitacja”</li>
+  <li data-s="door" data-pc="Zapukaj 3× w drzwi domu" data-tel="Zapukaj 3× w drzwi domu">Zapukaj 3× w drzwi domu</li>
+  <li data-s="sleep" data-pc="Zostaw stronę w spokoju na 40 s" data-tel="Nie dotykaj ekranu przez 40 s">Zostaw stronę w spokoju na 40 s</li>
+  <li data-s="tilt" data-pc="Kliknij 2× w tło strony" data-tel="Stuknij 2× w tło strony">Kliknij 2× w tło strony</li>
+  <li data-s="shake" data-only="tel" data-tel="Potrząśnij telefonem">Potrząśnij telefonem</li>
+  <li data-s="tiltbot" data-only="tel" data-tel="Przechyl telefon – Grażyna pojedzie">Przechyl telefon – Grażyna pojedzie</li></ul>
+  <form class="x-term" autocomplete="off"><label><span>$</span><input type="text" name="k" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="wpisz komendę…" aria-label="Terminal"></label><button type="submit">▶</button></form>
+  <p class="x-hint-other"></p>
   <button type="button" class="x-sensors">📱 Włącz czujniki telefonu</button></div>
 <script>
 (function () {
   var root = document.documentElement, fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var found = {}; try { found = JSON.parse(localStorage.getItem('niezbednik-sekrety') || '{}') || {}; } catch (e) {}
   var badge = document.querySelector('.x-secrets'), hint = document.querySelector('.x-hint');
-  var TOTAL = hint.querySelectorAll('li').length;
-  function paint() { var n = Object.keys(found).length; badge.querySelector('b').textContent = n + '/' + TOTAL;
+  /* telefon czy komputer? telefon = ekran dotykowy bez myszy */
+  var tel = matchMedia('(pointer:coarse)').matches && !fine;
+  root.classList.add(tel ? 'x-tel' : 'x-pc');
+  var dev = tel ? 'tel' : 'pc', inne = 0;
+  hint.querySelectorAll('li').forEach(function (li) {
+    if (li.dataset.only && li.dataset.only !== dev) { inne++; li.remove(); return; }
+    if (li.dataset[dev]) li.textContent = li.dataset[dev]; });
+  var LISTA = Array.prototype.map.call(hint.querySelectorAll('li'), function (li) { return li.dataset.s; });
+  var TOTAL = LISTA.length;
+  hint.querySelector('.x-hint-h').textContent = (tel ? 'Na telefonie schowało się ' : 'Na komputerze schowało się ') + TOTAL + ' sekretów:';
+  if (inne) hint.querySelector('.x-hint-other').textContent = tel ? '' : '📱 Na telefonie czekają jeszcze ' + inne + ' – potrząśnij i przechyl.';
+  function ile() { return LISTA.filter(function (k) { return found[k]; }).length; }
+  function paint() { var n = ile(); badge.querySelector('b').textContent = n + '/' + TOTAL;
     hint.querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', !!found[li.dataset.s]); }); }
   function secret(k, msg) { if (!found[k]) { try { navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {} found[k] = 1; try { localStorage.setItem('niezbednik-sekrety', JSON.stringify(found)); } catch (e) {} paint();
-      toast('🏆 <b>Sekret odkryty!</b> ' + msg, Object.keys(found).length === TOTAL ? 'Wszystkie ' + TOTAL + ' – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (TOTAL - Object.keys(found).length)); if (Object.keys(found).length === TOTAL) rain(['🎉','💡','🏠','✨'], 40); } }
-  badge.addEventListener('click', function () { var s = hint.classList.toggle('show'); badge.setAttribute('aria-expanded', s); });
+      var n = ile(); if (LISTA.indexOf(k) < 0) return;
+      toast('🏆 <b>Sekret odkryty!</b> ' + msg, n === TOTAL ? 'Wszystkie ' + TOTAL + ' – jesteś prawdziwym automatykiem 🎉' : 'Zostało: ' + (TOTAL - n)); if (n === TOTAL) rain(['🎉','💡','🏠','✨'], 40); } }
+  function pokaz(on) { hint.classList.toggle('show', on); badge.setAttribute('aria-expanded', on); }
+  badge.addEventListener('click', function (e) { e.stopPropagation(); pokaz(!hint.classList.contains('show')); });
+  document.addEventListener('click', function (e) { if (hint.classList.contains('show') && !hint.contains(e.target) && e.target !== badge) pokaz(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') pokaz(false); });
+  root.x_hint = pokaz;
   paint();
 
   /* toasty */
@@ -828,6 +863,22 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
     ki = (e.key === K[ki] || e.key.toLowerCase() === K[ki]) ? ki + 1 : (e.key === K[0] ? 1 : 0);
     if (ki === K.length) { ki = 0; if (window.X_disco) window.X_disco(); }
   });
+
+  /* terminal w panelu sekretów (telefon nie ma klawiatury fizycznej) */
+  function kod(t) { t = String(t || '').toLowerCase().replace(/\s+/g, ''); var trafiony = /2137|grazyna|grażyna|grawitacja|gravity/.test(t);
+    for (var i = 0; i < t.length; i++) { buf = (buf + t[i]).slice(-4); if (buf === '2137') papalMode(false); if (window.X_keys) window.X_keys(t[i]); }
+    if (/konami/.test(t)) toast('<b>terminal</b> → hmm…', 'Konami nie wpisuje się słowem 😉 – zobacz wskazówkę');
+    return trafiony; }
+  var term = hint.querySelector('.x-term');
+  term.addEventListener('submit', function (e) { e.preventDefault(); var inp = term.querySelector('input'), v = inp.value; inp.value = ''; if (!v.trim()) return;
+    if (kod(v)) { inp.blur(); pokaz(false); } else toast('<b>terminal</b> → ' + v.replace(/[<>&]/g, '').slice(0, 24) + ': nie znaleziono polecenia', 'Spróbuj czegoś ze wskazówek 🔍'); });
+  /* Konami na dotyk: stuknięcia w domek – dach ↑, drzwi ↓, lewa ←, prawa → */
+  var house = document.querySelector('.hero .house'), KD = ['u','u','d','d','l','r','l','r'], kdi = 0, kdt;
+  if (house) house.addEventListener('click', function (e) { var b = house.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    var k = y < .45 ? 'u' : (x < .45 ? 'l' : (x > .55 ? 'r' : 'd'));
+    clearTimeout(kdt); kdt = setTimeout(function () { kdi = 0; }, 2500);
+    kdi = (k === KD[kdi]) ? kdi + 1 : (k === 'u' ? 1 : 0);
+    if (kdi === KD.length) { kdi = 0; if (window.X_disco) window.X_disco(true); } });
 
   window.X = { toast: toast, secret: secret, rain: rain, calm: calm, fine: fine };
   /* „na żywo z domu” – przykładowe zdarzenia */
@@ -1546,7 +1597,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 "Obszar":"Area","Pokój lub strefa domu – grupuje urządzenia dla dashboardu i asystenta głosowego.":"A room or zone – groups devices for the dashboard and voice assistant.",
 "W":"W","Twórca:":"Made by:","Źródło strony na GitHubie":"Page source on GitHub",
 "· Niezbędnik Home Assistanta · materiał poradnikowy, niezwiązany z Nabu Casa ani twórcami wymienionych integracji · nazwy marek należą do ich właścicieli.":"· The Home Assistant Essentials · a community guide, not affiliated with Nabu Casa or the authors of the listed integrations · brand names belong to their owners.",
-"Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","kliknij, żeby pominąć":"click to skip",
+"Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","Kliknij okna domu w nagłówku":"Click the house windows in the header","Stuknij okna domu w nagłówku":"Tap the house windows in the header","Zgaś światło przełącznikiem pod nagłówkiem":"Turn the lights off with the switch under the header","Przytrzymaj palec na tle strony":"Press and hold on the page background","Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)":"Type 2137 on your keyboard (or visit at 21:37)","Wpisz 2137 w terminalu poniżej (albo zajrzyj o 21:37)":"Type 2137 in the terminal below (or visit at 21:37)","Kod Konami na klawiaturze: ↑↑↓↓←→←→BA":"The Konami code on your keyboard: ↑↑↓↓←→←→BA","Stuknij domek: dach, dach, drzwi, drzwi, lewa strona, prawa, lewa, prawa":"Tap the house: roof, roof, door, door, left side, right, left, right","Kliknij 5× kropkę w tytule":"Click the dot in the title 5 times","Stuknij 5× kropkę w tytule":"Tap the dot in the title 5 times","Wpisz na klawiaturze „grazyna”":"Type “grazyna” on your keyboard","Wpisz „grazyna” w terminalu":"Type “grazyna” in the terminal","Złap robota na dole strony i rzuć nim":"Grab the robot at the bottom and throw it","Złap palcem robota na dole strony":"Grab the robot at the bottom with your finger","Wpisz na klawiaturze „grawitacja”":"Type “grawitacja” (gravity) on your keyboard","Wpisz „grawitacja” w terminalu":"Type “gravity” in the terminal","Zapukaj 3× w drzwi domu":"Knock on the house door 3 times","Zostaw stronę w spokoju na 40 s":"Leave the page alone for 40 s","Nie dotykaj ekranu przez 40 s":"Don't touch the screen for 40 s","Kliknij 2× w tło strony":"Double-click the page background","Stuknij 2× w tło strony":"Double-tap the page background","Potrząśnij telefonem":"Shake your phone","Przechyl telefon – Grażyna pojedzie":"Tilt your phone – the robot will roll","wpisz komendę…":"type a command…","Sekrety":"Secrets","kliknij, żeby pominąć":"click to skip",
 // projekty (dynamiczne)
 "integracja":"integration","aplikacja":"app","projekt":"project","dostępne":"available","wkrótce":"soon","dziś":"today","wczoraj":"yesterday",
 "Brak projektów do pokazania.":"No projects to show.","Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.":"Couldn't reach GitHub – showing the last saved list.",
@@ -1573,6 +1624,9 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   };
   var RX = [
     [/^(\d+) dni temu$/, '$1 days ago'],
+    [/^Na telefonie schowało się (\d+) sekretów:$/, '$1 secrets are hidden on your phone:'],
+    [/^Na komputerze schowało się (\d+) sekretów:$/, '$1 secrets are hidden on your computer:'],
+    [/^📱 Na telefonie czekają jeszcze (\d+) – potrząśnij i przechyl\.$/, '📱 $1 more wait on your phone – shake it and tilt it.'],
     [/^★ (\d+) · aktualizacja (.+)$/, function(m,a,b){ return '★ '+a+' · updated '+(T[b]||b.replace(/(\d+) dni temu/,'$1 days ago')); }],
     [/^(\d+) z (\d+) projektów jest już publicznych\..*$/, '$1 of $2 projects are public. “Soon” projects get a HACS button once released.']
   ];
