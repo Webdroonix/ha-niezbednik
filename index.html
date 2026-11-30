@@ -691,7 +691,14 @@ html.x-lightsoff .x-switch i { background:var(--lamp); } html.x-lightsoff .x-swi
 .x-papal-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .x-papal-btns button, .x-papal-btns a { position:static; font:700 14px var(--body); padding:9px 14px; border-radius:999px; border:0; cursor:pointer; text-decoration:none; background:#3e2c12; color:#ffe9b3; }
 .x-papal-btns a { background:#c4302b; color:#fff; }
-.x-papal > button { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:#3e2c12; }
+.x-papal > button { position:absolute; right:8px; top:6px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(62,44,18,.12); font-size:22px; line-height:1; cursor:pointer; color:#3e2c12; }
+.x-papal h3 { padding-right:44px; }
+@media (max-width: 640px) {
+  .x-papal { top:calc(10px + env(safe-area-inset-top,0px)); width:calc(100vw - 20px); max-height:calc(100vh - 120px); overflow:auto; padding:14px 14px 16px; box-sizing:border-box; }
+  .x-papal h3 { font-size:18px; }
+  .x-papal pre { font-size:10.5px; white-space:pre; overflow-x:auto; }
+  .x-papal-btns button, .x-papal-btns a { font-size:13px; padding:8px 12px; }
+}
 .x-fall { position:fixed; top:-40px; z-index:9994; pointer-events:none; font-size:28px; animation:xFall linear forwards; }
 @keyframes xFall { to { transform:translateY(calc(100vh + 80px)) rotate(var(--r)); } }
 /* tryb imprezy */
@@ -1480,7 +1487,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 <style id="x6-style">
 .x6-lang { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); z-index:9996; display:flex; border-radius:999px; overflow:hidden;
   background:var(--surface); border:1px solid var(--line); box-shadow:0 6px 20px rgba(0,0,0,.12); font:700 13px var(--body); }
-@media (max-width: 760px) { .x6-lang { position:absolute; } }
+@media (max-width: 760px) { .x6-lang { position:absolute; z-index:50; } }
 .x6-lang button { border:0; background:none; color:var(--muted); padding:8px 12px; min-height:36px; cursor:pointer; font:inherit; }
 .x6-lang button[aria-pressed="true"] { background:var(--brand); color:#fff; }
 .x6-note { margin:14px 0 0; padding:10px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--line); font-size:15px; max-width:60ch; }
