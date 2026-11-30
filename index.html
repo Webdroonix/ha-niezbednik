@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-11-30-6">
+<meta name="nz-wersja" content="2026-11-30-7">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -1499,6 +1499,111 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 })();
 </script>
 
+<!-- ===== EXTRAS 7: wyszukiwarka w poradniku (Ctrl+K lub /) ===== -->
+<style id="x7-style">
+.x7-btn { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(112px + env(safe-area-inset-right,0px)); z-index:9996; display:flex; align-items:center; gap:7px;
+  min-height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:0 6px 20px rgba(0,0,0,.12);
+  font:600 13px var(--body); cursor:pointer; }
+.x7-btn svg { width:16px; height:16px; }
+.x7-btn kbd { font:600 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 5px; }
+@media (max-width: 760px) { .x7-btn { position:absolute; z-index:50; } .x7-btn kbd, .x7-btn span { display:none; } .x7-btn { padding:0 11px; } }
+.x7-ov { position:fixed; inset:0; z-index:10000; display:none; align-items:flex-start; justify-content:center; padding:max(8vh, 14px) 12px 12px;
+  background:rgba(8,14,22,.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+.x7-ov.on { display:flex; }
+.x7-box { width:min(640px, 100%); max-height:min(76vh, 640px); display:flex; flex-direction:column; border-radius:20px; overflow:hidden;
+  background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 70px rgba(0,0,0,.35); }
+.x7-in { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); }
+.x7-in svg { width:20px; height:20px; color:var(--muted); flex:none; }
+.x7-in input { flex:1; min-width:0; border:0; outline:0; background:none; color:var(--ink); font:500 17px var(--body); padding:6px 0; }
+.x7-in button { flex:none; border:1px solid var(--line); background:none; color:var(--muted); border-radius:8px; font:600 12px var(--mono); padding:4px 8px; cursor:pointer; }
+.x7-res { list-style:none; margin:0; padding:6px; overflow:auto; }
+.x7-res li { padding:10px 12px; border-radius:12px; cursor:pointer; }
+.x7-res li[aria-selected="true"] { background:color-mix(in srgb, var(--brand) 13%, transparent); }
+.x7-res b { display:block; font:700 15px var(--body); color:var(--ink); }
+.x7-res small { display:block; font:600 11px var(--mono); color:var(--brand); text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px; }
+.x7-res span { display:block; font-size:13.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.x7-res mark { background:color-mix(in srgb, var(--lamp) 45%, transparent); color:inherit; border-radius:3px; padding:0 1px; }
+.x7-empty { padding:18px; color:var(--muted); font-size:14px; }
+.x7-tips { padding:8px 16px; border-top:1px solid var(--line); font:12px var(--mono); color:var(--muted); display:flex; gap:14px; flex-wrap:wrap; }
+.x7-flash { animation:x7f 2.2s ease-out; border-radius:12px; }
+@keyframes x7f { 0%,35% { box-shadow:0 0 0 4px var(--lamp); background-color:color-mix(in srgb, var(--lamp) 16%, transparent); } 100% { box-shadow:0 0 0 0 transparent; } }
+</style>
+<div class="x7-ov" role="dialog" aria-modal="true" aria-label="Szukaj w poradniku">
+  <div class="x7-box">
+    <div class="x7-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Szukaj: zigbee, kopia, pralka, encja…" autocomplete="off" spellcheck="false" aria-label="Szukaj w poradniku"><button type="button">Esc</button></div>
+    <ul class="x7-res" role="listbox"></ul>
+    <div class="x7-tips"><span>↑↓ wybór</span><span>Enter – przejdź</span><span>Esc – zamknij</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var ov = document.querySelector('.x7-ov'), inp = ov.querySelector('input'), res = ov.querySelector('.x7-res'), sel = 0, wyn = [], idx = null;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'x7-btn'; btn.setAttribute('aria-label', 'Szukaj w poradniku');
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Szukaj</span><kbd>' + (/Mac|iP/.test(navigator.platform) ? '⌘K' : 'Ctrl K') + '</kbd>';
+  document.body.appendChild(btn);
+  function polozenie() { var l = document.querySelector('.x6-lang'); btn.style.right = l ? (l.offsetWidth + 20) + 'px' : ''; }
+  addEventListener('load', polozenie); setTimeout(polozenie, 300); addEventListener('resize', polozenie);
+
+  function norm(t) { return (t || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function txt(el) { return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function zbuduj() {
+    var out = [], SEL = '.chapter .card, .chapter .recipe, .glossary > div, .chapter li, .chapter table tr, .proj, .chapter .ch-head';
+    var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
+    els.forEach(function (el) {
+      if (el.closest('.x7-ov')) return;
+      for (var p = el.parentElement; p; p = p.parentElement) if (els.indexOf(p) >= 0 && !p.classList.contains('ch-head')) return;
+      var sec = el.closest('section'), rozd = sec && sec.querySelector('.ch-title, h2');
+      var h = el.querySelector('h2, h3, dt, strong, h4, th') , tyt = h ? txt(h) : '';
+      var t = txt(el); if (!t) return;
+      if (!tyt) tyt = t.length > 70 ? t.slice(0, 70) + '…' : t;
+      out.push({ el: el, tyt: tyt, roz: rozd ? txt(rozd) : '', t: t, n: norm(t), nt: norm(tyt) });
+    });
+    return out;
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function zaznacz(s, slowa) { // podświetla w oryginalnym tekście (pozycje z wersji bez ogonków mają tę samą długość)
+    var n = norm(s), marks = [];
+    slowa.forEach(function (w) { var i = n.indexOf(w); if (i >= 0) marks.push([i, i + w.length]); });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var o = '', k = 0; marks.forEach(function (m) { if (m[0] < k) return; o += esc(s.slice(k, m[0])) + '<mark>' + esc(s.slice(m[0], m[1])) + '</mark>'; k = m[1]; });
+    return o + esc(s.slice(k));
+  }
+  function fragment(e, slowa) { var i = e.n.indexOf(slowa[0]); if (i < 0) i = 0; var a = Math.max(0, i - 40), s = e.t.slice(a, a + 140); return (a ? '…' : '') + zaznacz(s, slowa); }
+  function szukaj() {
+    var q = norm(inp.value).trim(), slowa = q.split(/\s+/).filter(Boolean);
+    if (!slowa.length) { wyn = []; res.innerHTML = '<li class="x7-empty" aria-disabled="true">' + (document.documentElement.lang === 'en' ? 'Type what you are looking for – e.g. backup, zigbee, washing machine.' : 'Wpisz, czego szukasz – np. kopia, zigbee, pralka, powiadomienie.') + '</li>'; return; }
+    wyn = idx.filter(function (e) { return slowa.every(function (w) { return e.n.indexOf(w) >= 0; }); })
+      .map(function (e) { var s = 0; slowa.forEach(function (w) { if (e.nt.indexOf(w) >= 0) s += 5; if (e.nt.indexOf(w) === 0) s += 2; }); s -= e.t.length / 400; return { e: e, s: s }; })
+      .sort(function (a, b) { return b.s - a.s; }).slice(0, 12).map(function (x) { return x.e; });
+    sel = 0;
+    if (!wyn.length) { res.innerHTML = '<li class="x7-empty" aria-disabled="true">' + (document.documentElement.lang === 'en' ? 'Nothing found. Try another word.' : 'Nic nie znalazłem. Spróbuj innym słowem.') + '</li>'; return; }
+    res.innerHTML = wyn.map(function (e, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><small>' + esc(e.roz) + '</small><b>' + zaznacz(e.tyt, slowa) + '</b><span>' + fragment(e, slowa) + '</span></li>'; }).join('');
+  }
+  function wybierz(i) { sel = (i + wyn.length) % wyn.length; res.querySelectorAll('li[role=option]').forEach(function (li, j) { li.setAttribute('aria-selected', j === sel); if (j === sel) li.scrollIntoView({ block: 'nearest' }); }); }
+  function idz(i) { var e = wyn[i]; if (!e) return; zamknij();
+    var d = e.el.closest('details'); if (d) d.open = true;
+    e.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    e.el.classList.remove('x7-flash'); void e.el.offsetWidth; e.el.classList.add('x7-flash'); setTimeout(function () { e.el.classList.remove('x7-flash'); }, 2300); }
+  function otworz() { idx = zbuduj(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; inp.value = ''; szukaj(); setTimeout(function () { inp.focus(); }, 30); }
+  function zamknij() { ov.classList.remove('on'); document.documentElement.style.overflow = ''; }
+  window.X_szukaj = otworz;
+  btn.addEventListener('click', otworz);
+  ov.querySelector('.x7-in button').addEventListener('click', zamknij);
+  ov.addEventListener('click', function (e) { if (e.target === ov) zamknij(); });
+  res.addEventListener('click', function (e) { var li = e.target.closest('li[role=option]'); if (li) idz(+li.dataset.i); });
+  inp.addEventListener('input', szukaj);
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (wyn.length) wybierz(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (wyn.length) wybierz(sel - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); idz(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); zamknij(); } });
+  addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); ov.classList.contains('on') ? zamknij() : otworz(); return; }
+    if (e.key === '/' && !ov.classList.contains('on') && !(e.target.closest && e.target.closest('input,textarea,[contenteditable]'))) { e.preventDefault(); otworz(); }
+    if (e.key === 'Escape' && ov.classList.contains('on')) zamknij(); });
+})();
+</script>
 <!-- ===== EXTRAS 6: język – goście spoza Polski dostają angielską wersję (przełącznik PL/EN, ?lang=en|pl, link do tłumacza dla innych języków) ===== -->
 <style id="x6-style">
 .x6-lang { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); z-index:9996; display:flex; border-radius:999px; overflow:hidden;
@@ -1641,7 +1746,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 "Animowana karta AGD dla Home Assistant: pralki, suszarki, zmywarki, lodówki, piekarniki (HACS) – animated appliance card":"Animated appliance card for Home Assistant: washers, dryers, dishwashers, fridges, ovens, boilers, heat pumps, AC, robot vacuum and a 3D home map (HACS)",
 "Zofia – polski asystent głosowy na komputer z Windowsem: steruje komputerem, Home Assistantem i odpowiada przez AI (beta)":"Zofia – a Polish voice assistant for Windows: controls your PC and Home Assistant and answers with AI (beta)",
 "Zastępstwa z EduPage dla Twojej klasy w Home Assistant (HACS) – EduPage substitutions":"EduPage substitutions for your class in Home Assistant (HACS)",
-"Discord – bot domowy":"Discord home bot","Dołącz do mojego Discorda":"Join my Discord","Pytania o Home Assistanta, pomysły na nowe projekty i świąteczny bot Wigilia – quiz, śnieżki, wspólna choinka i Mikołajki.":"Home Assistant questions, ideas for new projects and the Christmas bot Wigilia – trivia quiz, snowball fights, a shared tree and Secret Santa.","Dołącz do serwera":"Join the server","Moja strona":"My website","Twórca: Webdroonix":"Made by Webdroonix","Wszystkie projekty z tej strony – karty, integracje, bot Discord i asystent Zofia – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.":"Every project on this page – cards, integrations, the Discord bot and the Zofia assistant – is my own work. Visit my website for my portfolio, other projects and contact.","Odwiedź moją stronę":"Visit my website","Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki.":"A Discord bot inside Home Assistant: AI assistant chat, home control, notifications, a one-click Christmas server, advent calendar, trivia quiz, snowball fights, a shared tree and Secret Santa.",
+"Discord – bot domowy":"Discord home bot","Dołącz do mojego Discorda":"Join my Discord","Pytania o Home Assistanta, pomysły na nowe projekty i świąteczny bot Wigilia – quiz, śnieżki, wspólna choinka i Mikołajki.":"Home Assistant questions, ideas for new projects and the Christmas bot Wigilia – trivia quiz, snowball fights, a shared tree and Secret Santa.","Dołącz do serwera":"Join the server","Moja strona":"My website","Szukaj":"Search","Szukaj w poradniku":"Search the guide","Szukaj: zigbee, kopia, pralka, encja…":"Search: zigbee, backup, washer, entity…","↑↓ wybór":"↑↓ select","Enter – przejdź":"Enter – go","Esc – zamknij":"Esc – close","Twórca: Webdroonix":"Made by Webdroonix","Wszystkie projekty z tej strony – karty, integracje, bot Discord i asystent Zofia – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.":"Every project on this page – cards, integrations, the Discord bot and the Zofia assistant – is my own work. Visit my website for my portfolio, other projects and contact.","Odwiedź moją stronę":"Visit my website","Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki.":"A Discord bot inside Home Assistant: AI assistant chat, home control, notifications, a one-click Christmas server, advent calendar, trivia quiz, snowball fights, a shared tree and Secret Santa.",
 "Bot Discord dla Home Assistant: asystent AI, sterowanie domem, powiadomienia, świąteczny serwer, kalendarz adwentowy, quiz, śnieżki i Mikołajki (HACS)":"A Discord bot for Home Assistant: AI assistant, home control, notifications, a Christmas server, advent calendar, quiz, snowball fights and Secret Santa (HACS)","Discord dom":"Discord home bot",
 "Projekt Home Assistant.":"Home Assistant project."
   };
