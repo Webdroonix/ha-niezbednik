@@ -1107,5 +1107,224 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 })();
 </script>
 
+<!-- ===== EXTRAS 5: kalendarz świąt – adwent, Wigilia, Sylwester i polskie święta (podgląd: ?swieto=adwent|wigilia|swieta|sylwester|nowyrok|walentynki|tlusty|wielkanoc|majowka|niepodleglosci|zaduszki|andrzejki|mikolajki) ===== -->
+<style id="x5-style">
+.x5 { padding-top:22px; padding-bottom:6px; }
+.x5-card { position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:22px; align-items:center;
+  padding:22px 24px; border-radius:22px; background:var(--x5bg,#0f3d2e); color:#fff; box-shadow:0 18px 50px -18px rgba(0,0,0,.45); }
+.x5-card.solo { grid-template-columns:minmax(0,1fr) auto; }
+.x5-card h2 { font:800 clamp(26px,3.6vw,40px)/1.05 var(--display); letter-spacing:-.02em; margin:0 0 8px; color:#fff; }
+.x5-card p { margin:0 0 12px; color:rgba(255,255,255,.86); max-width:56ch; }
+.x5-count { font:700 clamp(22px,3vw,30px)/1 var(--mono); font-variant-numeric:tabular-nums; margin:4px 0 14px; color:var(--x5acc,#ffd36b); }
+.x5-count small { font:500 14px var(--body); color:rgba(255,255,255,.75); margin-left:6px; }
+.x5-btns { display:flex; flex-wrap:wrap; gap:8px; }
+.x5-btns a, .x5-btns button { display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:9px 16px; border-radius:999px; border:0; cursor:pointer;
+  font:700 14px var(--body); text-decoration:none; background:var(--x5acc,#ffd36b); color:#14110a; }
+.x5-btns .ghost { background:rgba(255,255,255,.14); color:#fff; }
+.x5-btns a:hover, .x5-btns button:hover { filter:brightness(1.1); }
+.x5-doors { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; }
+.x5-door { position:relative; aspect-ratio:1; border-radius:10px; border:0; cursor:pointer; font:800 clamp(13px,1.6vw,17px) var(--display); color:#fff;
+  background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); transition:transform .2s, background .2s; }
+.x5-door:hover { transform:translateY(-2px); }
+.x5-door.open { background:var(--x5acc,#ffd36b); color:#14110a; }
+.x5-door.today { box-shadow:inset 0 0 0 2px var(--x5acc,#ffd36b), 0 0 18px var(--x5acc,#ffd36b); animation:x5Glow 1.6s ease-in-out infinite alternate; }
+.x5-door.lock { opacity:.45; cursor:not-allowed; }
+.x5-door.nope { animation:x5Shake .35s; }
+@keyframes x5Glow { to { box-shadow:inset 0 0 0 2px var(--x5acc), 0 0 4px var(--x5acc); } }
+@keyframes x5Shake { 25% { transform:translateX(-4px) } 75% { transform:translateX(4px) } }
+.x5-tip { margin-top:12px; padding:12px 14px; border-radius:14px; background:rgba(0,0,0,.22); font-size:15px; line-height:1.5; min-height:4.6em; }
+.x5-tip b { color:var(--x5acc,#ffd36b); }
+.x5-tip code { font:13px var(--mono); background:rgba(0,0,0,.35); padding:1px 5px; border-radius:5px; overflow-wrap:anywhere; }
+.x5-tip a { color:var(--x5acc,#ffd36b); }
+.x5-next { list-style:none; margin:0; padding:0; display:grid; gap:6px; min-width:min(260px,100%); }
+.x5-next li { display:flex; justify-content:space-between; gap:14px; padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.1); font-size:15px; }
+.x5-next li span:last-child { white-space:nowrap; color:var(--x5acc,#ffd36b); font-weight:700; }
+.x5-strip { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 16px; border-radius:16px; background:var(--surface); border:1px solid var(--line); font-size:15px; }
+.x5-strip a { color:var(--brand); font-weight:600; }
+#x5-sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:9990; }
+.x5-deco .bulb { animation:x5Blink 1.2s steps(2,end) infinite; }
+@keyframes x5Blink { 50% { opacity:.25 } }
+@media (max-width:760px) { .x5-card, .x5-card.solo { grid-template-columns:minmax(0,1fr); padding:18px 16px; } }
+@media (prefers-reduced-motion:reduce) { .x5-deco .bulb, .x5-door.today { animation:none; } }
+</style>
+<script>
+(function(){
+  var REPO = 'https://github.com/Webdroonix/ha-swieta-pl';
+  var GH = 'https://github.com/Webdroonix/';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function D(y,m,d){ return new Date(y,m-1,d); }
+  function easter(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return D(y,mo,da); }
+  function add(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function holidays(y){ var E=easter(y); return [
+    [D(y,1,1),'Nowy Rok','🎆'],[D(y,1,6),'Trzech Króli','👑'],[D(y,2,14),'Walentynki','💘'],[add(E,-52),'Tłusty Czwartek','🍩'],
+    [D(y,3,8),'Dzień Kobiet','🌷'],[E,'Wielkanoc','🐣'],[add(E,1),'Lany Poniedziałek','💦'],[D(y,5,1),'Święto Pracy','🇵🇱'],
+    [D(y,5,3),'Święto Konstytucji 3 Maja','🇵🇱'],[add(E,49),'Zielone Świątki','🌿'],[D(y,5,26),'Dzień Matki','💐'],[D(y,6,1),'Dzień Dziecka','🎈'],
+    [add(E,60),'Boże Ciało','⛪'],[D(y,6,23),'Dzień Ojca','👔'],[D(y,8,15),'Wniebowzięcie NMP','🌾'],[D(y,11,1),'Wszystkich Świętych','🕯️'],
+    [D(y,11,11),'Święto Niepodległości','🇵🇱'],[D(y,11,29),'Andrzejki','🕯️'],[D(y,12,6),'Mikołajki','🎅'],[D(y,12,24),'Wigilia','⭐'],
+    [D(y,12,25),'Boże Narodzenie','🎄'],[D(y,12,26),'Drugi dzień świąt','🎁'],[D(y,12,31),'Sylwester','🥂'] ]; }
+  function dayDiff(a,b){ return Math.round((D(b.getFullYear(),b.getMonth()+1,b.getDate())-D(a.getFullYear(),a.getMonth()+1,a.getDate()))/864e5); }
+  function dni(n){ return n===1?'1 dzień':n+' dni'; }
+  var now = new Date(), Y = now.getFullYear(), M = now.getMonth()+1, Dd = now.getDate();
+  var E = easter(Y), today = D(Y,M,Dd);
+  function is(d){ return dayDiff(d,today)===0; }
+
+  var season = null;
+  if (M===12 && Dd<=23) season = Dd===6 ? 'mikolajki' : 'adwent';
+  else if (M===12 && Dd===24) season = 'wigilia';
+  else if (M===12 && (Dd===25||Dd===26)) season = 'swieta';
+  else if (M===12 && Dd<=30) season = 'poswietach';
+  else if (M===12 && Dd===31) season = 'sylwester';
+  else if (M===1 && Dd===1) season = 'nowyrok';
+  else if (M===1 && Dd===6) season = 'trzechkroli';
+  else if (M===2 && Dd===14) season = 'walentynki';
+  else if (is(add(E,-52))) season = 'tlusty';
+  else if (dayDiff(add(E,-1),today)>=0 && dayDiff(today,add(E,1))>=0) season = 'wielkanoc';
+  else if (M===5 && Dd<=3) season = 'majowka';
+  else if (M===5 && Dd===26) season = 'dzienmatki';
+  else if (M===6 && Dd===1) season = 'dziendziecka';
+  else if (M===11 && Dd<=2) season = 'zaduszki';
+  else if (M===11 && (Dd===10||Dd===11)) season = 'niepodleglosci';
+  else if (M===11 && Dd===29) season = 'andrzejki';
+  var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1];
+  if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } }
+
+  var anchor = document.querySelector('.overview');
+  if (!anchor) return;
+  var sec = document.createElement('section'); sec.className = 'wrap x5'; sec.setAttribute('aria-label','Kalendarz świąt');
+  anchor.parentNode.insertBefore(sec, anchor);
+
+  // ---------- adwent: 24 okienka, codziennie trik HA albo projekt
+  var ADV = [
+    '<b>Kalendarz adwentowy HA!</b> Codziennie nowe okienko z trikiem albo dodatkiem. Na start: włącz <b>automatyczne kopie zapasowe</b> (Ustawienia → System → Kopie zapasowe), zanim zaczniesz świąteczne kombinowanie.',
+    '<b>Nie budź w święto.</b> Z integracją <a href="'+REPO+'" target="_blank" rel="noopener">Polskie święta</a> budzik sprawdza warunek <code>binary_sensor.polskie_swieta_dzis_wolne</code> i śpisz dłużej.',
+    '<b>Choinka na gniazdku smart.</b> Automatyzacja: wyzwalacz <code>sun</code> → zachód słońca, akcja <code>switch.turn_on</code>; wyłączenie o 23:00.',
+    '<b>Pierniki pod kontrolą.</b> <a href="'+GH+'ha-animated-appliance-card" target="_blank" rel="noopener">Animated Appliance Card</a> pokazuje piekarnik na żywo: grzałki, termoobieg, pozostały czas.',
+    '<b>Mróz i otwarte okno.</b> Gdy temperatura na zewnątrz &lt; 0 °C, a czujnik okna jest otwarty dłużej niż 10 min – powiadomienie na telefon.',
+    '<b>Mikołajki!</b> 🎅 <a href="'+GH+'ha-zofia-asystent" target="_blank" rel="noopener">Zofia</a> – polski asystent głosowy na Windowsa: „Zofia, włącz światełka”.',
+    '<b>Tryb gościa.</b> Pomocnik <code>input_boolean.goscie</code> wyłącza powiadomienia o ruchu i zostawia światło w przedpokoju.',
+    '<b>Ile do przerwy świątecznej?</b> <a href="'+GH+'ha-school-card" target="_blank" rel="noopener">School Card</a> pokazuje plan lekcji i zastępstwa – a do ferii odliczasz już sam.',
+    '<b>Scena „Wigilia”.</b> Wszystkie lampy 2700 K i 40 %, choinka on, telewizor off. Jeden przycisk na dashboardzie.',
+    '<b>Kolędy z głośnika BT.</b> <a href="'+GH+'ha-bt-parowanie" target="_blank" rel="noopener">Parowanie Bluetooth</a> sparuje głośnik z HA jednym kliknięciem.',
+    '<b>Muzyka w całym domu.</b> Music Assistant + grupa głośników = ta sama kolęda w każdym pokoju.',
+    '<b>Ile kosztuje choinka?</b> Gniazdko z pomiarem energii + <code>utility_meter</code> z cyklem miesięcznym.',
+    '<b>Aktualizacje przed świętami.</b> <a href="'+GH+'ha-proxmox-aktualizacje" target="_blank" rel="noopener">Proxmox – aktualizacje</a> zainstaluje je z HA, żeby nic nie padło 24 grudnia.',
+    '<b>Wyjazd do rodziny.</b> Symulacja obecności: losowe światła co 20–50 min po zmroku, wszystko gaśnie o 23:40.',
+    '<b>Gotowe przepisy.</b> Rozdział <a href="#przepisy">Automatyzacje</a> w tym Niezbędniku – kopiuj i wklejaj.',
+    '<b>Odliczanie do Wigilii jako sensor:</b> <code>{{ (as_datetime(now().year ~ \'-12-24\').date() - now().date()).days }}</code>',
+    '<b>Kurier z prezentami.</b> Dzwonek → powiadomienie ze zdjęciem z kamery i przyciskiem „otwórz furtkę”.',
+    '<b>Sprzątanie przed gośćmi.</b> Mapa 3D w <a href="'+GH+'ha-animated-appliance-card" target="_blank" rel="noopener">Animated Appliance Card</a>: przytrzymaj pokój, a robot pojedzie tylko tam.',
+    '<b>Ogrzewanie na wyjazd.</b> Gdy nikogo nie ma 20 h, piec przechodzi w tryb eko i wraca, gdy ktoś jest w drodze do domu.',
+    '<b>Zimowy motyw.</b> Profil → Motyw: ciemny wieczorem, jasny rano, automatycznie.',
+    '<b>Najkrótszy dzień roku.</b> Automatyzacje oparte na <code>sun.sun</code> same dopasują się do zmroku o 15:40.',
+    '<b>„Zofia, ile dni do świąt?”</b> Asystent zapyta Home Assistanta i odpowie głosem Zofii.',
+    '<b>Kontrola kopii.</b> Powiadomienie, gdy ostatnia udana kopia jest starsza niż 36 h – lepiej wiedzieć przed świętami.',
+    '<b>Wesołych Świąt!</b> ⭐ Dzięki, że tu zaglądasz. Jeśli coś Ci się przydało, zostaw gwiazdkę na <a href="https://github.com/Webdroonix" target="_blank" rel="noopener">GitHubie</a> – to najlepszy prezent.'
+  ];
+  var opened = {}; try { opened = JSON.parse(localStorage.getItem('x5-adwent')||'{}'); } catch(e) {}
+  function save(){ try { localStorage.setItem('x5-adwent', JSON.stringify(opened)); } catch(e) {} }
+
+  function countdown(el, target, done){
+    function tick(){ var s = Math.max(0, Math.floor((target - new Date())/1000)); var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+      el.innerHTML = (d? d+' d ':'') + String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0') + '<small>' + (el.dataset.lbl||'') + '</small>';
+      if (s===0) { clearInterval(iv); done && done(); } }
+    var iv = setInterval(tick,1000); tick();
+  }
+  function upcoming(n){ var all = holidays(Y).concat(holidays(Y+1)).filter(function(h){ return dayDiff(today,h[0])>0; }); return all.slice(0,n); }
+  function nextList(n){ return '<ul class="x5-next">' + upcoming(n).map(function(h){ var k=dayDiff(today,h[0]); return '<li><span>'+h[2]+' '+h[1]+'</span><span>za '+dni(k)+'</span></li>'; }).join('') + '</ul>'; }
+  function promo(lbl){ return '<a href="'+REPO+'" target="_blank" rel="noopener">🇵🇱 '+(lbl||'Polskie święta w Twoim HA')+'</a>'; }
+  function share(){ var u = location.origin + location.pathname; if (navigator.share) navigator.share({ title:document.title, url:u }).catch(function(){}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ shBtn && (shBtn.textContent='Skopiowano link ✓'); }); }
+  var shBtn = null;
+
+  var T = {
+    adwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Do Wigilii zostało '+dni(24-Dd),p:'Adwentowy kalendarz Home Assistanta: jedno okienko dziennie, trik albo dodatek do Twojego domu.',fx:'snow',deco:'xmas'},
+    mikolajki:{bg:'#7f1d1d',acc:'#ffd36b',h:'Mikołajki! 🎅',p:'Dziś szóste okienko z niespodzianką. Do Wigilii '+dni(18)+'.',fx:'snow',rain:'🎁',deco:'xmas'},
+    wigilia:{bg:'#0b1d3a',acc:'#ffd36b',h:'Dziś Wigilia ⭐',p:'Wypatruj pierwszej gwiazdki. Ostatnie okienko kalendarza jest już otwarte.',fx:'snow',deco:'xmas'},
+    swieta:{bg:'#7f1d1d',acc:'#ffd36b',h:'Wesołych Świąt! 🎄',p:'Spokoju, ciepła i domu, który sam o wszystko zadba. Dziękuję, że tu jesteś.',fx:'snow',deco:'xmas'},
+    poswietach:{bg:'#13243f',acc:'#c4b5fd',h:'Do Sylwestra zostało '+dni(31-Dd),p:'Czas zaplanować noworoczne automatyzacje – i fajerwerki na dashboardzie.',fx:'snow',deco:'xmas',cd:'sylwester'},
+    sylwester:{bg:'#160b2e',acc:'#f0abfc',h:'Sylwester '+Y+' 🥂',p:'Odliczamy do północy. O 00:00 strona odpali fajerwerki – zostaw ją otwartą!',fx:'fire',cd:'sylwester',deco:'party'},
+    nowyrok:{bg:'#160b2e',acc:'#f0abfc',h:'Szczęśliwego Nowego Roku '+Y+'! 🎆',p:'Nowy rok, nowe automatyzacje. Niech się dzieje samo.',fx:'fire',deco:'party'},
+    trzechkroli:{bg:'#3b2a07',acc:'#ffd36b',h:'Trzech Króli 👑',p:'Dziś wolne – HA z integracją Polskie święta wie o tym bez internetu.',fx:'snow',rain:'👑',deco:'crown'},
+    walentynki:{bg:'#881337',acc:'#fda4af',h:'Walentynki 💘',p:'Scena „Romantyczny wieczór”: 2200 K, 20 %, playlista w tle.',rain:'💖',deco:'heart'},
+    tlusty:{bg:'#78350f',acc:'#fcd34d',h:'Tłusty Czwartek 🍩',p:'Pączki leją się z nieba. Ile zjadłeś? Licznik w HA: input_number.paczki 😉',rain:'🍩',deco:'heart'},
+    wielkanoc:{bg:'#14532d',acc:'#fde68a',h:'Wesołych Świąt Wielkanocnych 🐣',p:'Smacznego jajka! A w poniedziałek uważaj na czujniki zalania 💦',rain:'🥚',deco:'egg'},
+    majowka:{bg:'#7f1d1d',acc:'#ffffff',h:'Majówka 🇵🇱',p:'1, 2 i 3 maja – długi weekend. Tryb wyjazdu sam się włączy, gdy wszyscy wyjadą.',rain:'🌸',deco:'flag'},
+    dzienmatki:{bg:'#831843',acc:'#fbcfe8',h:'Dzień Matki 💐',p:'Dziś kwiaty – i może automatyzacja, która przypomni o podlewaniu.',rain:'🌷',deco:'heart'},
+    dziendziecka:{bg:'#1e3a8a',acc:'#fde047',h:'Dzień Dziecka 🎈',p:'Wszystkiego najlepszego dla młodszych i starszych dzieci HA.',rain:'🎈',deco:'party'},
+    zaduszki:{bg:'#1c1917',acc:'#fbbf24',h:'Wszystkich Świętych 🕯️',p:'Dzień zadumy. Strona na chwilę wycisza się i świeci tylko zniczami.',rain:'🕯️',deco:'candle'},
+    niepodleglosci:{bg:'#991b1b',acc:'#ffffff',h:'Narodowe Święto Niepodległości 🇵🇱',p:'11 listopada – flaga na kominie domu i polskie dodatki do HA.',rain:'🇵🇱',deco:'flag'},
+    andrzejki:{bg:'#312e81',acc:'#c4b5fd',h:'Andrzejki 🕯️',p:'Wróżba na dziś: Twój dom będzie jeszcze mądrzejszy. Kliknij dom, żeby lać wosk.',rain:'✨',deco:'candle'}
+  };
+  var t = season && T[season];
+
+  if (!t) {
+    var nx = upcoming(1)[0];
+    sec.innerHTML = '<div class="x5-strip"><span>'+nx[2]+' Najbliższe święto: <b>'+nx[1]+'</b> za '+dni(dayDiff(today,nx[0]))+'</span>'+promo('Twój HA też może to wiedzieć – Polskie święta (HACS)')+'</div>';
+    return;
+  }
+  var adv = season==='adwent'||season==='mikolajki'||season==='wigilia';
+  var right = adv ? '<div><div class="x5-doors">'+ADV.map(function(_,i){ var n=i+1, cls = n<Dd?'':(n===Dd?' today':' lock'); if (opened[n]) cls+=' open'; return '<button class="x5-door'+cls+'" data-n="'+n+'" aria-label="Okienko '+n+'">'+n+'</button>'; }).join('')+'</div><div class="x5-tip" aria-live="polite">Kliknij dzisiejsze okienko ('+Dd+').</div></div>' : nextList(4);
+  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd?'<div class="x5-count" data-lbl="do Nowego Roku"></div>':'')+
+    '<div class="x5-btns">'+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 Odpal fajerwerki</button>':'')+'<button class="ghost x5-share">Udostępnij</button></div></div>'+right+'</div>';
+  shBtn = sec.querySelector('.x5-share'); shBtn.onclick = share;
+  if (adv) {
+    var tip = sec.querySelector('.x5-tip');
+    sec.querySelectorAll('.x5-door').forEach(function(b){ b.onclick = function(){ var n=+b.dataset.n;
+      if (n>Dd) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); tip.innerHTML = '🔒 Okienko '+n+' otworzysz za '+dni(n-Dd)+'. Bez podglądania!'; return; }
+      opened[n]=1; save(); b.classList.add('open'); tip.innerHTML = '<b>'+n+' grudnia · </b>'+ADV[n-1]; burst(b); }; });
+    if (season==='wigilia') { opened[24]=1; save(); var b24=sec.querySelector('[data-n="24"]'); b24.classList.add('open'); tip.innerHTML='<b>24 grudnia · </b>'+ADV[23]; }
+  }
+  if (t.cd) { var tgt = D(Y+1,1,1); countdown(sec.querySelector('.x5-count'), tgt, function(){ finale(); }); }
+
+  // ---------- dekoracje na domku z hero
+  var house = document.querySelector('svg.house'), NS='http://www.w3.org/2000/svg';
+  function svg(html){ if (!house) return; var g=document.createElementNS(NS,'g'); g.setAttribute('class','x5-deco'); g.innerHTML=html; house.appendChild(g); return g; }
+  var cols=['#ef4444','#facc15','#22c55e','#3b82f6','#f472b6'];
+  if (t.deco==='xmas') {
+    var bulbs='', i; for (i=0;i<=14;i++){ var f=i/14, x, y; x = 62+f*276; y = f<.5 ? 140-(f/.5)*98 : 42+((f-.5)/.5)*98; bulbs+='<circle class="bulb" cx="'+x.toFixed(1)+'" cy="'+(y+6).toFixed(1)+'" r="4.2" fill="'+cols[i%5]+'" style="animation-delay:'+(i%3)*.4+'s"/>'; }
+    svg('<path d="M58 141 L200 38 L342 141" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M66 142 L200 46 L334 142" fill="none" stroke="#2b3a45" stroke-width="1.2" opacity=".6"/>'+bulbs+
+      '<path d="M246 70 L276 70 L284 44 Z" fill="#dc2626"/><rect x="243" y="64" width="36" height="9" rx="4" fill="#fff"/><circle cx="285" cy="43" r="5.5" fill="#fff"/>'+
+      '<g transform="translate(28 200)"><path d="M0 -42 L18 -12 H8 L24 14 H12 L28 40 H-28 L-12 14 H-24 L-8 -12 H-18 Z" fill="#15803d"/><rect x="-5" y="40" width="10" height="12" fill="#7c2d12"/>'+
+      '<path d="M0 -52 l3 7 7 0 -6 5 2 7 -6 -4 -6 4 2 -7 -6 -5 7 0z" fill="#facc15"/><circle class="bulb" cx="-8" cy="-2" r="3" fill="#ef4444"/><circle class="bulb" cx="9" cy="10" r="3" fill="#3b82f6" style="animation-delay:.4s"/><circle class="bulb" cx="-12" cy="28" r="3" fill="#facc15" style="animation-delay:.8s"/><circle class="bulb" cx="14" cy="32" r="3" fill="#f472b6"/></g>');
+  } else if (t.deco==='flag') svg('<path d="M261 72 V18" stroke="#6b7280" stroke-width="3"/><rect x="262" y="18" width="40" height="13" fill="#fff" stroke="#d1d5db"/><rect x="262" y="31" width="40" height="13" fill="#dc143c"/>');
+  else if (t.deco==='party') svg('<path d="M246 70 L276 70 L261 30 Z" fill="#a855f7"/><path d="M251 58 L271 58 M255 46 L267 46" stroke="#facc15" stroke-width="4"/><circle cx="261" cy="28" r="5" fill="#f0abfc"/>');
+  else if (t.deco==='crown') svg('<path d="M244 70 L246 46 L255 58 L261 42 L267 58 L276 46 L278 70 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>');
+  else if (t.deco==='heart') svg('<path d="M140 200 C120 186 122 168 134 168 C140 168 140 174 140 176 C140 174 140 168 146 168 C158 168 160 186 140 200 Z" fill="#e11d48"/>');
+  else if (t.deco==='egg') svg('<ellipse cx="160" cy="268" rx="9" ry="12" fill="#f472b6"/><ellipse cx="240" cy="268" rx="9" ry="12" fill="#60a5fa"/><path d="M151 266 h18 M231 266 h18" stroke="#fff" stroke-width="3"/>');
+  else if (t.deco==='candle') svg('<g transform="translate(200 252)"><rect x="-8" y="0" width="16" height="22" rx="3" fill="#b91c1c"/><path d="M0 -14 C6 -6 4 0 0 0 C-4 0 -6 -6 0 -14Z" fill="#fbbf24" class="bulb"/></g>');
+
+  // ---------- niebo: śnieg, deszcz emoji, fajerwerki (jedno płótno, pauza w tle)
+  if (reduce) return;
+  var cv = document.createElement('canvas'); cv.id='x5-sky'; document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), W=0, H=0, R=Math.min(devicePixelRatio||1,2), P=[], running=true;
+  function size(){ W=innerWidth; H=innerHeight; cv.width=W*R; cv.height=H*R; ctx.setTransform(R,0,0,R,0,0); }
+  size(); addEventListener('resize', size);
+  if (t.fx==='snow') for (var s=0;s<Math.min(110,W/9);s++) P.push({k:'s',x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.4+Math.random()*1.1,o:Math.random()*6});
+  if (t.rain) for (var e=0;e<16;e++) P.push({k:'e',x:Math.random()*W,y:-Math.random()*H,v:.8+Math.random()*1.4,a:Math.random()*6,z:18+Math.random()*14,c:t.rain});
+  function rocket(x){ if (!P) return; P.push({k:'r',x:x==null?W*(.15+Math.random()*.7):x,y:H,vy:-(H*.011+Math.random()*4),c:cols[Math.floor(Math.random()*5)]}); }
+  function explode(x,y,c,n){ if (!P) return; for (var j=0;j<n;j++){ var a=Math.random()*6.283, sp=1+Math.random()*4.5; P.push({k:'p',x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:60+Math.random()*30,c:Math.random()<.3?'#fff':c}); } }
+  function burst(el){ var b=el.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/2,t.acc,26); }
+  function finale(){ for (var j=0;j<14;j++) setTimeout(rocket, j*220); var h=sec.querySelector('h2'); if (h) h.textContent='Szczęśliwego Nowego Roku '+(Y+1)+'! 🎆'; }
+  var boom = sec.querySelector('.x5-boom'); if (boom) boom.onclick = function(){ for (var j=0;j<6;j++) setTimeout(rocket, j*180); };
+  var lastR = 0;
+  function frame(ts){
+    if (!running) return;
+    ctx.clearRect(0,0,W,H);
+    if (t.fx==='fire' && ts-lastR > 1400 && (season==='nowyrok' || new Date().getHours()>=18 || q)) { rocket(); lastR=ts; }
+    for (var i=P.length-1;i>=0;i--){ var p=P[i];
+      if (p.k==='s'){ p.y+=p.v; p.o+=.01; p.x+=Math.sin(p.o)*.4; if (p.y>H+5){p.y=-5;p.x=Math.random()*W;}
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fill(); ctx.strokeStyle='rgba(10,132,198,.35)'; ctx.lineWidth=.8; ctx.stroke(); }
+      else if (p.k==='e'){ p.y+=p.v; p.a+=.02; if (p.y>H+30){p.y=-30;p.x=Math.random()*W;} ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(Math.sin(p.a)*.4); ctx.font=p.z+'px serif'; ctx.fillText(p.c,0,0); ctx.restore(); }
+      else if (p.k==='r'){ p.y+=p.vy; p.vy+=.08; ctx.fillStyle=p.c; ctx.fillRect(p.x-1.5,p.y,3,9); if (p.vy>-1.2){ explode(p.x,p.y,p.c,70); P.splice(i,1);} }
+      else if (p.k==='p'){ p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.985; p.l--; ctx.globalAlpha=Math.max(0,p.l/90); ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,2.6,2.6); ctx.globalAlpha=1; if (p.l<=0) P.splice(i,1); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function(){ running = !document.hidden; if (running) requestAnimationFrame(frame); });
+  if (season==='andrzejki' && house) house.addEventListener('click', function(){ var w=['Nowa integracja w tym roku','Zero awarii Wi-Fi','Robot sam znajdzie skarpetkę','Rachunek za prąd niższy o 20 %','HACS bez błędów']; var b=house.getBoundingClientRect(); explode(b.left+b.width/2,b.top+b.height/3,'#fbbf24',40); var tp=sec.querySelector('p'); if (tp) tp.textContent='🔮 Wróżba z wosku: '+w[Math.floor(Math.random()*w.length)]+'.'; });
+})();
+</script>
+
 </body>
 </html>
