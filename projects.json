@@ -12,6 +12,12 @@
     "desc": "Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki."
   },
   {
+    "repo": "ha-motyw-wigilia",
+    "title": "Wigilia ❄️ – motyw",
+    "type": "theme",
+    "desc": "Świąteczny motyw HA: tapeta z zimowym miasteczkiem, padający śnieg, migające lampki i karty jak oszronione szkło z czapką śniegu. Tryb jasny i ciemny."
+  },
+  {
     "repo": "ha-animated-appliance-card",
     "title": "Animated Appliance Card",
     "desc": "Animowane AGD i dom: pralka, suszarka, zmywarka, lodówka, piekarnik, piec, pompa ciepła, klimatyzacja, robot sprzątający i cały dom na mapie 3D.",
