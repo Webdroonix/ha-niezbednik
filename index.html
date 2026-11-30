@@ -141,6 +141,16 @@ th, td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--
 th { font: 600 .76rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--c) 6%, transparent); }
 tr:last-child td { border-bottom: 0; }
 td:first-child { white-space: nowrap; }
+@media (max-width: 640px) {
+  .tablewrap { overflow: visible; background: none; border: 0; }
+  .tablewrap table, .tablewrap tbody, .tablewrap tr, .tablewrap td { display: block; width: auto; }
+  .tablewrap thead { display: none; }
+  .tablewrap tr { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .8rem 1rem; margin-bottom: .6rem; }
+  .tablewrap td { border: 0; padding: .1rem 0; white-space: normal; }
+  .tablewrap td:first-child { display: inline-block; margin-right: .5rem; }
+  .tablewrap td:nth-child(2) { display: inline-block; }
+  .tablewrap td:last-child { color: var(--muted); margin-top: .3rem; }
+}
 .kind { font: 600 .72rem var(--mono); padding: .1rem .45rem; border-radius: 6px; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
 code { font: .86em var(--mono); background: color-mix(in srgb, var(--c, var(--brand)) 12%, transparent); padding: .08rem .38rem; border-radius: 6px; }
 
@@ -668,6 +678,7 @@ html.x-lightsoff .x-switch i { background:var(--lamp); } html.x-lightsoff .x-swi
 .x-toast { font:500 13px/1.35 var(--mono); padding:10px 14px; border-radius:14px; background:color-mix(in srgb, var(--code-bg) 92%, transparent); color:var(--code-ink);
   border:1px solid rgba(255,255,255,.12); box-shadow:0 10px 30px rgba(0,0,0,.35); backdrop-filter:blur(8px); animation:xIn .45s cubic-bezier(.2,.9,.3,1.3); }
 .x-toast b { color:var(--lamp); font-weight:600; } .x-toast small { display:block; opacity:.6; font-size:11px; }
+@media (max-width: 640px) { .x-toasts { left:10px; bottom:10px; max-width:calc(100vw - 150px); } .x-toast { font-size:11.5px; padding:7px 10px; border-radius:12px; } .x-toast small { font-size:10px; } }
 .x-toast.out { animation:xOut .4s forwards; }
 @keyframes xIn { from { opacity:0; transform:translateY(16px) scale(.96); } }
 @keyframes xOut { to { opacity:0; transform:translateX(-30px); } }
@@ -741,7 +752,7 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
   var box = document.querySelector('.x-toasts');
   function toast(html, small) { var t = document.createElement('div'); t.className = 'x-toast'; t.innerHTML = html + (small ? '<small>' + small + '</small>' : '');
     box.appendChild(t); while (box.children.length > 3) box.removeChild(box.firstChild);
-    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 5200); }
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, innerWidth < 640 ? 3500 : 5200); }
 
   /* kursor-lampka: zwykły kursor systemowy (zero opóźnienia) + lekka obwódka, która za nim podąża */
   var mx = innerWidth / 2, my = innerHeight / 2, ruch = false;
@@ -825,7 +836,7 @@ html.x-disco-on .house { animation:xBounce .48s ease-in-out infinite alternate; 
     ['climate.piec', 'heat', 'Piec grzeje dom 🔥 modulacja 42%'], ['automation.dobranoc', 'triggered', 'Dobranoc – wszystko zgaszone 🌙']];
   var ei = Math.floor(Math.random() * ev.length);
   setTimeout(function tick() { if (!document.hidden) { var x = ev[ei++ % ev.length]; toast('<b>' + x[0] + '</b> → ' + x[1], x[2] + ' · przykład'); }
-    setTimeout(tick, 22000 + Math.random() * 12000); }, 6000);
+    setTimeout(tick, innerWidth < 640 ? 60000 + Math.random() * 30000 : 22000 + Math.random() * 12000); }, innerWidth < 640 ? 20000 : 6000);
 })();
 </script>
 
@@ -1418,6 +1429,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 <style id="x6-style">
 .x6-lang { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); z-index:9996; display:flex; border-radius:999px; overflow:hidden;
   background:var(--surface); border:1px solid var(--line); box-shadow:0 6px 20px rgba(0,0,0,.12); font:700 13px var(--body); }
+@media (max-width: 760px) { .x6-lang { position:absolute; } }
 .x6-lang button { border:0; background:none; color:var(--muted); padding:8px 12px; min-height:36px; cursor:pointer; font:inherit; }
 .x6-lang button[aria-pressed="true"] { background:var(--brand); color:#fff; }
 .x6-note { margin:14px 0 0; padding:10px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--line); font-size:15px; max-width:60ch; }
