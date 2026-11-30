@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-11-30-10">
+<meta name="nz-wersja" content="2026-11-30-11">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -1301,6 +1301,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1];
   var BORN = D(2026,11,29), wiek = Math.max(1, Y-2026), wiekGH = Math.max(1, Y-2025);
   if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } if (q==='przedadwent') { M=11; } }
+  var START = new Date(Y, 11, 1, 0, 0, 0);
   var WIG = new Date(M===12&&Dd>24 ? Y+1 : Y, 11, 24, 17, 0, 0), przedGw = M===12 && Dd===24 && new Date() < WIG;
 
   var anchor = document.querySelector('.overview');
@@ -1388,7 +1389,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   var shBtn = null;
 
   var T = {
-    przedadwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Wigilia za '+dni(dayDiff(today,WIG)),p:'1 grudnia otwieramy kalendarz adwentowy Home Assistanta. Odliczaj z nami – tutaj i na Discordzie.',fx:'snow',deco:'xmas',cd:'wigilia'},
+    przedadwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Start świąt '+(dayDiff(today,START)===1?'już dziś o północy':'za '+dni(dayDiff(today,START))),p:'1 grudnia o 00:00 ta strona zmieni się w świąteczną: kalendarz adwentowy z 24 okienkami, śnieg i licznik do Wigilii. Na Discordzie ruszy quiz dnia. Odliczaj z nami!',fx:'snow',deco:'xmas',cd:'start'},
     adwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Do Wigilii zostało '+dni(24-Dd),p:'Adwentowy kalendarz Home Assistanta: jedno okienko dziennie, trik albo dodatek do Twojego domu.',fx:'snow',deco:'xmas',cd:'wigilia'},
     mikolajki:{bg:'#7f1d1d',acc:'#ffd36b',h:'Mikołajki! 🎅',p:'Dziś szóste okienko z niespodzianką. Do Wigilii '+dni(18)+'.',fx:'snow',rain:'🎁',deco:'xmas',cd:'wigilia'},
     wigilia:{bg:'#0b1d3a',acc:'#ffd36b',h:'Dziś Wigilia ⭐',p:'Wypatruj pierwszej gwiazdki. Ostatnie okienko kalendarza jest już otwarte.',fx:'snow',deco:'xmas',cd:przedGw?'wigilia':null},
@@ -1410,7 +1411,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     andrzejki:{bg:'#312e81',acc:'#c4b5fd',h:'Andrzejki 🕯️',p:'Wróżba na dziś: Twój dom będzie jeszcze mądrzejszy. Kliknij dom, żeby lać wosk.',rain:'✨',deco:'candle'}
   };
   var TE = {
-    przedadwent:['Christmas Eve in '+dni(dayDiff(today,WIG)),'On 1 December the Home Assistant advent calendar opens. Count down with us – here and on Discord.'],
+    przedadwent:[dayDiff(today,START)===1?'Christmas starts tonight at midnight':'Christmas starts in '+dni(dayDiff(today,START)),'On 1 December at 00:00 this page turns festive: a 24-door advent calendar, snow and a Christmas Eve countdown. The daily quiz starts on Discord. Count down with us!'],
     adwent:['Christmas Eve in '+dni(24-Dd),'A Home Assistant advent calendar from Poland: one door a day with a trick or an add-on for your home.'],
     mikolajki:['St Nicholas’ Day! 🎅','In Poland kids find presents under the pillow today. Door 6 has a surprise. '+dni(18)+' to Christmas Eve.'],
     wigilia:['It’s Wigilia – Polish Christmas Eve ⭐','Dinner starts when the first star appears in the sky. The last door is open.'],
@@ -1441,8 +1442,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   }
   var adv = season==='adwent'||season==='mikolajki'||season==='wigilia';
   var right = adv ? '<div><div class="x5-doors">'+ADV.map(function(_,i){ var n=i+1, cls = n<Dd?'':(n===Dd?' today':' lock'); if (opened[n]) cls+=' open'; return '<button class="x5-door'+cls+'" data-n="'+n+'" aria-label="'+L('Okienko ','Door ')+n+'">'+n+'</button>'; }).join('')+'</div><div class="x5-tip" aria-live="polite">'+L('Kliknij dzisiejsze okienko','Open today’s door')+' ('+Dd+').</div></div>' : nextList(4);
-  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd==='wigilia'?'<div class="x5-tiles" role="timer" aria-label="'+L('Licznik do Wigilii','Countdown to Christmas Eve')+'"></div><div class="x5-tl">⭐ '+L('do wydarzenia „Wigilia” – 24 grudnia, 17:00 (pierwsza gwiazdka)','to the “Wigilia” event – 24 December, 5 pm (first star)')+'</div>':t.cd?'<div class="x5-count" data-lbl="'+L('do Nowego Roku','to New Year')+'"></div>':'')+
-    '<div class="x5-btns">'+(t.cd==='wigilia'?'<a class="dc" href="https://discord.gg/45AjPntgNy" target="_blank" rel="noopener">💬 '+L('Odliczaj z nami na Discordzie','Count down with us on Discord')+'</a>':'')+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 '+L('Odpal fajerwerki','Launch fireworks')+'</button>':'')+'<button class="ghost x5-share">'+L('Udostępnij','Share')+'</button></div></div>'+right+'</div>';
+  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd==='start'?'<div class="x5-tiles" role="timer" aria-label="'+L('Licznik do startu świąt','Countdown to the Christmas start')+'"></div><div class="x5-tl">🎄 '+L('do startu świąt – 1 grudnia, 00:00','to the Christmas start – 1 December, 00:00')+'</div>':t.cd==='wigilia'?'<div class="x5-tiles" role="timer" aria-label="'+L('Licznik do Wigilii','Countdown to Christmas Eve')+'"></div><div class="x5-tl">⭐ '+L('do wydarzenia „Wigilia” – 24 grudnia, 17:00 (pierwsza gwiazdka)','to the “Wigilia” event – 24 December, 5 pm (first star)')+'</div>':t.cd?'<div class="x5-count" data-lbl="'+L('do Nowego Roku','to New Year')+'"></div>':'')+
+    '<div class="x5-btns">'+(t.cd==='wigilia'||t.cd==='start'?'<a class="dc" href="https://discord.gg/45AjPntgNy" target="_blank" rel="noopener">💬 '+L('Odliczaj z nami na Discordzie','Count down with us on Discord')+'</a>':'')+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 '+L('Odpal fajerwerki','Launch fireworks')+'</button>':'')+'<button class="ghost x5-share">'+L('Udostępnij','Share')+'</button></div></div>'+right+'</div>';
   shBtn = sec.querySelector('.x5-share'); shBtn.onclick = share;
   if (adv) {
     var tip = sec.querySelector('.x5-tip');
@@ -1451,7 +1452,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
       opened[n]=1; save(); b.classList.add('open'); tip.innerHTML = '<b>'+L(n+' grudnia',n+' December')+' · </b>'+ADV[n-1]; burst(b); }; });
     if (season==='wigilia') { opened[24]=1; save(); var b24=sec.querySelector('[data-n="24"]'); b24.classList.add('open'); tip.innerHTML='<b>'+L('24 grudnia','24 December')+' · </b>'+ADV[23]; }
   }
-  if (t.cd==='wigilia') tiles(sec.querySelector('.x5-tiles'), WIG, function(){ var h=sec.querySelector('h2'); if (h) h.textContent=L('⭐ Pierwsza gwiazdka! Wesołych Świąt!','⭐ The first star is out! Merry Christmas!'); var tl=sec.querySelector('.x5-tl'); if (tl) tl.textContent=L('Wydarzenie „Wigilia” właśnie się zaczęło 🎄','The “Wigilia” event has just started 🎄'); var tg=sec.querySelector('.x5-tiles'); if (tg) burst(tg); });
+  if (t.cd==='start') tiles(sec.querySelector('.x5-tiles'), START, function(){ var h=sec.querySelector('h2'); if (h) h.textContent=L('🎄 Startujemy!','🎄 Here we go!'); var tg=sec.querySelector('.x5-tiles'); if (tg) burst(tg); setTimeout(function(){ if (!q) location.reload(); }, 2500); });
+  else if (t.cd==='wigilia') tiles(sec.querySelector('.x5-tiles'), WIG, function(){ var h=sec.querySelector('h2'); if (h) h.textContent=L('⭐ Pierwsza gwiazdka! Wesołych Świąt!','⭐ The first star is out! Merry Christmas!'); var tl=sec.querySelector('.x5-tl'); if (tl) tl.textContent=L('Wydarzenie „Wigilia” właśnie się zaczęło 🎄','The “Wigilia” event has just started 🎄'); var tg=sec.querySelector('.x5-tiles'); if (tg) burst(tg); });
   else if (t.cd) { var tgt = D(Y+1,1,1); countdown(sec.querySelector('.x5-count'), tgt, function(){ finale(); }); }
 
   // ---------- dekoracje na domku z hero
