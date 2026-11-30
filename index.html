@@ -9,6 +9,18 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
+<meta name="nz-wersja" content="2026-11-30-4">
+<script>
+/* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
+(function(){ try {
+  var moja = document.querySelector('meta[name="nz-wersja"]').content;
+  if (sessionStorage.getItem('nz-odswiezono') === moja) return;
+  fetch(location.pathname + '?nz=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+    var m = t.match(/name="nz-wersja" content="([^"]+)"/);
+    if (m && m[1] !== moja && sessionStorage.getItem('nz-odswiezono') !== m[1]) { sessionStorage.setItem('nz-odswiezono', m[1]); location.reload(); }
+  }).catch(function(){});
+} catch (e) {} })();
+</script>
 <meta property="og:title" content="Niezbędnik Home Assistanta">
 <meta property="og:description" content="Poradnik po polsku: instalacja, dodatki, polskie integracje, gotowe automatyzacje – i sekrety do znalezienia.">
 <meta property="og:image" content="https://webdroonix.github.io/ha-niezbednik/icon-512.png">
