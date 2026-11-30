@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-11-30-9">
+<meta name="nz-wersja" content="2026-11-30-10">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -1239,6 +1239,17 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 #x5-sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:9990; }
 .x5-deco .bulb { animation:x5Blink 1.2s steps(2,end) infinite; }
 @keyframes x5Blink { 50% { opacity:.25 } }
+/* licznik do Wigilii (wydarzenie 24.12, 17:00 – jak na Discordzie) */
+.x5-tiles { display:flex; gap:8px; margin:6px 0 6px; }
+.x5-tiles > div { min-width:64px; padding:10px 8px 8px; border-radius:14px; text-align:center; background:rgba(0,0,0,.28); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
+.x5-tiles b { display:block; font:800 clamp(26px,3.4vw,36px)/1 var(--mono); font-variant-numeric:tabular-nums; color:var(--x5acc,#ffd36b); }
+.x5-tiles b.tick { animation:x5Tick .45s ease-out; }
+.x5-tiles span { display:block; margin-top:5px; font:600 11px var(--body); letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.72); }
+.x5-tl { margin:0 0 14px; font-size:13.5px; color:rgba(255,255,255,.78); }
+.x5-btns .dc { background:#5865f2; color:#fff; }
+@keyframes x5Tick { from { transform:translateY(-5px); opacity:.35 } }
+@media (max-width:420px) { .x5-tiles > div { min-width:0; flex:1; padding:8px 4px; } }
+@media (prefers-reduced-motion:reduce) { .x5-tiles b.tick { animation:none; } }
 @media (max-width:760px) { .x5-card, .x5-card.solo { grid-template-columns:minmax(0,1fr); padding:18px 16px; } }
 @media (prefers-reduced-motion:reduce) { .x5-deco .bulb, .x5-door.today { animation:none; } }
 </style>
@@ -1285,10 +1296,12 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   else if (M===11 && Dd<=2) season = 'zaduszki';
   else if (M===11 && (Dd===10||Dd===11)) season = 'niepodleglosci';
   else if (M===11 && Dd===29) season = Y>2026 ? 'urodziny' : 'andrzejki';
+  else if (M===11 && Dd>=15) season = 'przedadwent';
   else if (M===7 && Dd===31) season = 'urodzinygh';
   var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1];
   var BORN = D(2026,11,29), wiek = Math.max(1, Y-2026), wiekGH = Math.max(1, Y-2025);
-  if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } }
+  if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } if (q==='przedadwent') { M=11; } }
+  var WIG = new Date(M===12&&Dd>24 ? Y+1 : Y, 11, 24, 17, 0, 0), przedGw = M===12 && Dd===24 && new Date() < WIG;
 
   var anchor = document.querySelector('.overview');
   if (!anchor) return;
@@ -1358,6 +1371,16 @@ html.x-tilting .house { transition: transform .15s ease-out; }
       if (s===0) { clearInterval(iv); done && done(); } }
     var iv = setInterval(tick,1000); tick();
   }
+  function tiles(el, target, done){
+    var lb = EN ? ['days','hours','min','sec'] : ['dni','godz.','min','sek.'], prev = [];
+    el.innerHTML = lb.map(function(l){ return '<div><b>0</b><span>'+l+'</span></div>'; }).join('');
+    var B = el.querySelectorAll('b');
+    function tick(){ var s = Math.max(0, Math.floor((target - new Date())/1000)), v = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
+      v.forEach(function(x,i){ var tx = i ? String(x).padStart(2,'0') : String(x); if (prev[i]!==tx) { B[i].textContent = tx; if (prev[i]!=null && !reduce) { B[i].classList.remove('tick'); void B[i].offsetWidth; B[i].classList.add('tick'); } prev[i]=tx; } });
+      if (EN===false) B[0].nextSibling.textContent = v[0]===1 ? 'dzień' : 'dni';
+      if (s===0) { clearInterval(iv); done && done(); } }
+    var iv = setInterval(tick,1000); tick();
+  }
   function upcoming(n){ var all = holidays(Y).concat(holidays(Y+1)).filter(function(h){ return dayDiff(today,h[0])>0; }); return all.slice(0,n); }
   function nextList(n){ return '<ul class="x5-next">' + upcoming(n).map(function(h){ var k=dayDiff(today,h[0]); return '<li><span>'+h[2]+' '+hn(h[1])+'</span><span>'+L('za ','in ')+dni(k)+'</span></li>'; }).join('') + '</ul>'; }
   function promo(lbl){ return '<a href="'+REPO+'" target="_blank" rel="noopener">🇵🇱 '+(lbl||L('Polskie święta w Twoim HA','Polish holidays in your HA'))+'</a>'; }
@@ -1365,9 +1388,10 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   var shBtn = null;
 
   var T = {
-    adwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Do Wigilii zostało '+dni(24-Dd),p:'Adwentowy kalendarz Home Assistanta: jedno okienko dziennie, trik albo dodatek do Twojego domu.',fx:'snow',deco:'xmas'},
-    mikolajki:{bg:'#7f1d1d',acc:'#ffd36b',h:'Mikołajki! 🎅',p:'Dziś szóste okienko z niespodzianką. Do Wigilii '+dni(18)+'.',fx:'snow',rain:'🎁',deco:'xmas'},
-    wigilia:{bg:'#0b1d3a',acc:'#ffd36b',h:'Dziś Wigilia ⭐',p:'Wypatruj pierwszej gwiazdki. Ostatnie okienko kalendarza jest już otwarte.',fx:'snow',deco:'xmas'},
+    przedadwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Wigilia za '+dni(dayDiff(today,WIG)),p:'1 grudnia otwieramy kalendarz adwentowy Home Assistanta. Odliczaj z nami – tutaj i na Discordzie.',fx:'snow',deco:'xmas',cd:'wigilia'},
+    adwent:{bg:'#0f3d2e',acc:'#ffd36b',h:'Do Wigilii zostało '+dni(24-Dd),p:'Adwentowy kalendarz Home Assistanta: jedno okienko dziennie, trik albo dodatek do Twojego domu.',fx:'snow',deco:'xmas',cd:'wigilia'},
+    mikolajki:{bg:'#7f1d1d',acc:'#ffd36b',h:'Mikołajki! 🎅',p:'Dziś szóste okienko z niespodzianką. Do Wigilii '+dni(18)+'.',fx:'snow',rain:'🎁',deco:'xmas',cd:'wigilia'},
+    wigilia:{bg:'#0b1d3a',acc:'#ffd36b',h:'Dziś Wigilia ⭐',p:'Wypatruj pierwszej gwiazdki. Ostatnie okienko kalendarza jest już otwarte.',fx:'snow',deco:'xmas',cd:przedGw?'wigilia':null},
     swieta:{bg:'#7f1d1d',acc:'#ffd36b',h:'Wesołych Świąt! 🎄',p:'Spokoju, ciepła i domu, który sam o wszystko zadba. Dziękuję, że tu jesteś.',fx:'snow',deco:'xmas'},
     poswietach:{bg:'#13243f',acc:'#c4b5fd',h:'Do Sylwestra zostało '+dni(31-Dd),p:'Czas zaplanować noworoczne automatyzacje – i fajerwerki na dashboardzie.',fx:'snow',deco:'xmas',cd:'sylwester'},
     sylwester:{bg:'#160b2e',acc:'#f0abfc',h:'Sylwester '+Y+' 🥂',p:'Odliczamy do północy. O 00:00 strona odpali fajerwerki – zostaw ją otwartą!',fx:'fire',cd:'sylwester',deco:'party'},
@@ -1386,6 +1410,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     andrzejki:{bg:'#312e81',acc:'#c4b5fd',h:'Andrzejki 🕯️',p:'Wróżba na dziś: Twój dom będzie jeszcze mądrzejszy. Kliknij dom, żeby lać wosk.',rain:'✨',deco:'candle'}
   };
   var TE = {
+    przedadwent:['Christmas Eve in '+dni(dayDiff(today,WIG)),'On 1 December the Home Assistant advent calendar opens. Count down with us – here and on Discord.'],
     adwent:['Christmas Eve in '+dni(24-Dd),'A Home Assistant advent calendar from Poland: one door a day with a trick or an add-on for your home.'],
     mikolajki:['St Nicholas’ Day! 🎅','In Poland kids find presents under the pillow today. Door 6 has a surprise. '+dni(18)+' to Christmas Eve.'],
     wigilia:['It’s Wigilia – Polish Christmas Eve ⭐','Dinner starts when the first star appears in the sky. The last door is open.'],
@@ -1416,8 +1441,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   }
   var adv = season==='adwent'||season==='mikolajki'||season==='wigilia';
   var right = adv ? '<div><div class="x5-doors">'+ADV.map(function(_,i){ var n=i+1, cls = n<Dd?'':(n===Dd?' today':' lock'); if (opened[n]) cls+=' open'; return '<button class="x5-door'+cls+'" data-n="'+n+'" aria-label="'+L('Okienko ','Door ')+n+'">'+n+'</button>'; }).join('')+'</div><div class="x5-tip" aria-live="polite">'+L('Kliknij dzisiejsze okienko','Open today’s door')+' ('+Dd+').</div></div>' : nextList(4);
-  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd?'<div class="x5-count" data-lbl="'+L('do Nowego Roku','to New Year')+'"></div>':'')+
-    '<div class="x5-btns">'+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 '+L('Odpal fajerwerki','Launch fireworks')+'</button>':'')+'<button class="ghost x5-share">'+L('Udostępnij','Share')+'</button></div></div>'+right+'</div>';
+  sec.innerHTML = '<div class="x5-card'+(adv?'':' solo')+'" style="--x5bg:'+t.bg+';--x5acc:'+t.acc+'"><div><h2>'+t.h+'</h2><p>'+t.p+'</p>'+(t.cd==='wigilia'?'<div class="x5-tiles" role="timer" aria-label="'+L('Licznik do Wigilii','Countdown to Christmas Eve')+'"></div><div class="x5-tl">⭐ '+L('do wydarzenia „Wigilia” – 24 grudnia, 17:00 (pierwsza gwiazdka)','to the “Wigilia” event – 24 December, 5 pm (first star)')+'</div>':t.cd?'<div class="x5-count" data-lbl="'+L('do Nowego Roku','to New Year')+'"></div>':'')+
+    '<div class="x5-btns">'+(t.cd==='wigilia'?'<a class="dc" href="https://discord.gg/45AjPntgNy" target="_blank" rel="noopener">💬 '+L('Odliczaj z nami na Discordzie','Count down with us on Discord')+'</a>':'')+promo()+(t.fx==='fire'?'<button class="ghost x5-boom">🎆 '+L('Odpal fajerwerki','Launch fireworks')+'</button>':'')+'<button class="ghost x5-share">'+L('Udostępnij','Share')+'</button></div></div>'+right+'</div>';
   shBtn = sec.querySelector('.x5-share'); shBtn.onclick = share;
   if (adv) {
     var tip = sec.querySelector('.x5-tip');
@@ -1426,7 +1451,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
       opened[n]=1; save(); b.classList.add('open'); tip.innerHTML = '<b>'+L(n+' grudnia',n+' December')+' · </b>'+ADV[n-1]; burst(b); }; });
     if (season==='wigilia') { opened[24]=1; save(); var b24=sec.querySelector('[data-n="24"]'); b24.classList.add('open'); tip.innerHTML='<b>'+L('24 grudnia','24 December')+' · </b>'+ADV[23]; }
   }
-  if (t.cd) { var tgt = D(Y+1,1,1); countdown(sec.querySelector('.x5-count'), tgt, function(){ finale(); }); }
+  if (t.cd==='wigilia') tiles(sec.querySelector('.x5-tiles'), WIG, function(){ var h=sec.querySelector('h2'); if (h) h.textContent=L('⭐ Pierwsza gwiazdka! Wesołych Świąt!','⭐ The first star is out! Merry Christmas!'); var tl=sec.querySelector('.x5-tl'); if (tl) tl.textContent=L('Wydarzenie „Wigilia” właśnie się zaczęło 🎄','The “Wigilia” event has just started 🎄'); var tg=sec.querySelector('.x5-tiles'); if (tg) burst(tg); });
+  else if (t.cd) { var tgt = D(Y+1,1,1); countdown(sec.querySelector('.x5-count'), tgt, function(){ finale(); }); }
 
   // ---------- dekoracje na domku z hero
   var house = document.querySelector('svg.house'), NS='http://www.w3.org/2000/svg';
