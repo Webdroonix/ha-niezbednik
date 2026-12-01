@@ -1,7 +1,17 @@
 <!doctype html>
+<!--
+  ╔══════════════════════════════════════════╗
+  ║   Strona zaprojektowana przez Webdroonix   ║
+  ║   https://webdroonix.github.io/ha-niezbednik/  ║
+  ╚══════════════════════════════════════════╝
+-->
+
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Webdroonix – strona zaprojektowana przez Webdroonix">
+<meta name="designer" content="Webdroonix">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Niezbędnik Home Assistanta</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -9,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-01-4">
+<meta name="nz-wersja" content="2026-12-01-5">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -2074,6 +2084,17 @@ html.x-tilting .house { transition: transform .15s ease-out; }
     if (i && i.value.trim().toLowerCase() === 'admin') { e.preventDefault(); e.stopImmediatePropagation(); idz(); }
   }, true);
 })();
+</script>
+<script>
+/* Strona zaprojektowana przez Webdroonix */
+console.log("%c✨ Strona zaprojektowana przez Webdroonix ✨", "font:700 16px system-ui;padding:8px 14px;border-radius:10px;color:#fff;background:linear-gradient(90deg,#7c5cff,#00d4ff)");
+console.log("%cZnalazłeś mnie 😎 → https://webdroonix.github.io/ha-niezbednik/", "color:#93a1b8");
+(() => { let n = 0, t; document.addEventListener("click", e => {
+  if (innerHeight + scrollY < document.documentElement.scrollHeight - 4 && e.clientY < innerHeight - 90) return;
+  n++; clearTimeout(t); t = setTimeout(() => n = 0, 700);
+  if (n === 3) { n = 0; const d = document.createElement("div"); d.textContent = "✨ Strona zaprojektowana przez Webdroonix ✨";
+    d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:999px;font:700 15px system-ui;color:#fff;background:linear-gradient(90deg,#7c5cff,#00d4ff);box-shadow:0 10px 40px #7c5cff88;opacity:0;transition:opacity .4s";
+    document.body.append(d); requestAnimationFrame(() => d.style.opacity = 1); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 500); }, 3000); } }); })();
 </script>
 </body>
 </html>
