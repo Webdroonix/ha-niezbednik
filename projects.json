@@ -2,8 +2,9 @@
   {
     "repo": "ha-zofia-asystent",
     "title": "Zofia – asystent głosowy",
+    "type": "app",
     "desc": "Powiedz „Zofia” i steruj komputerem z Windowsem, Home Assistantem i pytaj AI. Polskie słowo budzące offline, głos Zofii. Beta.",
-    "type": "app"
+    "beta": true
   },
   {
     "repo": "ha-discord-dom",
@@ -20,49 +21,39 @@
   {
     "repo": "ha-animated-appliance-card",
     "title": "Animated Appliance Card",
-    "desc": "Animowane AGD i dom: pralka, suszarka, zmywarka, lodówka, piekarnik, piec, pompa ciepła, klimatyzacja, robot sprzątający i cały dom na mapie 3D.",
-    "type": "plugin"
+    "type": "plugin",
+    "desc": "Animowane AGD i dom: pralka, suszarka, zmywarka, lodówka, piekarnik, piec, pompa ciepła, klimatyzacja, robot sprzątający i cały dom na mapie 3D."
   },
   {
     "repo": "ha-school-card",
     "title": "School Card",
-    "desc": "Karta „Szkoła”: plan lekcji z dowolnego kalendarza, zastępstwa nałożone na lekcje, sprawdziany, szczęśliwy numerek, odliczanie do przerwy.",
-    "type": "plugin"
+    "type": "plugin",
+    "desc": "Karta „Szkoła”: plan lekcji z dowolnego kalendarza, zastępstwa nałożone na lekcje, sprawdziany, szczęśliwy numerek, odliczanie do przerwy."
   },
   {
     "repo": "ha-edupage-zastepstwa",
     "title": "EduPage – zastępstwa",
+    "type": "integration",
     "desc": "Zastępstwa i odwołane lekcje dla Twojej klasy z EduPage, kalendarz do subskrypcji w telefonie i powiadomienia. Bez logowania.",
-    "type": "integration"
+    "beta": true
   },
   {
     "repo": "ha-swieta-pl",
     "title": "Polskie święta i dni wolne",
-    "desc": "Offline: czy dziś/jutro wolne, święta ruchome od Wielkanocy, najbliższy długi weekend, kalendarz świąt.",
-    "type": "integration"
+    "type": "integration",
+    "desc": "Offline: czy dziś/jutro wolne, święta ruchome od Wielkanocy, najbliższy długi weekend, kalendarz świąt."
   },
   {
     "repo": "ha-proxmox-aktualizacje",
     "title": "Proxmox – aktualizacje",
-    "desc": "Instalowanie aktualizacji Proxmox VE z Home Assistanta: lista pakietów, pasek postępu, informacja o potrzebnym restarcie.",
-    "type": "integration"
+    "type": "integration",
+    "desc": "Instalowanie aktualizacji Proxmox VE z Home Assistanta: lista pakietów, pasek postępu, informacja o potrzebnym restarcie."
   },
   {
     "repo": "ha-bt-parowanie",
     "title": "Parowanie Bluetooth",
-    "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.",
     "type": "integration",
+    "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.",
     "beta": true
-  },
-  {
-    "repo": "Home-Assistant-poland-",
-    "title": "Home Assistant po polsku",
-    "type": "other"
-  },
-  {
-    "repo": "Material-Design-3-Dynamic-Tablet-Dashboard-How-to-install-form-poland-translate-",
-    "title": "Material Design 3 – dashboard na tablet",
-    "desc": "Polskie tłumaczenie i instrukcja instalacji dynamicznego dashboardu Material Design 3 na tablet.",
-    "type": "other"
   }
 ]
