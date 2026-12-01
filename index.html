@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-01-3">
+<meta name="nz-wersja" content="2026-12-01-4">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -790,8 +790,9 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
   /* telefon czy komputer? telefon = ekran dotykowy bez myszy */
   var tel = matchMedia('(pointer:coarse)').matches && !fine;
   root.classList.add(tel ? 'x-tel' : 'x-pc');
-  var dev = tel ? 'tel' : 'pc', inne = 0, dzis = new Date(), xq = (location.search.match(/[?&]swieto=([a-z]+)/) || [])[1];
-  var xmas = dzis.getMonth() === 11 || (dzis.getMonth() === 0 && dzis.getDate() <= 6) || /^(przedadwent|adwent|mikolajki|wigilia|swieta|poswietach|sylwester|nowyrok|trzechkroli)$/.test(xq || '');
+  var dev = tel ? 'tel' : 'pc', inne = 0, dzis = new Date(), xq = (location.search.match(/[?&]swieto=([a-z]+)/) || [])[1], xsw = xq ? '' : (localStorage.getItem('nz-cfg-swieto') || '');
+  if (!xq && xsw && xsw !== 'brak') xq = xsw;
+  var xmas = xsw === 'brak' ? false : dzis.getMonth() === 11 || (dzis.getMonth() === 0 && dzis.getDate() <= 6) || /^(przedadwent|adwent|mikolajki|wigilia|swieta|poswietach|sylwester|nowyrok|trzechkroli)$/.test(xq || '');
   if (xmas) root.classList.add('x-xmas');
   hint.querySelectorAll('li').forEach(function (li) {
     if (li.dataset.sezon && !xmas) { li.remove(); return; }
@@ -1313,7 +1314,8 @@ html.x-tilting .house { transition: transform .15s ease-out; }
   else if (M===11 && Dd===29) season = Y>2026 ? 'urodziny' : 'andrzejki';
   else if (M===11 && Dd>=15) season = 'przedadwent';
   else if (M===7 && Dd===31) season = 'urodzinygh';
-  var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1];
+  var q = (location.search.match(/[?&]swieto=([a-z]+)/)||[])[1], qsw = q ? '' : (localStorage.getItem('nz-cfg-swieto') || '');
+  if (qsw === 'brak') season = null; else if (qsw) q = qsw;
   var BORN = D(2026,11,29), wiek = Math.max(1, Y-2026), wiekGH = Math.max(1, Y-2025);
   if (q) { season = q; if (q==='adwent'||q==='mikolajki') { Dd = q==='mikolajki'?6:Math.min(Math.max(Dd,1),23); M = 12; } if (q==='wigilia') { M=12; Dd=24; } if (q==='przedadwent') { M=11; } }
   var START = new Date(Y, 11, 1, 0, 0, 0);
@@ -2016,5 +2018,62 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 })();
 </script>
 
+<!-- ===== EXTRAS 10: ustawienia z panelu admina (site-config.json: ogłoszenie, motyw świąt, ukryte sekcje) + ukryte wejście do panelu ===== -->
+<style>
+.x10-bar { position:relative; z-index:50; display:flex; gap:12px; align-items:center; justify-content:center; padding:10px 44px 10px 16px; color:#fff; font-weight:600; text-align:center; flex-wrap:wrap; }
+.x10-bar a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.x10-bar button { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:0; color:inherit; font-size:20px; cursor:pointer; line-height:1; }
+.x10-czerwony { background:linear-gradient(90deg,#b71c1c,#e53935); } .x10-zielony { background:linear-gradient(90deg,#1b5e20,#2e9e57); }
+.x10-zloty { background:linear-gradient(90deg,#b8860b,#f4b400); color:#1a1a1a; } .x10-niebieski { background:linear-gradient(90deg,#283593,#5865f2); }
+</style>
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/Webdroonix/ha-niezbednik/contents/site-config.json';
+  function zastosuj(c) {
+    if (!c || typeof c !== 'object') return;
+    /* motyw świąt: zmiana → zapamiętaj i przeładuj raz */
+    var sw = typeof c.swieto === 'string' ? c.swieto : '', bylo = localStorage.getItem('nz-cfg-swieto') || '';
+    if (sw !== bylo) { if (sw) localStorage.setItem('nz-cfg-swieto', sw); else localStorage.removeItem('nz-cfg-swieto');
+      if (!/[?&]swieto=/.test(location.search) && !sessionStorage.getItem('nz-cfg-reload')) { sessionStorage.setItem('nz-cfg-reload', '1'); location.reload(); return; } }
+    sessionStorage.removeItem('nz-cfg-reload');
+    /* ukryte sekcje */
+    (c.ukryte || []).forEach(function (id) {
+      if (!/^[a-z]+$/.test(id)) return;
+      var el = document.getElementById(id); if (el) el.style.display = 'none';
+      document.querySelectorAll('a[href="#' + id + '"]').forEach(function (a) { (a.closest('li') || a).style.display = 'none'; });
+    });
+    /* ogłoszenie */
+    var o = c.ogloszenie || {};
+    if (!o.wl || !o.tekst) return;
+    if (o.do && new Date() > new Date(o.do + 'T23:59:59')) return;
+    var klucz = 'nz-ogl-' + (o.tekst + o.link).length + '-' + (c.zmiana || '');
+    if (localStorage.getItem(klucz)) return;
+    var bar = document.createElement('div');
+    bar.className = 'x10-bar x10-' + (/^(czerwony|zielony|zloty|niebieski)$/.test(o.kolor) ? o.kolor : 'czerwony');
+    bar.setAttribute('role', 'status');
+    var t = document.createElement('span'); t.textContent = '📣 ' + o.tekst; bar.appendChild(t);
+    if (/^https:\/\//.test(o.link || '')) { var a = document.createElement('a'); a.href = o.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (document.documentElement.lang === 'en' ? 'More' : 'Więcej') + ' →'; bar.appendChild(a); }
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Zamknij'); x.textContent = '×';
+    x.onclick = function () { localStorage.setItem(klucz, '1'); bar.remove(); }; bar.appendChild(x);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  fetch(API, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .catch(function () { return fetch('site-config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); })
+    .then(zastosuj).catch(function () {});
+
+  /* ukryte wejście do panelu: wpisz „admin” na klawiaturze albo w terminalu na telefonie */
+  var buf = '';
+  function idz() { location.href = 'admin/'; }
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    buf = (buf + (e.key || '')).slice(-5).toLowerCase(); if (buf === 'admin') idz();
+  });
+  document.addEventListener('submit', function (e) {
+    var i = e.target && e.target.classList && e.target.classList.contains('x-term') && e.target.querySelector('input');
+    if (i && i.value.trim().toLowerCase() === 'admin') { e.preventDefault(); e.stopImmediatePropagation(); idz(); }
+  }, true);
+})();
+</script>
 </body>
 </html>
