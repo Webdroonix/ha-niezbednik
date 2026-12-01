@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-01-6">
+<meta name="nz-wersja" content="2026-12-01-7">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -669,6 +669,11 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
   }
   function load() {
     var curatedP = fetch('projects.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    /* projekty ukryte w panelu (site-config.json → ukryte_projekty) – nie pokazuj ich, nawet gdy GitHub zwraca je po tagu */
+    var ukryteP = fetch('https://api.github.com/repos/' + USER + '/ha-niezbednik/contents/site-config.json', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return fetch('site-config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }); })
+      .then(function (c) { return ((c && c.ukryte_projekty) || []).map(function (x) { return String(x).toLowerCase(); }); }).catch(function () { return []; });
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
     var apiP = (cached && Date.now() - cached.t < 15 * 60000) ? Promise.resolve(cached.items) :
@@ -676,8 +681,8 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) { try { localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), items: d.items })); } catch (e) {} return d.items; })
         .catch(function () { note.textContent = 'Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.'; return cached ? cached.items : []; });
-    Promise.all([curatedP, apiP]).then(function (res) {
-      var list = merge(res[0], res[1]);
+    Promise.all([curatedP, apiP, ukryteP]).then(function (res) {
+      var list = merge(res[0], res[1]).filter(function (p) { return res[2].indexOf(String(p.repo).toLowerCase()) < 0; });
       render(list);
       var pub = list.filter(function (p) { return p.public; }).length;
       if (!note.textContent) note.textContent = pub + ' z ' + list.length + ' projektów jest już publicznych. Projekty „wkrótce” pojawią się z przyciskiem HACS, gdy zostaną udostępnione.';
