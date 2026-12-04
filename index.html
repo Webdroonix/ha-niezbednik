@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-01-7">
+<meta name="nz-wersja" content="2026-12-04-1">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -797,6 +797,7 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
   <li data-s="door" data-pc="Zapukaj 3× w drzwi domu" data-tel="Zapukaj 3× w drzwi domu">Zapukaj 3× w drzwi domu</li>
   <li data-s="sleep" data-pc="Zostaw stronę w spokoju na 40 s" data-tel="Nie dotykaj ekranu przez 40 s">Zostaw stronę w spokoju na 40 s</li>
   <li data-s="tilt" data-pc="Kliknij 2× w tło strony" data-tel="Stuknij 2× w tło strony">Kliknij 2× w tło strony</li>
+  <li data-s="giga" data-pc="Wpisz na klawiaturze „gigachad” (włącz dźwięk)" data-tel="Wpisz „gigachad” w terminalu (włącz dźwięk)">Wpisz „gigachad”</li>
   <li data-s="shake" data-only="tel" data-tel="Potrząśnij telefonem">Potrząśnij telefonem</li>
   <li data-s="tiltbot" data-only="tel" data-tel="Przechyl telefon – Grażyna pojedzie">Przechyl telefon – Grażyna pojedzie</li>
   <li data-s="x-okienko" data-sezon="xmas">🎄 Otwórz dzisiejsze okienko kalendarza adwentowego</li>
@@ -805,6 +806,7 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
   <li data-s="x-mikolaj" data-sezon="xmas" data-pc="🎄 Wpisz na klawiaturze „hohoho”" data-tel="🎄 Wpisz „hohoho” w terminalu">🎄 Wpisz „hohoho”</li>
   <li data-s="x-koleda" data-sezon="xmas" data-pc="🎄 Wpisz na klawiaturze „koleda” (włącz dźwięk)" data-tel="🎄 Wpisz „koleda” w terminalu (włącz dźwięk)">🎄 Wpisz „koleda”</li>
   <li data-s="x-snieg" data-sezon="xmas" data-pc="🎄 Wpisz na klawiaturze „snieg”" data-tel="🎄 Wpisz „snieg” w terminalu">🎄 Wpisz „snieg”</li>
+  <li data-s="x-wham" data-sezon="xmas" data-pc="🎄 Wpisz na klawiaturze „lastchristmas” (włącz dźwięk)" data-tel="🎄 Wpisz „lastchristmas” w terminalu (włącz dźwięk)">🎄 Wpisz „lastchristmas”</li>
   <li data-s="x-oplatek" data-sezon="xmas" data-pc="🎄 Wpisz na klawiaturze „oplatek”" data-tel="🎄 Wpisz „oplatek” w terminalu">🎄 Wpisz „oplatek”</li></ul>
   <form class="x-term" autocomplete="off"><label><span>$</span><input type="text" name="k" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="wpisz komendę…" aria-label="Terminal"></label><button type="submit">▶</button></form>
   <p class="x-hint-other"></p>
@@ -895,7 +897,7 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
 
   /* 21:37 */
   var papal = document.querySelector('.x-papal'), papalShown = false;
-  function papalMode(auto) { papal.classList.add('show'); rain(['🍰', '🕯️', '☕'], 36); secret('2137', 'Godzina papieska.');
+  function papalMode(auto) { papal.classList.add('show'); rain(['🍰', '🕯️', '☕'], 36); secret('2137', 'Godzina papieska.'); if (window.X_muz) window.X_muz('WQsaVznexqw', '🕯️ Barka');
     root.classList.add('x-cake'); setTimeout(function () { root.classList.remove('x-cake'); }, 60000);
     setTimeout(function () { papal.classList.remove('show'); }, auto ? 60000 : 14000); }
   papal.querySelector(':scope > button').addEventListener('click', function () { papal.classList.remove('show'); });
@@ -912,7 +914,7 @@ html.x-tel .x-term { display:flex; width:100%; box-sizing:border-box; }
   });
 
   /* terminal w panelu sekretów (telefon nie ma klawiatury fizycznej) */
-  function kod(t) { t = String(t || '').toLowerCase().replace(/\s+/g, ''); var trafiony = /2137|grazyna|grażyna|grawitacja|gravity|hohoho|kol[eę]da|carol|[sś]nieg|snow|op[lł]atek|wafer/.test(t);
+  function kod(t) { t = String(t || '').toLowerCase().replace(/\s+/g, ''); var trafiony = /2137|gigachad|sigma|wham|lastchristmas|grazyna|grażyna|grawitacja|gravity|hohoho|kol[eę]da|carol|[sś]nieg|snow|op[lł]atek|wafer/.test(t);
     for (var i = 0; i < t.length; i++) { buf = (buf + t[i]).slice(-4); if (buf === '2137') papalMode(false); if (window.X_keys) window.X_keys(t[i]); }
     if (/konami/.test(t)) toast('<b>terminal</b> → hmm…', 'Konami nie wpisuje się słowem 😉 – zobacz wskazówkę');
     return trafiony; }
@@ -1982,7 +1984,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 "Obszar":"Area","Pokój lub strefa domu – grupuje urządzenia dla dashboardu i asystenta głosowego.":"A room or zone – groups devices for the dashboard and voice assistant.",
 "W":"W","Twórca:":"Made by:","Źródło strony na GitHubie":"Page source on GitHub",
 "· Niezbędnik Home Assistanta · materiał poradnikowy, niezwiązany z Nabu Casa ani twórcami wymienionych integracji · nazwy marek należą do ich właścicieli.":"· The Home Assistant Essentials · a community guide, not affiliated with Nabu Casa or the authors of the listed integrations · brand names belong to their owners.",
-"Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","Kliknij okna domu w nagłówku":"Click the house windows in the header","Stuknij okna domu w nagłówku":"Tap the house windows in the header","Zgaś światło przełącznikiem pod nagłówkiem":"Turn the lights off with the switch under the header","Przytrzymaj palec na tle strony":"Press and hold on the page background","Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)":"Type 2137 on your keyboard (or visit at 21:37)","Wpisz 2137 w terminalu poniżej (albo zajrzyj o 21:37)":"Type 2137 in the terminal below (or visit at 21:37)","Kod Konami na klawiaturze: ↑↑↓↓←→←→BA":"The Konami code on your keyboard: ↑↑↓↓←→←→BA","Stuknij domek: dach, dach, drzwi, drzwi, lewa strona, prawa, lewa, prawa":"Tap the house: roof, roof, door, door, left side, right, left, right","Kliknij 5× kropkę w tytule":"Click the dot in the title 5 times","Stuknij 5× kropkę w tytule":"Tap the dot in the title 5 times","Wpisz na klawiaturze „grazyna”":"Type “grazyna” on your keyboard","Wpisz „grazyna” w terminalu":"Type “grazyna” in the terminal","Złap robota na dole strony i rzuć nim":"Grab the robot at the bottom and throw it","Złap palcem robota na dole strony":"Grab the robot at the bottom with your finger","Wpisz na klawiaturze „grawitacja”":"Type “grawitacja” (gravity) on your keyboard","Wpisz „grawitacja” w terminalu":"Type “gravity” in the terminal","Zapukaj 3× w drzwi domu":"Knock on the house door 3 times","Zostaw stronę w spokoju na 40 s":"Leave the page alone for 40 s","Nie dotykaj ekranu przez 40 s":"Don't touch the screen for 40 s","Kliknij 2× w tło strony":"Double-click the page background","Stuknij 2× w tło strony":"Double-tap the page background","Potrząśnij telefonem":"Shake your phone","🎄 Otwórz dzisiejsze okienko kalendarza adwentowego":"🎄 Open today’s advent calendar door","🎄 Kliknij gwiazdę na choince przy domku":"🎄 Click the star on the Christmas tree by the house","🎄 Stuknij gwiazdę na choince przy domku":"🎄 Tap the star on the Christmas tree by the house","🎄 Kliknij 5 lampek na dachu":"🎄 Click 5 lights on the roof","🎄 Stuknij 5 lampek na dachu":"🎄 Tap 5 lights on the roof","🎄 Wpisz na klawiaturze „hohoho”":"🎄 Type “hohoho” on the keyboard","🎄 Wpisz „hohoho” w terminalu":"🎄 Type “hohoho” in the terminal","🎄 Wpisz na klawiaturze „koleda” (włącz dźwięk)":"🎄 Type “carol” on the keyboard (sound on)","🎄 Wpisz „koleda” w terminalu (włącz dźwięk)":"🎄 Type “carol” in the terminal (sound on)","🎄 Wpisz na klawiaturze „snieg”":"🎄 Type “snow” on the keyboard","🎄 Wpisz „snieg” w terminalu":"🎄 Type “snow” in the terminal","🎄 Wpisz na klawiaturze „oplatek”":"🎄 Type “wafer” on the keyboard","🎄 Wpisz „oplatek” w terminalu":"🎄 Type “wafer” in the terminal","Przechyl telefon – Grażyna pojedzie":"Tilt your phone – the robot will roll","wpisz komendę…":"type a command…","Sekrety":"Secrets","kliknij, żeby pominąć":"click to skip",
+"Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","Kliknij okna domu w nagłówku":"Click the house windows in the header","Stuknij okna domu w nagłówku":"Tap the house windows in the header","Zgaś światło przełącznikiem pod nagłówkiem":"Turn the lights off with the switch under the header","Przytrzymaj palec na tle strony":"Press and hold on the page background","Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)":"Type 2137 on your keyboard (or visit at 21:37)","Wpisz 2137 w terminalu poniżej (albo zajrzyj o 21:37)":"Type 2137 in the terminal below (or visit at 21:37)","Kod Konami na klawiaturze: ↑↑↓↓←→←→BA":"The Konami code on your keyboard: ↑↑↓↓←→←→BA","Stuknij domek: dach, dach, drzwi, drzwi, lewa strona, prawa, lewa, prawa":"Tap the house: roof, roof, door, door, left side, right, left, right","Kliknij 5× kropkę w tytule":"Click the dot in the title 5 times","Stuknij 5× kropkę w tytule":"Tap the dot in the title 5 times","Wpisz na klawiaturze „grazyna”":"Type “grazyna” on your keyboard","Wpisz „grazyna” w terminalu":"Type “grazyna” in the terminal","Złap robota na dole strony i rzuć nim":"Grab the robot at the bottom and throw it","Złap palcem robota na dole strony":"Grab the robot at the bottom with your finger","Wpisz na klawiaturze „grawitacja”":"Type “grawitacja” (gravity) on your keyboard","Wpisz „grawitacja” w terminalu":"Type “gravity” in the terminal","Zapukaj 3× w drzwi domu":"Knock on the house door 3 times","Zostaw stronę w spokoju na 40 s":"Leave the page alone for 40 s","Nie dotykaj ekranu przez 40 s":"Don't touch the screen for 40 s","Kliknij 2× w tło strony":"Double-click the page background","Stuknij 2× w tło strony":"Double-tap the page background","Potrząśnij telefonem":"Shake your phone","🎄 Otwórz dzisiejsze okienko kalendarza adwentowego":"🎄 Open today’s advent calendar door","🎄 Kliknij gwiazdę na choince przy domku":"🎄 Click the star on the Christmas tree by the house","🎄 Stuknij gwiazdę na choince przy domku":"🎄 Tap the star on the Christmas tree by the house","🎄 Kliknij 5 lampek na dachu":"🎄 Click 5 lights on the roof","🎄 Stuknij 5 lampek na dachu":"🎄 Tap 5 lights on the roof","🎄 Wpisz na klawiaturze „hohoho”":"🎄 Type “hohoho” on the keyboard","🎄 Wpisz „hohoho” w terminalu":"🎄 Type “hohoho” in the terminal","Wpisz „gigachad”":"Type “gigachad”","Wpisz na klawiaturze „gigachad” (włącz dźwięk)":"Type “gigachad” on the keyboard (sound on)","Wpisz „gigachad” w terminalu (włącz dźwięk)":"Type “gigachad” in the terminal (sound on)","🎄 Wpisz „lastchristmas”":"🎄 Type “lastchristmas”","🎄 Wpisz na klawiaturze „lastchristmas” (włącz dźwięk)":"🎄 Type “lastchristmas” on the keyboard (sound on)","🎄 Wpisz „lastchristmas” w terminalu (włącz dźwięk)":"🎄 Type “lastchristmas” in the terminal (sound on)","Tryb Gigachada":"Gigachad mode","Wyłącz":"Turn off","🎄 Wpisz na klawiaturze „koleda” (włącz dźwięk)":"🎄 Type “carol” on the keyboard (sound on)","🎄 Wpisz „koleda” w terminalu (włącz dźwięk)":"🎄 Type “carol” in the terminal (sound on)","🎄 Wpisz na klawiaturze „snieg”":"🎄 Type “snow” on the keyboard","🎄 Wpisz „snieg” w terminalu":"🎄 Type “snow” in the terminal","🎄 Wpisz na klawiaturze „oplatek”":"🎄 Type “wafer” on the keyboard","🎄 Wpisz „oplatek” w terminalu":"🎄 Type “wafer” in the terminal","Przechyl telefon – Grażyna pojedzie":"Tilt your phone – the robot will roll","wpisz komendę…":"type a command…","Sekrety":"Secrets","kliknij, żeby pominąć":"click to skip",
 // projekty (dynamiczne)
 "integracja":"integration","aplikacja":"app","projekt":"project","dostępne":"available","wkrótce":"soon","dziś":"today","wczoraj":"yesterday",
 "Brak projektów do pokazania.":"No projects to show.","Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.":"Couldn't reach GitHub – showing the last saved list.",
@@ -2112,6 +2114,44 @@ console.log("%cZnalazłeś mnie 😎 → https://webdroonix.github.io/ha-niezbed
   if (n === 3) { n = 0; const d = document.createElement("div"); d.textContent = "✨ Strona zaprojektowana przez Webdroonix ✨";
     d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:999px;font:700 15px system-ui;color:#fff;background:linear-gradient(90deg,#7c5cff,#00d4ff);box-shadow:0 10px 40px #7c5cff88;opacity:0;transition:opacity .4s";
     document.body.append(d); requestAnimationFrame(() => d.style.opacity = 1); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 500); }, 3000); } }); })();
+</script>
+<!-- ===== EXTRAS 11: muzyka do sekretów (YouTube) – 2137 Barka, gigachad, lastchristmas (tylko sezon świąt) ===== -->
+<style id="x11-style">
+.x11-yt { position:fixed; right:16px; bottom:16px; z-index:9997; width:320px; max-width:80vw; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 12px 40px rgba(0,0,0,.45); }
+.x11-yt iframe { display:block; width:100%; aspect-ratio:16/9; border:0; }
+.x11-yt div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 10px; font:600 13px var(--body, system-ui); color:#fff; background:#111; }
+.x11-yt button { border:0; background:#333; color:#fff; border-radius:999px; padding:4px 10px; cursor:pointer; font:inherit; }
+html.x-giga body > *:not(.x11-yt):not(.x-toasts):not(.x-fall) { filter:grayscale(1) contrast(1.25); }
+.x11-giga { position:fixed; left:50%; top:18px; transform:translateX(-50%); z-index:9996; padding:12px 24px; border-radius:999px; background:linear-gradient(135deg,#111,#555);
+  color:#fff; font:800 18px var(--display, system-ui); letter-spacing:.08em; box-shadow:0 10px 50px #000c; cursor:pointer; }
+</style>
+<script>
+(function(){
+  var X = window.X || {}, toast = X.toast || function(){}, secret = X.secret || function(){}, rain = X.rain || function(){};
+  var EN = document.documentElement.lang === 'en';
+  function L(pl, en){ try { return (localStorage.getItem('nz-lang') === 'en' || /[?&]lang=en/.test(location.search)) ? en : pl; } catch(e) { return pl; } }
+  function stop(){ var o = document.querySelector('.x11-yt'); if (o) o.remove(); var g = document.querySelector('.x11-giga'); if (g) g.remove();
+    document.documentElement.classList.remove('x-giga'); }
+  window.X_muz = function(vid, tytul){ stop(); var d = document.createElement('div'); d.className = 'x11-yt';
+    var f = document.createElement('iframe'); f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin);
+    var bar = document.createElement('div'); bar.innerHTML = '<span></span><button type="button">⏹ ' + L('Wyłącz', 'Turn off') + '</button>';
+    bar.querySelector('span').textContent = tytul || '🎵'; bar.querySelector('button').onclick = stop;
+    d.appendChild(f); d.appendChild(bar); document.body.appendChild(d); };
+  function giga(){ window.X_muz('EZEfN5z8Mlg', '🗿 Giga Chad');
+    document.documentElement.classList.add('x-giga'); var p = document.createElement('div'); p.className = 'x11-giga';
+    p.textContent = '🗿 ' + L('Tryb Gigachada', 'Gigachad mode').toUpperCase() + ' 🗿'; p.onclick = stop; document.body.appendChild(p);
+    rain(['🗿', '💪', '🍷', '🗿'], 30); toast('<b>input_boolean.gigachad</b> → on 🗿', L('Szczęka wysunięta, plecy proste.', 'Jaw out, back straight.'));
+    secret('giga', 'Gigachad.'); }
+  function wham(){ if (!document.documentElement.classList.contains('x-xmas')) return; window.X_muz('E8gmARGvPlI', '🎄 Last Christmas');
+    rain(['🎁', '❄️', '🎄', '💝'], 30); toast('<b>media_player.salon</b> → Last Christmas 🎄', L('Rok w rok to samo – i dobrze!', 'Every year – and rightly so!'));
+    secret('x-wham', 'Last Christmas.'); }
+  var buf = '', prev = window.X_keys;
+  window.X_keys = function(k){ if (prev) prev(k); if (!k || k.length !== 1) return; buf = (buf + k.toLowerCase()).slice(-14);
+    if (/gigachad$|sigma$/.test(buf)) { buf = ''; giga(); }
+    else if (/lastchristmas$|wham$/.test(buf)) { buf = ''; wham(); } };
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') stop(); });
+})();
 </script>
 </body>
 </html>
