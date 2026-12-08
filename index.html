@@ -636,7 +636,7 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
 (function () {
   var USER = 'Webdroonix', TOPIC = 'webdroonix-ha', CACHE = 'niezbednik-projekty-v1';
   var grid = document.getElementById('projGrid'), note = document.getElementById('projNote');
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function pretty(n) { return n.replace(/^ha-/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, function (c) { return c.toUpperCase(); }); }
   function typeOf(topics, t) { if (t) return t; topics = topics || []; return topics.indexOf('hacs-plugin') >= 0 || topics.indexOf('lovelace-card') >= 0 ? 'plugin' : (topics.indexOf('hacs-theme') >= 0 ? 'theme' : (topics.indexOf('hacs-integration') >= 0 ? 'integration' : 'other')); }
   var LABEL = { plugin: 'karta', integration: 'integracja', theme: 'motyw', app: 'aplikacja', other: 'projekt' };
@@ -647,8 +647,8 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
       var hacs = p.public && p.type !== 'other' && p.type !== 'app' ? '<a class="btn primary" target="_blank" rel="noopener" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=' + USER + '&repository=' + encodeURIComponent(p.repo) + '&category=' + (p.type === 'plugin' ? 'plugin' : p.type === 'theme' ? 'theme' : 'integration') + '">+ Dodaj do HACS</a>' : '';
       var gh = p.public ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">GitHub ↗</a>' : '';
       var icon = p.icon ? '<img src="' + esc(p.icon) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(p.title.charAt(0)) + '</span>\'">' : '<span class="ph">' + esc(p.title.charAt(0)) + '</span>';
-      var stats = p.public ? '<span class="proj-stats">★ ' + (p.stars || 0) + ' · aktualizacja ' + ago(p.updated) + '</span>' : '';
-      return '<article class="proj"><div class="proj-top">' + icon + '<div style="min-width:0"><h3>' + esc(p.title) + '</h3><div class="meta"><span class="badge">' + LABEL[p.type] + '</span>' +
+      var stats = p.public ? '<span class="proj-stats">★ ' + (Number(p.stars) || 0) + ' · aktualizacja ' + esc(ago(p.updated)) + '</span>' : '';
+      return '<article class="proj"><div class="proj-top">' + icon + '<div style="min-width:0"><h3>' + esc(p.title) + '</h3><div class="meta"><span class="badge">' + esc(LABEL[p.type] || 'projekt') + '</span>' +
         (p.beta ? '<span class="badge beta">beta</span>' : '') + (p.public ? '<span class="badge ok">dostępne</span>' : '<span class="badge soon">wkrótce</span>') + '</div></div></div>' +
         '<p>' + esc(p.desc || 'Projekt Home Assistant.') + '</p>' + stats + (hacs || gh ? '<div class="actions">' + hacs + gh + '</div>' : '') + '</article>';
     }).join('');
