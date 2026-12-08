@@ -55,5 +55,17 @@
     "type": "integration",
     "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.",
     "beta": true
+  },
+  {
+    "repo": "Home-Assistant-poland-",
+    "title": "MD3 Dashboard",
+    "desc": "Lekki dashboard w stylu Material You (MD3) – jasny/ciemny motyw, układ widżetów z pliku config.json.",
+    "type": "other"
+  },
+  {
+    "repo": "Material-Design-3-Dynamic-Tablet-Dashboard-How-to-install-form-poland-translate-",
+    "title": "MD3 Tablet Dashboard – instrukcja PL",
+    "desc": "Polska instrukcja instalacji dynamicznego dashboardu Material Design 3 na tablet.",
+    "type": "other"
   }
 ]
