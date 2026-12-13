@@ -55,5 +55,11 @@
     "type": "integration",
     "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.",
     "beta": true
+  },
+  {
+    "repo": "orbita",
+    "title": "orbita",
+    "type": "app",
+    "desc": "Orbita\nTwój dom, komputer, stream i Zofia w jednej aplikacji.\nFlutter · Windows · Android · iPhone"
   }
 ]
