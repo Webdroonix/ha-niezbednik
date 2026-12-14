@@ -2613,5 +2613,110 @@ h2.ch-title { background:linear-gradient(95deg, #fff 35%, color-mix(in srgb, var
   new MutationObserver(jezyk).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); jezyk();
 })();
 </script>
+<!-- ===== BOOM: premiera nowego Niezbędnika – fajerwerki przy pierwszym wejściu (raz na przeglądarkę, do 6.01.2027; ?boom wymusza) ===== -->
+<style id="boom-css">
+#boom{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,rgba(76,29,149,.7),rgba(5,4,18,.97) 70%);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);opacity:0;transition:opacity .5s;cursor:pointer;overflow:hidden}
+#boom.on{opacity:1}#boom.out{opacity:0;pointer-events:none}
+#boom canvas{position:absolute;inset:0;width:100%;height:100%}
+#boom .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff 0,rgba(255,255,255,.6) 12%,transparent 45%);opacity:0;pointer-events:none}
+#boom.on .flash{animation:boomFlash .9s ease-out .35s}
+@keyframes boomFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+#boom .in{position:relative;text-align:center;padding:24px;max-width:760px;transform:scale(.6);opacity:0}
+#boom.on .in{animation:boomIn .9s cubic-bezier(.2,1.4,.3,1) .45s forwards}
+@keyframes boomIn{to{transform:none;opacity:1}}
+#boom.on .in.trzes{animation:boomIn .9s cubic-bezier(.2,1.4,.3,1) .45s forwards,boomShake .5s .5s}
+@keyframes boomShake{20%{translate:-6px 3px}40%{translate:5px -4px}60%{translate:-3px 2px}80%{translate:2px -1px}}
+#boom img{width:110px;height:110px;border-radius:28px;filter:drop-shadow(0 0 40px rgba(167,139,250,.9)) drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+#boom .k{margin-top:18px;font:700 .8rem/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fcd34d}
+#boom h2{margin:.25em 0 .2em;font:800 clamp(3rem,10vw,7.2rem)/.95 Sora,system-ui,sans-serif;letter-spacing:-.05em;color:transparent;
+  background:linear-gradient(100deg,#fff 0%,#e9e5ff 25%,#c4b5fd 42%,#67e8f9 55%,#fff 66%,#f0abfc 82%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;
+  animation:boomBlysk 3.5s linear infinite;filter:drop-shadow(0 12px 50px rgba(124,58,237,.7))}
+@keyframes boomBlysk{to{background-position:-250% 0}}
+#boom p{margin:0 auto;max-width:560px;font:500 clamp(1rem,2.2vw,1.25rem)/1.55 Inter,system-ui,sans-serif;color:#e4e1ff}
+#boom button{all:unset;box-sizing:border-box;cursor:pointer;margin-top:28px;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:16px;
+  font:800 1.08rem Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 18px 50px -12px rgba(139,92,246,1);transition:transform .15s,filter .15s}
+#boom button:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.15)}
+#boom button:focus-visible{outline:3px solid #67e8f9;outline-offset:4px}
+#boom small{display:block;margin-top:16px;font:500 .8rem Inter,system-ui,sans-serif;color:#a8a5c9}
+@media (prefers-reduced-motion:reduce){#boom .in,#boom.on .in,#boom.on .in.trzes{animation:none;transform:none;opacity:1}#boom h2{animation:none}#boom.on .flash{animation:none}}
+</style>
+<div id="boom" role="dialog" aria-modal="true" aria-labelledby="boomT" hidden>
+  <canvas aria-hidden="true"></canvas><div class="flash"></div>
+  <div class="in">
+    <img src="favicon.svg" alt="">
+    <div class="k" id="boomK">🎄 Premiera · 15.12.2026</div>
+    <h2 id="boomT">Nowy Niezbędnik</h2>
+    <p id="boomP">Nowy wygląd, kalendarz adwentowy, gotowe automatyzacje i 22 ukryte sekrety. Wszystko po polsku i za darmo.</p>
+    <button type="button" id="boomB">Wchodzę 🚀</button>
+    <small id="boomS">kliknij gdziekolwiek albo naciśnij Esc, żeby pominąć</small>
+  </div>
+</div>
+<script>
+(function () {
+  var KLUCZ = 'nz-boom-2026', q = location.search.indexOf('boom') >= 0;
+  try { if (!q && (localStorage.getItem(KLUCZ) || new Date() > new Date('2027-01-07T00:00:00'))) return; } catch (e) { if (!q) return; }
+  var B = document.getElementById('boom'); if (!B) return;
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  if (en) {
+    document.getElementById('boomK').textContent = '🎄 Launch · 15 Dec 2026';
+    document.getElementById('boomT').textContent = 'The new Essentials';
+    document.getElementById('boomP').textContent = 'A brand-new look, an advent calendar, ready-made automations and 22 hidden secrets. Free, made in Poland.';
+    document.getElementById('boomB').textContent = 'Let me in 🚀';
+    document.getElementById('boomS').textContent = 'click anywhere or press Esc to skip';
+  }
+  var cicho = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  B.hidden = false; document.documentElement.style.overflow = 'hidden';
+  requestAnimationFrame(function () { B.classList.add('on'); B.querySelector('.in').classList.add('trzes'); });
+  var c = B.querySelector('canvas'), x = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W, H, czesci = [], rakiety = [], koniec = false, t0 = performance.now();
+  var KOL = ['#f43f5e', '#fbbf24', '#34d399', '#22d3ee', '#a78bfa', '#e879f9', '#ffffff', '#fde68a'];
+  function rozmiar() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  rozmiar(); addEventListener('resize', rozmiar);
+  function wybuch(px, py, ile, sila) {
+    var k1 = KOL[Math.random() * KOL.length | 0], k2 = KOL[Math.random() * KOL.length | 0];
+    for (var i = 0; i < ile; i++) {
+      var a = Math.random() * Math.PI * 2, v = (0.35 + Math.random() * 0.65) * sila;
+      czesci.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, z: 1, k: i % 3 ? k1 : k2, r: 1.2 + Math.random() * 1.8, migo: Math.random() < .3 });
+    }
+    if (czesci.length > 1400) czesci.splice(0, czesci.length - 1400);
+  }
+  function rakieta() { rakiety.push({ x: W * (0.12 + Math.random() * 0.76), y: H + 10, vy: -(H / 75 + Math.random() * H / 140), cel: H * (0.12 + Math.random() * 0.38) }); }
+  function klatka(t) {
+    if (koniec) return;
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter';
+    for (var i = rakiety.length - 1; i >= 0; i--) {
+      var r = rakiety[i]; r.y += r.vy; r.vy *= .985;
+      x.fillStyle = '#fde68a'; x.beginPath(); x.arc(r.x, r.y, 2.2, 0, 7); x.fill();
+      if (r.y <= r.cel || r.vy > -2) { wybuch(r.x, r.y, 120 + Math.random() * 80, 7 + Math.random() * 4); rakiety.splice(i, 1); }
+    }
+    for (var j = czesci.length - 1; j >= 0; j--) {
+      var p = czesci[j]; p.vx *= .975; p.vy = p.vy * .975 + .06; p.x += p.vx; p.y += p.vy; p.z -= .011;
+      if (p.z <= 0) { czesci.splice(j, 1); continue; }
+      x.globalAlpha = p.migo ? p.z * (Math.random() < .5 ? .3 : 1) : p.z; x.fillStyle = p.k;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+    if (t - t0 < 7000 && Math.random() < .07) rakieta();
+    requestAnimationFrame(klatka);
+  }
+  if (!cicho) {
+    setTimeout(function () { wybuch(W / 2, H * .46, 320, 14); wybuch(W / 2, H * .46, 160, 7); }, 380);
+    setTimeout(function () { wybuch(W * .2, H * .28, 200, 10); wybuch(W * .8, H * .28, 200, 10); }, 900);
+    setTimeout(function () { wybuch(W * .15, H * .8, 160, 8); wybuch(W * .85, H * .8, 160, 8); }, 1250);
+    setTimeout(function () { for (var n = 0; n < 4; n++) rakieta(); }, 1500);
+    requestAnimationFrame(klatka);
+  }
+  function zamknij() {
+    if (B.classList.contains('out')) return;
+    try { localStorage.setItem(KLUCZ, '1'); } catch (e) {}
+    B.classList.add('out'); document.documentElement.style.overflow = '';
+    setTimeout(function () { koniec = true; B.remove(); }, 600);
+  }
+  B.addEventListener('click', zamknij);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') zamknij(); });
+  setTimeout(function () { document.getElementById('boomB').focus({ preventScroll: true }); }, 900);
+  setTimeout(zamknij, cicho ? 6000 : 11000);
+})();
+</script>
 </body>
 </html>
