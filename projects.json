@@ -63,5 +63,11 @@
     "desc": "Aplikacja na Windows, Androida i iPhone'a: dom z Home Assistanta, Stream Deck dla OBS, asystentka Zofia, zdalny pulpit i wysyłanie plików między komputerami. Kod jawny.",
     "beta": true,
     "download": "https://webdroonix.github.io/orbita-wydania/"
+  },
+  {
+    "repo": "Test",
+    "title": "Test",
+    "type": "integration",
+    "desc": "Test"
   }
 ]
