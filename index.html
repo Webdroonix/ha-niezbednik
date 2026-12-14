@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#05060f">
-<meta name="nz-wersja" content="2026-12-14-1">
+<meta name="nz-wersja" content="2026-12-14-2">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -1000,7 +1000,7 @@ html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
   var toast = X.toast || function () {}, secret = X.secret || function () {}, rain = X.rain || function () {};
 
   /* ---------- 1. ekran startowy (raz na sesję) ---------- */
-  try { var seen = sessionStorage.getItem('x-boot'); } catch (e) { seen = 1; }
+  var seen = 1; /* ekran ładowania na starcie wyłączony (prośba autora, 2026-12-14) */
   if (!seen) {
     try { sessionStorage.setItem('x-boot', 1); } catch (e) {}
     var b = document.createElement('div'); b.className = 'x-boot'; b.innerHTML = '<div class="log"></div><h2>Niezbędnik <em>Home Assistanta</em></h2><small>kliknij, żeby pominąć</small>';
@@ -2233,5 +2233,55 @@ h1 em { background:linear-gradient(90deg,#22d3ee,#e879f9); -webkit-background-cl
 @media (max-width: 640px) { .x-robot { width:46px; height:46px; } .x-robot.dok { transform:translateY(20px); } .x-toasts { left:60px; } }
 </style>
 <div id="x12-zorza" aria-hidden="true"></div>
+
+<!-- ===== EXTRAS 13: świąteczne odliczanie do nowego Niezbędnika (start 15.12.2026, 00:00) – zniknie razem ze starą wersją ===== -->
+<style id="x13-style">
+.x13 { position:relative; z-index:20; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 14px; overflow:hidden;
+  padding:calc(11px + env(safe-area-inset-top,0px)) 16px 13px; margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  background:linear-gradient(90deg, #3b0f70, #7c3aed 38%, #0e7490); color:#fff; font:600 14px/1.35 var(--body); text-align:center; }
+.x13::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; opacity:.95;
+  background:repeating-linear-gradient(90deg, #f43f5e 0 16px, #fbbf24 16px 32px, #34d399 32px 48px, #22d3ee 48px 64px, #e879f9 64px 80px);
+  animation:x13l 1.6s steps(5) infinite; }
+@keyframes x13l { to { background-position:80px 0; } }
+.x13 b { font:800 19px/1 var(--mono); letter-spacing:.04em; padding:6px 11px; border-radius:10px; background:rgba(0,0,0,.28); font-variant-numeric:tabular-nums; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.x13 small { font-weight:500; opacity:.85; }
+@media (prefers-reduced-motion: reduce) { .x13::after { animation:none; } }
+body.x13-on .x7-btn, body.x13-on .x6-lang { position:absolute; top:calc(var(--x13h, 60px) + 12px); }
+</style>
+<script>
+(function () {
+  var START = Date.parse('2026-12-15T00:00:00+01:00');
+  if (Date.now() > START + 12 * 3600e3) return;            /* po starcie licznik znika */
+  function en() { return document.documentElement.lang === 'en'; }
+  var bar = document.createElement('div'); bar.className = 'x13'; bar.setAttribute('role', 'status'); bar.setAttribute('translate', 'no');
+  bar.innerHTML = '<span></span><b>--:--:--</b><small></small>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  var txt = bar.children[0], t = bar.children[1], sm = bar.children[2], czekam = false;
+  document.body.classList.add('x13-on');
+  function wys() { document.documentElement.style.setProperty('--x13h', bar.offsetHeight + 'px'); }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ms = START - Date.now();
+    if (ms <= 0) {
+      txt.textContent = en() ? '✨ The new Niezbędnik is launching – this page will refresh by itself' : '✨ Nowy Niezbędnik właśnie startuje – strona odświeży się sama';
+      t.textContent = '00:00:00'; sm.textContent = '';
+      if (!czekam) { czekam = true; sprawdz(); }
+      return;
+    }
+    var s = Math.floor(ms / 1000);
+    txt.textContent = en() ? '🎄 New Niezbędnik – a festive look in the Orbita style' : '🎄 Nowy Niezbędnik – świąteczna odsłona w stylu Orbity';
+    t.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+    sm.textContent = en() ? 'launches at midnight (Polish time)' : 'start o północy';
+  }
+  function sprawdz() {   /* po północy co 20 s sprawdza, czy nowa wersja jest już na serwerze */
+    var moja = document.querySelector('meta[name="nz-wersja"]').content;
+    fetch(location.pathname + '?nz=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (x) {
+      var m = x.match(/name="nz-wersja" content="([^"]+)"/);
+      if (m && m[1] !== moja) location.reload(); else setTimeout(sprawdz, 20000);
+    }).catch(function () { setTimeout(sprawdz, 20000); });
+  }
+  tick(); wys(); setInterval(function () { tick(); wys(); }, 1000);
+})();
+</script>
 </body>
 </html>
