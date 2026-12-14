@@ -57,7 +57,7 @@
     "beta": true
   },
   {
-    "repo": "orbita",
+    "repo": "orbita-kod",
     "title": "Orbita",
     "type": "app",
     "desc": "Aplikacja na Windows, Androida i iPhone'a: dom z Home Assistanta, Stream Deck dla OBS, asystentka Zofia, zdalny pulpit i wysyłanie plików między komputerami. Kod jawny.",
