@@ -21,8 +21,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0a84c6">
-<meta name="nz-wersja" content="2026-12-04-1">
+<meta name="theme-color" content="#05060f">
+<meta name="nz-wersja" content="2026-12-14-1">
 <script>
 /* automatyczna aktualizacja: jeśli serwer ma nowszą wersję niż ta z pamięci przeglądarki – odśwież raz */
 (function(){ try {
@@ -360,7 +360,7 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
       <p class="ch-intro">Integracje i karty do Home Assistanta mojego autorstwa. Lista pobiera się na żywo z GitHuba – każdy nowy projekt pojawia się tu automatycznie.</p></div></div>
     <div class="proj-grid" id="projGrid" aria-live="polite"><p class="proj-note">Wczytuję projekty z GitHuba…</p></div>
     <p class="proj-note" id="projNote"></p>
-    <div class="dc-card www-card"><span class="dc-ico">W</span><div class="t"><b>Twórca: Webdroonix</b><p>Wszystkie projekty z tej strony – karty, integracje, bot Discord i asystent Zofia – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.</p></div><a href="https://webdroonix.netlify.app/" target="_blank" rel="noopener">Odwiedź moją stronę</a></div>
+    <div class="dc-card www-card"><span class="dc-ico">W</span><div class="t"><b>Twórca: Webdroonix</b><p>Wszystkie projekty z tej strony – karty, integracje, bot Discord, asystent Zofia i aplikacja Orbita – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.</p></div><a href="https://webdroonix.netlify.app/" target="_blank" rel="noopener">Odwiedź moją stronę</a></div>
     <div class="dc-card"><span class="dc-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1A19.8 19.8 0 0 0 6.1 21l1.3-2.1a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-2.9c.5-5.2-.9-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></span><div class="t"><b>Dołącz do mojego Discorda</b><p>Pytania o Home Assistanta, pomysły na nowe projekty i świąteczny bot Wigilia – quiz, śnieżki, wspólna choinka i Mikołajki.</p></div><a href="https://discord.gg/45AjPntgNy" target="_blank" rel="noopener">Dołącz do serwera</a></div>
   </div>
 </section>
@@ -646,11 +646,12 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
     grid.innerHTML = list.map(function (p) {
       var hacs = p.public && p.type !== 'other' && p.type !== 'app' ? '<a class="btn primary" target="_blank" rel="noopener" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=' + USER + '&repository=' + encodeURIComponent(p.repo) + '&category=' + (p.type === 'plugin' ? 'plugin' : p.type === 'theme' ? 'theme' : 'integration') + '">+ Dodaj do HACS</a>' : '';
       var gh = p.public ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">GitHub ↗</a>' : '';
+      var dl = p.download ? '<a class="btn primary" target="_blank" rel="noopener" href="' + esc(p.download) + '">⬇ Pobierz</a>' : '';
       var icon = p.icon ? '<img src="' + esc(p.icon) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(p.title.charAt(0)) + '</span>\'">' : '<span class="ph">' + esc(p.title.charAt(0)) + '</span>';
       var stats = p.public ? '<span class="proj-stats">★ ' + (Number(p.stars) || 0) + ' · aktualizacja ' + esc(ago(p.updated)) + '</span>' : '';
       return '<article class="proj"><div class="proj-top">' + icon + '<div style="min-width:0"><h3>' + esc(p.title) + '</h3><div class="meta"><span class="badge">' + esc(LABEL[p.type] || 'projekt') + '</span>' +
         (p.beta ? '<span class="badge beta">beta</span>' : '') + (p.public ? '<span class="badge ok">dostępne</span>' : '<span class="badge soon">wkrótce</span>') + '</div></div></div>' +
-        '<p>' + esc(p.desc || 'Projekt Home Assistant.') + '</p>' + stats + (hacs || gh ? '<div class="actions">' + hacs + gh + '</div>' : '') + '</article>';
+        '<p>' + esc(p.desc || 'Projekt Home Assistant.') + '</p>' + stats + (hacs || dl || gh ? '<div class="actions">' + hacs + dl + gh + '</div>' : '') + '</article>';
     }).join('');
   }
   function merge(curated, api) {
@@ -659,10 +660,10 @@ footer { padding-block: 2.4rem 3rem; background: var(--band); }
     (api || []).forEach(function (r) {
       var c = byRepo[r.name.toLowerCase()] || {};
       delete byRepo[r.name.toLowerCase()];
-      out.push({ repo: r.name, title: c.title || pretty(r.name), desc: c.desc || r.description, type: typeOf(r.topics, c.type), beta: c.beta,
+      out.push({ repo: r.name, title: c.title || pretty(r.name), desc: c.desc || r.description, type: typeOf(r.topics, c.type), beta: c.beta, download: c.download,
         public: true, url: r.html_url, stars: r.stargazers_count, updated: r.pushed_at || r.updated_at, icon: 'icons/' + r.name + '.png' });
     });
-    Object.keys(byRepo).forEach(function (k) { var c = byRepo[k]; out.push({ repo: c.repo, title: c.title, desc: c.desc, type: c.type, beta: c.beta, public: false, icon: 'icons/' + c.repo + '.png' }); });
+    Object.keys(byRepo).forEach(function (k) { var c = byRepo[k]; out.push({ repo: c.repo, title: c.title, desc: c.desc, type: c.type, beta: c.beta, download: c.download, public: false, icon: 'icons/' + c.repo + '.png' }); });
     var rank = { app: 0, plugin: 1, integration: 2, other: 3 };
     out.sort(function (a, b) { return (b.public - a.public) || (rank[a.type] - rank[b.type]) || a.title.localeCompare(b.title, 'pl'); });
     return out;
@@ -1023,10 +1024,17 @@ html.x-wobble main, html.x-wobble .wrap { animation:xWob 1s ease-in-out; }
   function say(t) { bub.textContent = t; bub.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(function () { bub.classList.remove('show'); }, 2200); }
   function addDust() { if (dust.length > 6) return; var d = document.createElement('i'); d.className = 'x-dust'; var dx = Math.random() * (innerWidth - 40) + 20;
     d.style.left = dx + 'px'; d.style.bottom = (24 + Math.random() * 20) + 'px'; document.body.appendChild(d); dust.push({ el: d, x: dx }); }
-  setInterval(addDust, 4000); addDust(); addDust();
+  /* stacja: Grażyna stoi w rogu i co jakiś czas wyjeżdża posprzątać (wcześniej jeździła bez przerwy i zasłaniała treść) */
+  var jazda = false;
+  function wyjazd() { jazda = true; dir = 1; setTimeout(function () { jazda = false; dust.forEach(function (d) { d.el.style.opacity = 0; setTimeout(function () { d.el.remove(); }, 300); }); dust = []; }, 8000 + Math.random() * 5000);
+    setTimeout(wyjazd, 45000 + Math.random() * 30000); }
+  setTimeout(wyjazd, 9000);
+  setInterval(function () { if (jazda) addDust(); }, 3000);
   (function move() {
     var tl = window.X_tilt;
-    if (!drag) { if (tl != null && Math.abs(tl) > 5 && speed < 3) { x += tl * .25; dir = tl > 0 ? 1 : -1; } else x += dir * speed; var max = innerWidth - 64; if (x > max || x < 6) { dir *= -1; x = Math.max(6, Math.min(max, x)); if (Math.random() < .4) say(says[Math.random() * says.length | 0]); }
+    if (!jazda && !drag) dir = -1;
+    r.classList.toggle('dok', !jazda && !drag && x <= 7);
+    if (!drag && (jazda || x > 7)) { if (tl != null && Math.abs(tl) > 5 && speed < 3) { x += tl * .25; dir = tl > 0 ? 1 : -1; } else x += dir * speed; var max = innerWidth - 64; if (x > max || x < 6) { dir *= -1; x = Math.max(6, Math.min(max, x)); if (Math.random() < .4) say(says[Math.random() * says.length | 0]); }
       r.style.left = x + 'px'; r.querySelector('svg').style.transform = 'rotate(' + (dir > 0 ? 90 : -90) + 'deg)';
       dust = dust.filter(function (d) { if (Math.abs(d.x - x - 29) < 20) { d.el.style.opacity = 0; d.el.style.transform = 'scale(0)'; setTimeout(function () { d.el.remove(); }, 300); return false; } return true; }); }
     requestAnimationFrame(move); })();
@@ -1986,7 +1994,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 "· Niezbędnik Home Assistanta · materiał poradnikowy, niezwiązany z Nabu Casa ani twórcami wymienionych integracji · nazwy marek należą do ich właścicieli.":"· The Home Assistant Essentials · a community guide, not affiliated with Nabu Casa or the authors of the listed integrations · brand names belong to their owners.",
 "Zgaś światło":"Lights off","🪩 Papieska dyskoteka":"🪩 Disco mode","↑ Przywróć grawitację":"↑ Restore gravity","🔇 Cisza":"🔇 Mute","📱 Włącz czujniki telefonu":"📱 Enable phone sensors","⏹ Koniec imprezy":"⏹ End the party","🔍 Sekrety":"🔍 Secrets","Kliknij okna domu w nagłówku":"Click the house windows in the header","Stuknij okna domu w nagłówku":"Tap the house windows in the header","Zgaś światło przełącznikiem pod nagłówkiem":"Turn the lights off with the switch under the header","Przytrzymaj palec na tle strony":"Press and hold on the page background","Wpisz na klawiaturze 2137 (albo zajrzyj o 21:37)":"Type 2137 on your keyboard (or visit at 21:37)","Wpisz 2137 w terminalu poniżej (albo zajrzyj o 21:37)":"Type 2137 in the terminal below (or visit at 21:37)","Kod Konami na klawiaturze: ↑↑↓↓←→←→BA":"The Konami code on your keyboard: ↑↑↓↓←→←→BA","Stuknij domek: dach, dach, drzwi, drzwi, lewa strona, prawa, lewa, prawa":"Tap the house: roof, roof, door, door, left side, right, left, right","Kliknij 5× kropkę w tytule":"Click the dot in the title 5 times","Stuknij 5× kropkę w tytule":"Tap the dot in the title 5 times","Wpisz na klawiaturze „grazyna”":"Type “grazyna” on your keyboard","Wpisz „grazyna” w terminalu":"Type “grazyna” in the terminal","Złap robota na dole strony i rzuć nim":"Grab the robot at the bottom and throw it","Złap palcem robota na dole strony":"Grab the robot at the bottom with your finger","Wpisz na klawiaturze „grawitacja”":"Type “grawitacja” (gravity) on your keyboard","Wpisz „grawitacja” w terminalu":"Type “gravity” in the terminal","Zapukaj 3× w drzwi domu":"Knock on the house door 3 times","Zostaw stronę w spokoju na 40 s":"Leave the page alone for 40 s","Nie dotykaj ekranu przez 40 s":"Don't touch the screen for 40 s","Kliknij 2× w tło strony":"Double-click the page background","Stuknij 2× w tło strony":"Double-tap the page background","Potrząśnij telefonem":"Shake your phone","🎄 Otwórz dzisiejsze okienko kalendarza adwentowego":"🎄 Open today’s advent calendar door","🎄 Kliknij gwiazdę na choince przy domku":"🎄 Click the star on the Christmas tree by the house","🎄 Stuknij gwiazdę na choince przy domku":"🎄 Tap the star on the Christmas tree by the house","🎄 Kliknij 5 lampek na dachu":"🎄 Click 5 lights on the roof","🎄 Stuknij 5 lampek na dachu":"🎄 Tap 5 lights on the roof","🎄 Wpisz na klawiaturze „hohoho”":"🎄 Type “hohoho” on the keyboard","🎄 Wpisz „hohoho” w terminalu":"🎄 Type “hohoho” in the terminal","Wpisz „gigachad”":"Type “gigachad”","Wpisz na klawiaturze „gigachad” (włącz dźwięk)":"Type “gigachad” on the keyboard (sound on)","Wpisz „gigachad” w terminalu (włącz dźwięk)":"Type “gigachad” in the terminal (sound on)","🎄 Wpisz „lastchristmas”":"🎄 Type “lastchristmas”","🎄 Wpisz na klawiaturze „lastchristmas” (włącz dźwięk)":"🎄 Type “lastchristmas” on the keyboard (sound on)","🎄 Wpisz „lastchristmas” w terminalu (włącz dźwięk)":"🎄 Type “lastchristmas” in the terminal (sound on)","Tryb Gigachada":"Gigachad mode","Wyłącz":"Turn off","🎄 Wpisz na klawiaturze „koleda” (włącz dźwięk)":"🎄 Type “carol” on the keyboard (sound on)","🎄 Wpisz „koleda” w terminalu (włącz dźwięk)":"🎄 Type “carol” in the terminal (sound on)","🎄 Wpisz na klawiaturze „snieg”":"🎄 Type “snow” on the keyboard","🎄 Wpisz „snieg” w terminalu":"🎄 Type “snow” in the terminal","🎄 Wpisz na klawiaturze „oplatek”":"🎄 Type “wafer” on the keyboard","🎄 Wpisz „oplatek” w terminalu":"🎄 Type “wafer” in the terminal","Przechyl telefon – Grażyna pojedzie":"Tilt your phone – the robot will roll","wpisz komendę…":"type a command…","Sekrety":"Secrets","kliknij, żeby pominąć":"click to skip",
 // projekty (dynamiczne)
-"integracja":"integration","aplikacja":"app","projekt":"project","dostępne":"available","wkrótce":"soon","dziś":"today","wczoraj":"yesterday",
+"integracja":"integration","aplikacja":"app","projekt":"project","dostępne":"available","wkrótce":"soon","⬇ Pobierz":"⬇ Download","Aplikacja na Windows, Androida i iPhone'a: dom z Home Assistanta, Stream Deck dla OBS, asystentka Zofia, zdalny pulpit i wysyłanie plików między komputerami. Kod jawny.":"An app for Windows, Android and iPhone: your Home Assistant home, a Stream Deck for OBS, the Zofia assistant, remote desktop and file sending between computers. Open code.","dziś":"today","wczoraj":"yesterday",
 "Brak projektów do pokazania.":"No projects to show.","Nie udało się połączyć z GitHubem – pokazuję ostatnio zapisaną listę.":"Couldn't reach GitHub – showing the last saved list.",
 "Zofia – asystent głosowy":"Zofia – voice assistant","Powiedz „Zofia” i steruj komputerem z Windowsem, Home Assistantem i pytaj AI. Polskie słowo budzące offline, głos Zofii. Beta.":"Say “Zofia” to control your Windows PC and Home Assistant and ask AI. Offline Polish wake word, Zofia's voice. Beta.",
 "Animowane AGD i dom: pralka, suszarka, zmywarka, lodówka, piekarnik, piec, pompa ciepła, klimatyzacja, robot sprzątający i cały dom na mapie 3D.":"Animated appliances and home: washer, dryer, dishwasher, fridge, oven, boiler, heat pump, AC, robot vacuum and the whole home on a 3D map.",
@@ -2005,7 +2013,7 @@ html.x-tilting .house { transition: transform .15s ease-out; }
 "Animowana karta AGD dla Home Assistant: pralki, suszarki, zmywarki, lodówki, piekarniki (HACS) – animated appliance card":"Animated appliance card for Home Assistant: washers, dryers, dishwashers, fridges, ovens, boilers, heat pumps, AC, robot vacuum and a 3D home map (HACS)",
 "Zofia – polski asystent głosowy na komputer z Windowsem: steruje komputerem, Home Assistantem i odpowiada przez AI (beta)":"Zofia – a Polish voice assistant for Windows: controls your PC and Home Assistant and answers with AI (beta)",
 "Zastępstwa z EduPage dla Twojej klasy w Home Assistant (HACS) – EduPage substitutions":"EduPage substitutions for your class in Home Assistant (HACS)",
-"Discord – bot domowy":"Discord home bot","Dołącz do mojego Discorda":"Join my Discord","Pytania o Home Assistanta, pomysły na nowe projekty i świąteczny bot Wigilia – quiz, śnieżki, wspólna choinka i Mikołajki.":"Home Assistant questions, ideas for new projects and the Christmas bot Wigilia – trivia quiz, snowball fights, a shared tree and Secret Santa.","Dołącz do serwera":"Join the server","Moja strona":"My website","motyw":"theme","Wigilia ❄️ – motyw":"Wigilia ❄️ – Christmas theme","Świąteczny motyw HA: tapeta z zimowym miasteczkiem, padający śnieg, migające lampki i karty jak oszronione szkło z czapką śniegu. Tryb jasny i ciemny.":"A Christmas HA theme: snowy village wallpaper, falling snow, twinkling string lights and frosted-glass cards with snow caps. Light and dark modes.","Szukaj":"Search","Szukaj w poradniku":"Search the guide","Szukaj: zigbee, kopia, pralka, encja…":"Search: zigbee, backup, washer, entity…","↑↓ wybór":"↑↓ select","Enter – przejdź":"Enter – go","Esc – zamknij":"Esc – close","Twórca: Webdroonix":"Made by Webdroonix","Wszystkie projekty z tej strony – karty, integracje, bot Discord i asystent Zofia – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.":"Every project on this page – cards, integrations, the Discord bot and the Zofia assistant – is my own work. Visit my website for my portfolio, other projects and contact.","Odwiedź moją stronę":"Visit my website","Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki.":"A Discord bot inside Home Assistant: AI assistant chat, home control, notifications, a one-click Christmas server, advent calendar, trivia quiz, snowball fights, a shared tree and Secret Santa.",
+"Discord – bot domowy":"Discord home bot","Dołącz do mojego Discorda":"Join my Discord","Pytania o Home Assistanta, pomysły na nowe projekty i świąteczny bot Wigilia – quiz, śnieżki, wspólna choinka i Mikołajki.":"Home Assistant questions, ideas for new projects and the Christmas bot Wigilia – trivia quiz, snowball fights, a shared tree and Secret Santa.","Dołącz do serwera":"Join the server","Moja strona":"My website","motyw":"theme","Wigilia ❄️ – motyw":"Wigilia ❄️ – Christmas theme","Świąteczny motyw HA: tapeta z zimowym miasteczkiem, padający śnieg, migające lampki i karty jak oszronione szkło z czapką śniegu. Tryb jasny i ciemny.":"A Christmas HA theme: snowy village wallpaper, falling snow, twinkling string lights and frosted-glass cards with snow caps. Light and dark modes.","Szukaj":"Search","Szukaj w poradniku":"Search the guide","Szukaj: zigbee, kopia, pralka, encja…":"Search: zigbee, backup, washer, entity…","↑↓ wybór":"↑↓ select","Enter – przejdź":"Enter – go","Esc – zamknij":"Esc – close","Twórca: Webdroonix":"Made by Webdroonix","Wszystkie projekty z tej strony – karty, integracje, bot Discord, asystent Zofia i aplikacja Orbita – zrobiłem sam. Zajrzyj na moją stronę: portfolio, inne projekty i kontakt.":"Every project on this page – cards, integrations, the Discord bot, the Zofia assistant and the Orbita app – is my own work. Visit my website for my portfolio, other projects and contact.","Odwiedź moją stronę":"Visit my website","Bot Discord w Home Assistancie: rozmowa z asystentem AI, sterowanie domem, powiadomienia, świąteczny serwer jednym kliknięciem, kalendarz adwentowy, quiz, śnieżki, wspólna choinka i Mikołajki.":"A Discord bot inside Home Assistant: AI assistant chat, home control, notifications, a one-click Christmas server, advent calendar, trivia quiz, snowball fights, a shared tree and Secret Santa.",
 "Bot Discord dla Home Assistant: asystent AI, sterowanie domem, powiadomienia, świąteczny serwer, kalendarz adwentowy, quiz, śnieżki i Mikołajki (HACS)":"A Discord bot for Home Assistant: AI assistant, home control, notifications, a Christmas server, advent calendar, quiz, snowball fights and Secret Santa (HACS)","Discord dom":"Discord home bot",
 "Projekt Home Assistant.":"Home Assistant project."
   };
@@ -2153,5 +2161,77 @@ html.x-giga body > *:not(.x11-yt):not(.x-toasts):not(.x-fall) { filter:grayscale
   addEventListener('keydown', function(e){ if (e.key === 'Escape') stop(); });
 })();
 </script>
+
+<!-- ===== EXTRAS 12: motyw Orbita + poprawki (2026-12-14) =====
+     Ten sam wygląd co aplikacja Orbita: ciemny kosmos, zorza (fiolet/cyjan/róż), szklane karty, fonty Sora + Inter.
+     Poprawki: pasek rozdziałów nie chowa się pod wyszukiwarką, Grażyna stoi w stacji, dymki nie wchodzą na robota. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<style id="x12-orbita">
+:root, :root:not([data-theme="light"]), :root[data-theme] {
+  --bg:#05060f; --band:rgba(255,255,255,.022); --surface:rgba(255,255,255,.05); --ink:#f1f2ff; --muted:#a3a9cf; --line:rgba(255,255,255,.11);
+  --brand:#a78bfa; --lamp:#22d3ee; --ok:#34d399; --warn:#fbbf24; --code-bg:#080a1c; --code-ink:#e3e6ff;
+  --c1:#8b5cf6; --c2:#34d399; --c3:#a78bfa; --c4:#f472b6; --c5:#fb7185; --c6:#22d3ee; --c7:#fbbf24; --c8:#818cf8; --c9:#9aa0c4;
+  --display:"Sora","Bricolage Grotesque",system-ui,sans-serif; --body:"Inter","IBM Plex Sans",system-ui,sans-serif;
+  --szklo:rgba(13,15,34,.86);
+  color-scheme:dark;
+}
+html { background:#05060f; }
+body { background:transparent; }
+#x12-zorza { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+#x12-zorza::before { content:""; position:absolute; inset:-25%;
+  background:
+    radial-gradient(38% 32% at 18% 12%, rgba(139,92,246,.34), transparent 70%),
+    radial-gradient(32% 28% at 88% 22%, rgba(34,211,238,.20), transparent 70%),
+    radial-gradient(42% 38% at 70% 96%, rgba(232,121,249,.20), transparent 70%);
+  animation:x12dryf 38s ease-in-out infinite alternate; }
+#x12-zorza::after { content:""; position:absolute; inset:0; opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 72% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 42% 64%, #cfd4ff, transparent), radial-gradient(1px 1px at 86% 52%, #fff, transparent),
+    radial-gradient(1px 1px at 24% 82%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 34%, #e9d5ff, transparent),
+    radial-gradient(1px 1px at 93% 88%, #fff, transparent), radial-gradient(1px 1px at 6% 48%, #fff, transparent);
+  background-size:520px 520px; }
+@keyframes x12dryf { to { transform:translate(4%,-3%) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { #x12-zorza::before { animation:none; } }
+
+/* nagłówek i rozdziały */
+.hero { background:
+    radial-gradient(900px 380px at 88% 0%, rgba(34,211,238,.14), transparent 65%),
+    radial-gradient(700px 360px at 0% 100%, rgba(139,92,246,.18), transparent 70%),
+    transparent; }
+h1, h2, h3, .ch-title { font-family:var(--display); }
+h1 { letter-spacing:-.035em; }
+h1 em { background:linear-gradient(90deg,#22d3ee,#e879f9); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.eyebrow, .ch-kicker { color:var(--lamp); }
+.chapter:nth-of-type(even) { background:var(--band); }
+
+/* szklane karty jak w aplikacji */
+.chap, .proj, .entity, .glossary > div, .card, .tip, details, table { backdrop-filter:none; }
+.chap:hover, .proj:hover { border-color:rgba(167,139,250,.55); box-shadow:0 0 0 1px rgba(139,92,246,.25), 0 14px 40px -12px rgba(139,92,246,.45); }
+.btn { background:rgba(255,255,255,.06); }
+.btn.primary { background:linear-gradient(135deg,#8b5cf6,#6d28d9 55%,#22d3ee); border-color:transparent; color:#fff; box-shadow:0 6px 20px -8px rgba(139,92,246,.8); }
+.badge { background:rgba(167,139,250,.14); color:#d6ccff; }
+.badge.ok { background:rgba(52,211,153,.14); color:#6ee7b7; }
+.badge.beta { background:rgba(232,121,249,.16); color:#f5b8fb; }
+.badge.soon { background:rgba(251,191,36,.14); color:#fcd34d; }
+.tabs { background:rgba(8,9,22,.78); }
+.tabs a.on { background:linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #22d3ee)); }
+.x-progress { background:linear-gradient(90deg,#8b5cf6,#22d3ee,#e879f9); box-shadow:0 0 10px rgba(139,92,246,.8); }
+
+/* pływające elementy: nieprzezroczyste szkło, żeby było je czytać na kartach */
+.x6-lang, .x7-btn, .x-secrets, .x-hint, .x7-box, .x-switch { background:var(--szklo); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:rgba(255,255,255,.14); box-shadow:0 10px 30px rgba(0,0,0,.45); }
+.x6-lang button[aria-pressed="true"] { background:linear-gradient(135deg,#8b5cf6,#22d3ee); }
+
+/* poprawka: wyszukiwarka i PL/EN (stałe w prawym górnym rogu) zasłaniały końcówkę paska rozdziałów */
+@media (min-width: 761px) { .tabs .wrap { padding-right:max(16px, calc(300px - (100vw - 1100px) / 2)); } }
+
+/* poprawka: Grażyna stoi w stacji w lewym dolnym rogu (wyjeżdża co ~minutę), dymki obok niej, nie na niej */
+.x-robot { transition:opacity .4s, transform .4s; }
+.x-robot.dok { opacity:.8; transform:translateY(22px); }
+.x-robot.dok:hover { transform:none; opacity:1; }
+.x-toasts { left:84px; }
+@media (max-width: 640px) { .x-robot { width:46px; height:46px; } .x-robot.dok { transform:translateY(20px); } .x-toasts { left:60px; } }
+</style>
+<div id="x12-zorza" aria-hidden="true"></div>
 </body>
 </html>

@@ -58,8 +58,10 @@
   },
   {
     "repo": "orbita",
-    "title": "orbita",
+    "title": "Orbita",
     "type": "app",
-    "desc": "Orbita\nTwój dom, komputer, stream i Zofia w jednej aplikacji.\nFlutter · Windows · Android · iPhone"
+    "desc": "Aplikacja na Windows, Androida i iPhone'a: dom z Home Assistanta, Stream Deck dla OBS, asystentka Zofia, zdalny pulpit i wysyłanie plików między komputerami. Kod jawny.",
+    "beta": true,
+    "download": "https://webdroonix.github.io/orbita-wydania/"
   }
 ]
