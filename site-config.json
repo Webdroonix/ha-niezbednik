@@ -1,5 +1,15 @@
 {
-  "ogloszenie": {"wl": false, "tekst": "", "link": "", "kolor": "czerwony", "do": ""},
+  "ogloszenie": {
+    "wl": false,
+    "tekst": "",
+    "link": "",
+    "kolor": "czerwony",
+    "do": ""
+  },
   "swieto": "",
-  "ukryte": []
+  "ukryte": [],
+  "wylaczone": [],
+  "ukryte_projekty": [
+    "test"
+  ]
 }
