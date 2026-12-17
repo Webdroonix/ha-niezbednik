@@ -1,7 +1,7 @@
 # Niezbędnik Home Assistanta
 
 Poradnik po polsku: instalacja, pierwsza lista kontrolna, dodatki, ładny dashboard, polskie integracje, gotowe automatyzacje,
-bezpieczeństwo i rozwiązywanie problemów – oraz lista projektów [Webdroonix](https://webdroonix.netlify.app/).
+bezpieczeństwo i rozwiązywanie problemów – oraz lista projektów [Webdroonix](https://webdroonix.github.io/).
 
 **Strona:** https://webdroonix.github.io/ha-niezbednik/
 
