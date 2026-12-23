@@ -1,5 +1,11 @@
 [
   {
+    "repo": "ha-orbita",
+    "title": "Orbita – układ domu",
+    "type": "plugin",
+    "desc": "Dom jako planeta, domownicy jako księżyce, światła jako satelity. Karta działa od razu bez ustawień, w zestawie kosmiczny motyw."
+  },
+  {
     "repo": "ha-kamera-ptz",
     "title": "Kamera PTZ (Tuya)",
     "type": "integration",
