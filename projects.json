@@ -1,5 +1,11 @@
 [
   {
+    "repo": "ha-kamera-ptz",
+    "title": "Kamera PTZ (Tuya)",
+    "type": "integration",
+    "desc": "Obracanie kamer Tuya z Home Assistanta: karta ze strzałkami, powrót do pozycji domowej, mówienie przez głośnik i pełny ekran po obróceniu telefonu."
+  },
+  {
     "repo": "ha-zofia-asystent",
     "title": "Zofia – asystent głosowy",
     "type": "app",
