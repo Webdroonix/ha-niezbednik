@@ -65,7 +65,7 @@
     "repo": "ha-bt-parowanie",
     "title": "Parowanie Bluetooth",
     "type": "integration",
-    "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem.",
+    "desc": "Panel jak w Zigbee2MQTT: tryb parowania, urządzenia w pobliżu z prawdziwymi nazwami, dodawanie jednym kliknięciem. Od 1.6 także głośniki i słuchawki.",
     "beta": true
   },
   {
